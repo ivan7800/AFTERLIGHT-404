@@ -10,7 +10,7 @@ import {decide,objective} from '../src/campaign.js';
 import {discoverEvent} from '../src/life.js';
 function fixture(complete=true){
  let buffers=[],draws=[],calls=[],framebuffer=null;
- const gl=new Proxy({FRAMEBUFFER_COMPLETE:1,getShaderParameter:()=>true,getProgramParameter:()=>true,getUniformLocation:(_p,n)=>n,createShader:()=>({}),createProgram:()=>({}),createBuffer:()=>({}),createVertexArray:()=>({}),createTexture:()=>({}),createRenderbuffer:()=>({}),createFramebuffer:()=>({}),checkFramebufferStatus:()=>complete?1:0,bindFramebuffer:(_t,fb)=>{framebuffer=fb;},bufferData:(_t,data)=>{assert.ok(data instanceof Float32Array);const stride=buffers.length>=7?12:10;assert.equal(data.length%stride,0);for(let n of data)assert.ok(Number.isFinite(n));let tags=new Set();for(let i=9;i<data.length;i+=stride){assert.ok(Number.isInteger(data[i])&&data[i]>=0&&(data[i]<=47||data[i]>=50&&data[i]<=64||(data[i]===70||data[i]===71||data[i]===100)));tags.add(data[i]);}buffers.push({length:data.length,tags});},uniform1f:(name,value)=>calls.push([name,value]),uniform1i:(name,value)=>calls.push([name,value]),drawArrays:(_m,_f,n)=>{assert.ok(n>0);draws.push({n,first:_f,offscreen:!!framebuffer});}},{get(t,k){return k in t?t[k]:typeof k==='string'&&k===k.toUpperCase()?0:()=>{};}});
+ const gl=new Proxy({FRAMEBUFFER_COMPLETE:1,getShaderParameter:()=>true,getProgramParameter:()=>true,getUniformLocation:(_p,n)=>n,createShader:()=>({}),createProgram:()=>({}),createBuffer:()=>({}),createVertexArray:()=>({}),createTexture:()=>({}),createRenderbuffer:()=>({}),createFramebuffer:()=>({}),checkFramebufferStatus:()=>complete?1:0,bindFramebuffer:(_t,fb)=>{framebuffer=fb;},bufferData:(_t,data)=>{if(data instanceof Uint32Array){assert.ok(data.length%3===0);assert.ok(data.every(i=>i<buffers[0].length/10));return;}assert.ok(data instanceof Float32Array);const stride=buffers.length>=7?12:10;assert.equal(data.length%stride,0);for(let n of data)assert.ok(Number.isFinite(n));let tags=new Set();for(let i=9;i<data.length;i+=stride){assert.ok(Number.isInteger(data[i])&&data[i]>=0&&(data[i]<=47||data[i]>=50&&data[i]<=64||(data[i]===70||data[i]===71||data[i]===100)));tags.add(data[i]);}buffers.push({length:data.length,tags});},uniform1f:(name,value)=>calls.push([name,value]),uniform1i:(name,value)=>calls.push([name,value]),drawElements:(_m,n,_t,offset)=>{assert.ok(n>0&&n%3===0&&offset%4===0);draws.push({n,first:offset/4,offscreen:!!framebuffer,indexed:true});},drawArrays:(_m,_f,n)=>{assert.ok(n>0);draws.push({n,first:_f,offscreen:!!framebuffer});}},{get(t,k){return k in t?t[k]:typeof k==='string'&&k===k.toUpperCase()?0:()=>{};}});
  const canvas={clientWidth:960,clientHeight:540,getContext:()=>gl};globalThis.window={devicePixelRatio:1};const renderer=createRenderer(canvas);return {renderer,canvas,buffers,draws,calls};
 }
 const opts={quality:1,motion:false,dayCycle:true,shadows:false};
@@ -71,4 +71,10 @@ test('world LOD reduces submitted landscape geometry without changing obstacles'
  renderer.draw(s,opts);const reduced=renderer.stats;
  assert.ok(reduced.worldVertices<full.worldVertices*.85);assert.equal(reduced.totalWorldVertices,full.totalWorldVertices);
  assert.equal(createHash('sha256').update(JSON.stringify(renderer.obstacles)).digest('hex'),'5f5ec7cc227345fc3a73702e51db714c23803ff9c18b9fa5ac0a7c7677b85711');delete globalThis.window;
+});
+
+test('static indexed world uses smaller GPU storage and retains indexed passes',()=>{
+ const {renderer,draws}=fixture(),s=newState();s.elapsed=5760;renderer.draw(s,{...opts,shadows:true});const stats=renderer.stats;
+ assert.ok(stats.storedWorldVertices<stats.totalWorldVertices);assert.ok(stats.worldGeometryBytes<stats.totalWorldVertices*40);
+ assert.ok(draws.some(d=>d.indexed&&!d.offscreen));assert.ok(draws.some(d=>d.indexed&&d.offscreen));delete globalThis.window;
 });

@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 22B partial: RC18 static tree and architectural detail LOD; 105 local tests and eight native GLES captures passed. RC17 deployed successfully. Confirm RC18 CI. Next: phase 22C, instancing/streaming feasibility and browser frame-time/memory measurement; then phase 23 motorcycle physics. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.
+Phase 22C partial: RC19 lossless indexed static world, 108 local tests and eight RGB-identical GLES captures. RC18 deployed successfully. Confirm RC19 CI. Next: phase 23 motorcycle physics. Instancing/streaming and hardware/browser performance remain open, revisit at world expansion. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.

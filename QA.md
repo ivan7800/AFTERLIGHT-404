@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.19
+
+Base: main 300889c. Validación local previa a CI remoto.
+
+## RC19 — Geometría estática indexada (fase 22C parcial)
+
+- Reutilización exacta de vértices Float32 por sector: posición, normal, color y material deben coincidir bit a bit. Índices Uint32 y drawElements en los pases principal, espejo y sombras; se conservan orden de triángulos, rangos, LOD, colisiones y materiales.
+- Datos de geometría estática: 2.668.770 vértices originales → 1.543.396 almacenados y 2.668.770 índices. VBO + EBO: 106.750.800 → 72.410.920 bytes (101,81 → 69,06 MiB; -32,17 %). Es almacenamiento lógico de buffers, no uso total de VRAM ni RAM. La indexación añade trabajo y memoria temporal al arranque.
+- Ocho capturas WORLD_ONLY de RC18 y RC19 idénticas píxel a píxel en RGB con Mesa llvmpipe. Los contadores anteriores de triángulos enviados, llamadas y sectores coinciden en las ocho escenas; se añaden storedWorldVertices y worldGeometryBytes. No se ha medido el aumento de FPS.
+- QA local: 108/108 pruebas; comprobación adicional de UI con el main.js remoto (hash f10851f); sintaxis JS/MJS, tres shaders GLES y build de 27 módulos. El código de juego modificado y las pruebas coinciden por hash con los probados. RC18 superó CI y Pages en 46733468853. RC19 pendiente de CI remoto.
+- Benchmark opcional: instalar Playwright (python -m pip install playwright; python -m playwright install chromium) y ejecutar python tools/benchmark-browser.py --frames 30. Mide inicio, mediana/p95 de envío y finalización sincronizada con gl.finish en nueve combinaciones de escena y perfil, con resolución y renderer identificados. --software fuerza SwiftShader; no representa FPS jugables ni permite comparar GPU con software. Validación sintáctica correcta; la ejecución local se bloqueó por ERR_BLOCKED_BY_ADMINISTRATOR al navegar al servidor local, antes del benchmark.
+- Instancing y streaming siguen pendientes; la indexación no es equivalente a ellos. Conviene avanzar en la física y retomar el streaming al ampliar el mapa, medir carga y memoria de arranque y validar el benchmark en hardware real.
+
+Reproducción: npm test; node --check; python tools/check-shaders.py; python tools/build-site.py; WORLD_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-indexed; python tools/replay-render.py /tmp/afterlight-indexed. Comparar las imágenes RGB y stats.json con el trazador de RC18. Tres pruebas nuevas cubren equivalencia bit a bit, rangos y ejecución indexada. El humo real en Chromium se mantiene obligatorio en GitHub Actions.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.18
 
 Base: main 8a75eb8. Validación local previa a CI remoto.

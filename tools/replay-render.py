@@ -10,7 +10,7 @@ def fn(name,res,*types): return bind(G,'gl'+name,res,*types)
 createS=fn('CreateShader',U,U); createP=fn('CreateProgram',U); getErr=fn('GetError',U); getS=fn('GetShaderiv',None,U,U,ip); getP=fn('GetProgramiv',None,U,U,ip)
 handles={}; base=Path(sys.argv[1]); calls=json.loads((base/'calls.json').read_text())
 def conv(v): return handles[v['ref']] if isinstance(v,dict) and 'ref' in v else v
-sigs={'attachShader':(U,U),'deleteShader':(U,),'compileShader':(U,),'linkProgram':(U,),'bindVertexArray':(U,),'bindBuffer':(U,U),'enableVertexAttribArray':(U,),'vertexAttribPointer':(U,I,U,Y,I,P),'enable':(U,),'disable':(U,),'bindTexture':(U,U),'texParameteri':(U,U,I),'bindRenderbuffer':(U,U),'renderbufferStorage':(U,U,I,I),'bindFramebuffer':(U,U),'framebufferTexture2D':(U,U,U,U,I),'framebufferRenderbuffer':(U,U,U,U),'viewport':(I,I,I,I),'clear':(U,),'useProgram':(U,),'uniform1f':(I,F),'uniform1i':(I,I),'drawArrays':(U,I,I),'activeTexture':(U,),'generateMipmap':(U,)}
+sigs={'attachShader':(U,U),'deleteShader':(U,),'compileShader':(U,),'linkProgram':(U,),'bindVertexArray':(U,),'bindBuffer':(U,U),'enableVertexAttribArray':(U,),'vertexAttribPointer':(U,I,U,Y,I,P),'enable':(U,),'disable':(U,),'bindTexture':(U,U),'texParameteri':(U,U,I),'bindRenderbuffer':(U,U),'renderbufferStorage':(U,U,I,I),'bindFramebuffer':(U,U),'framebufferTexture2D':(U,U,U,U,I),'framebufferRenderbuffer':(U,U,U,U),'viewport':(I,I,I,I),'clear':(U,),'useProgram':(U,),'uniform1f':(I,F),'uniform1i':(I,I),'drawArrays':(U,I,I),'drawElements':(U,I,U,P),'activeTexture':(U,),'generateMipmap':(U,)}
 for j,rec in enumerate(calls):
  k,args,*result=rec; a=[conv(v) for v in args]; glname=k[0].upper()+k[1:]
  if k=='createShader': handles[result[0]]=createS(*a)
