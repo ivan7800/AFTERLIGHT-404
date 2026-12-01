@@ -50,3 +50,17 @@ test('continuous campaign: ride three opening checkpoints, walk three northern c
 });
 
  test('imported GLB fuel prop uploads and draws only until collected',()=>{const {renderer,buffers,draws}=fixture();assert.equal(buffers[4].length,2520*10);const item=resources.find(r=>r.kind==='fuel');const s=newState();Object.assign(s,{onFoot:true,x:item.x,z:item.z-3.5,parked:null});renderer.draw(s,{...opts,quality:.75});assert.ok(buffers[4].tags.has(100));assert.equal(draws.filter(d=>d.n===180).length,14);const before=draws.length;s.collected.push(item.id);renderer.draw(s,{...opts,quality:.75});assert.ok(!draws.slice(before).some(d=>d.n===180));delete globalThis.window;});
+
+test('actor LOD uses packed draw ranges in main, mirror and shadow passes',()=>{
+ const {renderer,draws}=fixture();const s=newState();s.elapsed=5760;
+ s.life=s.life.filter(a=>a.id==='deer');s.life[0].x=s.x;s.life[0].z=s.z+40;
+ const settings={...opts,shadows:true};
+ for(let i=0;i<4;i++){s.elapsed+=.25;renderer.draw(s,{...settings,actorLOD:false});}
+ // Mirror refreshes on frame 4; all three passes use the high-detail mesh.
+ const high=renderer.stats;assert.ok(high.actorVertices>0&&high.mirrorActorVertices>0&&high.shadowActorVertices>0);
+ const start=draws.length;for(let i=0;i<4;i++){s.elapsed+=.25;renderer.draw(s,settings);}
+ const low=renderer.stats;assert.equal(low.farActors,1);assert.ok(low.actorVertices<high.actorVertices*.55);assert.equal(low.actorVertices,low.mirrorActorVertices);assert.equal(low.actorVertices,low.shadowActorVertices);
+ assert.ok(draws.slice(start).some(d=>d.first===high.actorVertices&&d.n===low.actorVertices&&!d.offscreen));
+ assert.ok(draws.slice(start).some(d=>d.first===high.actorVertices&&d.n===low.actorVertices&&d.offscreen));
+ s.life[0].z=s.z+5;renderer.draw(s,settings);assert.equal(renderer.stats.farActors,0);assert.equal(renderer.stats.actorVertices,high.actorVertices);delete globalThis.window;
+});

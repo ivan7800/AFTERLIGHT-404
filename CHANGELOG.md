@@ -1,3 +1,11 @@
+## RC17 — Niveles de detalle geométrico de actores (fase 22A)
+
+- Dos mallas por tipo de actor, con el mismo esqueleto y un único búfer GPU por tipo. La malla cercana es idéntica a RC16 (hash de los vértices float32); la lejana reduce la teselación radial y de elipsoides, conservando accesorios, huesos y pesos de deformación.
+- Distancias nominales de cambio de 22/32/45 m para Rendimiento/Equilibrado/Alto, con histéresis de 3 m a cada lado. Selección compartida entre vista principal, retrovisor y sombras al renderizar cada pase. Contadores separados de vértices de actores por pase; opción de diagnóstico actorLOD:false.
+- Comparación reproducible a 40 m: Inés 50.214 → 15.360 vértices (-69,41 %); Tomás 47.244 → 14.838 (-68,59 %); ciervo 42.864 → 12.492 (-70,86 %); zorro 32.166 → 9.006 (-72,00 %). No equivale a una mejora de FPS del juego completo. Las mallas adicionales ocupan aproximadamente 2,36 MiB en los VBO (51.696 vértices de 48 bytes).
+- QA local: 103/103 pruebas, sintaxis JS/MJS, tres shaders Mesa GLES 3.2, ocho capturas nativas comparativas y build Pages de 26 módulos. Las diferencias de píxeles de los pares se limitan a las pequeñas regiones de los actores. Sin cambios en física, colisiones, guardados, mapa ni campaña. RC16 superó CI y Pages en 46728437539. RC17 pendiente de CI remoto.
+- Pendiente: LOD de vegetación y arquitectura, instancing, streaming y benchmark de FPS/memoria en navegador y hardware físico. No se ha ampliado el mapa.
+
 ## RC16 — Identidad visual de personajes y fauna (fase 21B)
 
 - Inés y Tomás tienen equipamiento diferenciado, pañuelo, correas y detalles de ropa y mochila; cinta de pelo para Inés y gorro para Tomás. Ciervo y zorro incorporan rasgos faciales; el ciervo gana ramificaciones de cornamenta. Variación continua del color del pelaje sobre la superficie existente.

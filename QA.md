@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.17
+
+Base: main 00bf0d0. Validación local previa a CI remoto.
+
+## RC17 — Niveles de detalle geométrico de actores (fase 22A)
+
+- Dos mallas por tipo de actor, con el mismo esqueleto y un único búfer GPU por tipo. La malla cercana es idéntica a RC16 (hash de los vértices float32); la lejana reduce la teselación radial y de elipsoides, conservando accesorios, huesos y pesos de deformación.
+- Distancias nominales de cambio de 22/32/45 m para Rendimiento/Equilibrado/Alto, con histéresis de 3 m a cada lado. Selección compartida entre vista principal, retrovisor y sombras al renderizar cada pase. Contadores separados de vértices de actores por pase; opción de diagnóstico actorLOD:false.
+- Comparación reproducible a 40 m: Inés 50.214 → 15.360 vértices (-69,41 %); Tomás 47.244 → 14.838 (-68,59 %); ciervo 42.864 → 12.492 (-70,86 %); zorro 32.166 → 9.006 (-72,00 %). No equivale a una mejora de FPS del juego completo. Las mallas adicionales ocupan aproximadamente 2,36 MiB en los VBO (51.696 vértices de 48 bytes).
+- QA local: 103/103 pruebas, sintaxis JS/MJS, tres shaders Mesa GLES 3.2, ocho capturas nativas comparativas y build Pages de 26 módulos. Las diferencias de píxeles de los pares se limitan a las pequeñas regiones de los actores. Sin cambios en física, colisiones, guardados, mapa ni campaña. RC16 superó CI y Pages en 46728437539. RC17 pendiente de CI remoto.
+- Pendiente: LOD de vegetación y arquitectura, instancing, streaming y benchmark de FPS/memoria en navegador y hardware físico. No se ha ampliado el mapa.
+
+Reproducción: `npm test`; `node --check`; `python tools/check-shaders.py`; `python tools/build-site.py`; `LOD_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-lod`; `python tools/replay-render.py /tmp/afterlight-lod`. Los ocho fotogramas se obtuvieron con Mesa llvmpipe; no son pruebas de rendimiento en GPU física. Los tres tests nuevos verifican selección, histéresis, integridad y los rangos de dibujo de los tres pases.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.16
 
 Base: main 04472c9. Validación local previa a CI remoto.

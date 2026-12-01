@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 21A–B: RC15 expedition motorcycle and RC16 actor detail pass. RC16 local 100 tests and eight native GLES actor poses passed. Confirm remote CI. Next: phase 22, geometric LOD and measured performance. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.
+Phase 22A: RC17 actor geometric LOD, packed VBOs and per-pass counters; 103 local tests and eight native GLES captures passed. RC16 deployed successfully. Confirm RC17 remote CI. Next: phase 22B, vegetation and architecture LOD/instancing, followed by browser performance measurements. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.
