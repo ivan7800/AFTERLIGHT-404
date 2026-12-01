@@ -1,5 +1,5 @@
 // Authored cartography. All coordinates are metres; z increases north.
-export const bounds=Object.freeze({minX:-410,maxX:410,minZ:-130,maxZ:1850});
+export const bounds=Object.freeze({minX:-410,maxX:410,minZ:-130,maxZ:2400});
 export const roadX=z=>56*Math.sin(z/155)+25*Math.sin(z/67)+12*Math.sin(z/33);
 export const roadSlope=z=>56/155*Math.cos(z/155)+25/67*Math.cos(z/67)+12/33*Math.cos(z/33);
 const branch=(id,name,start,end,offset)=>Object.freeze({id,name,start,end,offset});
@@ -8,7 +8,8 @@ export const routes=Object.freeze([
  branch('west','Ruta del lago',305,665,-175),
  branch('east','Ruta de los talleres',450,895,180),
  branch('north','Paso del observatorio',845,1215,-165),
- branch('highland','Camino de la cantera',1260,1810,-185)
+ branch('highland','Camino de la cantera',1260,1810,-185),
+ branch('alpine','Travesía de las Agujas',1890,2390,185)
 ]);
 export function routeX(r,z){const t=Math.max(0,Math.min(1,(z-r.start)/(r.end-r.start)));return roadX(z)+r.offset*Math.sin(Math.PI*t)**2;}
 export function routeSlope(r,z){const t=(z-r.start)/(r.end-r.start);return roadSlope(z)+(t>0&&t<1?r.offset*Math.PI*Math.sin(2*Math.PI*t)/(r.end-r.start):0);}
@@ -26,11 +27,15 @@ export const sites=Object.freeze([
  site('pump','Estación de bombeo','pump','highland',1430,-30,'El agua dejó de circular cuando sellaron la conducción del norte. Las marcas de inspección terminan de golpe.'),
  site('quarry','Cantera de la Umbría','quarry','main',1515,34,'Los bloques de piedra esperan un convoy que nunca llegó. En la pared queda una flecha hacia el apartadero.'),
  site('rail','Apartadero de la frontera','rail','highland',1665,-32,'Los raíles se pierden entre los pinos. El último vagón lleva pintado el número 47.'),
- site('frontier','Mirador de la frontera','frontier','main',1805,24,'Desde el límite del valle se distinguen otras montañas. La señal llega más débil, pero todavía responde.')
+ site('frontier','Mirador de la frontera','frontier','main',1805,24,'Desde el límite del valle se distinguen otras montañas. La señal llega más débil, pero todavía responde.'),
+ site('needles','Paso de las Agujas','needles','main',1950,-34,'Dos agujas de caliza marcan el paso. La antigua carretera desaparece bajo la piedra, pero una pista sigue hacia el este.'),
+ site('chapel','Ermita del Deshielo','chapel','alpine',2150,34,'La campana lleva años inmóvil. En el dintel alguien grabó los nombres de los últimos caminantes.'),
+ site('relay','Repetidor de la cordillera','relay','main',2350,34,'La antena domina la divisoria. Su caja de control conserva una fecha posterior al apagón.')
 ]);
 // A short gravel driveway links each authored arrival area to its parent road.
 export function accessStart(p){return routeX(routes.find(r=>r.id===p.route),p.z);}
 export function accessDistance(x,z){let d=Infinity;for(const p of sites){if(Math.abs(z-p.z)>8)continue;const a=accessStart(p),cx=Math.max(Math.min(a,p.x),Math.min(Math.max(a,p.x),x));d=Math.min(d,Math.hypot(x-cx,z-p.z));}return d;}
+export const regionAt=z=>z>=1850?'Cordillera Blanca':z>=1230?'Frontera norte':z>=845?'Montes del observatorio':z>=305?'San Telmo y el lago':'Valle violeta';
 export const siteDistance=(s,p)=>Math.hypot(s.x-p.x,s.z-p.z);
 export function nearestSite(s,radius=Infinity){let best=null,d=radius;for(const p of sites){const n=siteDistance(s,p);if(n<d){best=p;d=n;}}return best;}
 // Spatial index: only collision candidates near the vehicle are inspected.

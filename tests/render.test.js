@@ -95,3 +95,21 @@ test('northern expansion can be ridden continuously through the quarry branch an
  renderer.draw(restored,{...opts,quality:.75});assert.ok(renderer.stats.worldVertices>0);
  delete globalThis.window;
 });
+
+test('alpine route is continuously navigable and the new map can be saved',()=>{
+ const {renderer}=fixture(),s=newState(),r=routes.find(p=>p.id==='alpine');
+ s.z=1860;s.x=roadX(s.z);s.yaw=Math.atan2(roadX(s.z+2)-s.x,2);let ticks=0;
+ while(s.z<2395&&ticks++<4000){
+  const targetZ=s.z+8,targetX=targetZ>=r.start&&targetZ<=r.end?routeX(r,targetZ):roadX(targetZ);
+  const heading=Math.atan2(targetX-s.x,targetZ-s.z),error=Math.atan2(Math.sin(heading-s.yaw),Math.cos(heading-s.yaw));
+  step(s,{throttle:s.speed<9?1:0,brake:s.speed>11?.5:0,turn:Math.max(-1,Math.min(1,error*3)),reverse:false},.05,renderer.collision);
+  assert.equal(recoveryNeeded(s,renderer.collision),false);
+  if(s.z>r.start+12&&s.z<r.end-12)assert.ok(Math.abs(s.x-routeX(r,s.z))<12,'Left alpine branch');
+ }
+ assert.ok(s.z>=2395&&ticks<4000&&s.fuel>0);assert.equal(s.stage,0);
+ const restored=validateSave({version:1,state:s});assert.ok(restored);assert.equal(restored.z,s.z);
+ renderer.draw(restored,{...opts,quality:.75});assert.ok(renderer.stats.worldVertices>0);
+ assert.equal(renderer.obstacles.filter(o=>o.z<1850).length,1239);
+ console.log('ALPINE METRICS',JSON.stringify({obstacles:renderer.obstacles.length,legacyHash:createHash('sha256').update(JSON.stringify(renderer.obstacles.filter(o=>o.z<1850))).digest('hex'),ticks,seconds:ticks*.05,...renderer.stats}));
+ delete globalThis.window;
+});

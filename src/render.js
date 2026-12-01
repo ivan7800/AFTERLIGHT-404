@@ -139,18 +139,18 @@ function upload(gl,m){let vao=gl.createVertexArray();gl.bindVertexArray(vao);con
 const matmul=(a,b)=>{let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o;};
 function view(eye,f,r,u){return new Float32Array([r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,eye),-dot(u,eye),dot(f,eye),1]);}
 function proj(aspect){let t=1/Math.tan(.55),n=.045,f=1800;return new Float32Array([t/aspect,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]);}
-function groundColor(x,z){const d=distRoad(x,z);let v=.5+.3*Math.sin(x*.09+z*.06)+.2*Math.cos(z*.17-x*.03);let col=blend(rgb('405b49'),rgb('818259'),clamp(v,0,1));if(d<8)col=blend(rgb('817059'),col,clamp((d-5)/3,0,1));if(d>11&&d<75&&z<310&&z>-110&&Math.sin(z*.035+x*.07)>.05)col=blend(col,rgb('75619b'),.52);return col;}
+function groundColor(x,z){const d=distRoad(x,z);let v=.5+.3*Math.sin(x*.09+z*.06)+.2*Math.cos(z*.17-x*.03);let col=blend(rgb('405b49'),rgb('818259'),clamp(v,0,1));if(d<8)col=blend(rgb('817059'),col,clamp((d-5)/3,0,1));if(d>11&&d<75&&z<310&&z>-110&&Math.sin(z*.035+x*.07)>.05)col=blend(col,rgb('75619b'),.52);const alpine=clamp((z-1850)/135,0,1),rock=blend(rgb('656c6e'),rgb('bdc1bb'),clamp(v,0,1));col=blend(col,rock,alpine*clamp((d-6)/20,0,1));return col;}
 function world(){seed=31283;const m=new Mesh(),obs=[],lodRanges=[];
  const lod=(start,x,z,level)=>{if(m.a.length>start)lodRanges.push({start,end:m.a.length,x,z,level});};
  m.minor=(x,z,draw)=>{const start=m.a.length;draw();lod(start,x,z,'near');};const normal=(x,z)=>norm(V(height(x-1,z)-height(x+1,z),2,height(x,z-1)-height(x,z+1)));// A road-aligned terrain grid keeps the visible road on the same height field.
 m.material=1;const offsets=terrainOffsets(),visualY=(x,z)=>meshSurfaceHeight(x,z,height,roadX,roadSlope,offsets);
 // Cache two adjacent rows: identical vertices, normals and colours, fewer height evaluations.
 const terrainRow=z=>{const centre=roadX(z),scale=Math.sqrt(1+roadSlope(z)**2);return offsets.map(o=>{const x=centre+o*scale;return {p:V(x,height(x,z),z),n:normal(x,z),c:groundColor(x,z)};});};
-let row=terrainRow(-220);for(let z=-220;z<2080;z+=5){const next=terrainRow(z+5);for(let i=0;i<offsets.length-1;i++){const a=row[i],b=row[i+1],c=next[i+1],d=next[i];m.triColors(a.p,b.p,c.p,[a.c,b.c,c.c],[a.n,b.n,c.n]);m.triColors(a.p,c.p,d.p,[a.c,c.c,d.c],[a.n,c.n,d.n]);}row=next;}m.material=2;
+let row=terrainRow(-220);for(let z=-220;z<2630;z+=5){const next=terrainRow(z+5);for(let i=0;i<offsets.length-1;i++){const a=row[i],b=row[i+1],c=next[i+1],d=next[i];m.triColors(a.p,b.p,c.p,[a.c,b.c,c.c],[a.n,b.n,c.n]);m.triColors(a.p,c.p,d.p,[a.c,c.c,d.c],[a.n,c.n,d.n]);}row=next;}m.material=2;
 // Secondary roads share the exact same height field and surface classifier as the bike.
-const northRoadRandom=visualRandom(42047);
+const northRoadRandom=visualRandom(42047),alpineRoadRandom=visualRandom(82407);
 for(const r of routes){m.material=r.id==='main'?2:19;const roadP=(z,o,l)=>{let x=routeX(r,z)+o*Math.hypot(1,routeSlope(r,z));return V(x,height(x,z)+l,z);};const lift=r.id==='main'?.14:.24;
-for(let z=r.start;z<r.end;z+=2.5){let next=Math.min(z+2.5,r.end);if(r.id!=='main'&&Math.abs(routeX(r,z)-roadX(z))<1&&Math.abs(routeX(r,next)-roadX(next))<1)continue;for(let [a,b,col] of [[-5.8,-4.8,'8f8067'],[-4.8,4.8,r.id==='main'?'bc9b70':'a99b80'],[4.8,5.8,'8f8067']]){let c=mul(rgb(col),.97+(z>=1230?northRoadRandom():rand())*.06);m.quad(roadP(z,a,lift),roadP(z,b,lift),roadP(next,b,lift),roadP(next,a,lift),c);}}}
+for(let z=r.start;z<r.end;z+=2.5){let next=Math.min(z+2.5,r.end);if(r.id!=='main'&&Math.abs(routeX(r,z)-roadX(z))<1&&Math.abs(routeX(r,next)-roadX(next))<1)continue;for(let [a,b,col] of [[-5.8,-4.8,'8f8067'],[-4.8,4.8,r.id==='main'?'bc9b70':'a99b80'],[4.8,5.8,'8f8067']]){let c=mul(rgb(col),.97+(z>=1850?alpineRoadRandom():z>=1230?northRoadRandom():rand())*.06);m.quad(roadP(z,a,lift),roadP(z,b,lift),roadP(next,b,lift),roadP(next,a,lift),c);}}}
 // Short service drives are sampled directly on the same terrain.
 m.material=19;
 for(const p of sites){let start=accessStart(p),lo=Math.min(start,p.x),hi=Math.max(start,p.x);for(let x=lo;x<hi;x+=2){let end=Math.min(x+2,hi),z=p.z;if(distRoad((x+end)/2,z)<4)continue;const at=(x,z)=>V(x,height(x,z)+.29,z);m.quad(at(x,z-2.6),at(end,z-2.6),at(end,z+2.6),at(x,z+2.6),rgb('998a73'));}}
@@ -219,6 +219,35 @@ for(const p of sites){let {x,z,kind}=p,side=Math.sign(x-routeX(routes.find(r=>r.
  if(kind==='quarry'){for(let i=0;i<4;i++){const xx=px+side*(4+i*5),zz=z+12+(i%2)*8;solid(xx,zz,4,4,2+i*.55,stone);}const zz=z-13;house(px,zz,8,6,3.8,stone);}
  if(kind==='rail'){const xx=px+side*8;for(let i=0;i<9;i++){const zz=z-24+i*6,yy=height(xx,zz);m.box(xx,yy+.08,zz,3.4,.15,.35,wood);}for(const dx of [-.9,.9])for(let i=0;i<24;i++){const a=z-25+i*2,b=a+2;m.tube(V(xx+dx,height(xx+dx,a)+.23,a),V(xx+dx,height(xx+dx,b)+.23,b),.045,.045,steel,6);}const zz=z+8,yy=solid(xx,zz,4,12,3,steel);m.box(xx,yy+3,zz,4.4,.3,12.4,roof);house(px,z-16,6,5,3.5,stone);}
  if(kind==='frontier'){const zz=z+10,yy=solid(px,zz,4,4,5,stone);m.box(px,yy+5,zz,5,.3,5,roof);for(const dz of [-4,0,4]){const xx=px-side*5,qy=post(xx,z+dz,1.1);m.box(xx,qy+.83,z+dz,.14,.12,3.5,wood);}}
+ if(kind==='needles'){
+  // Paired eroded rock pinnacles, clear of the service drive.
+  for(const [dx,dz,h,r] of [[11,-13,15,2.4],[15,16,21,3.0],[23,23,9,1.8]]){const xx=px+side*dx,zz=z+dz,yy=height(xx,zz);const profile=[[0,1.08],[.23,.94],[.48,.78],[.72,.59],[.91,.37],[1,.16]],ring=(level,k)=>{const [t,scale]=profile[level],a=k*Math.PI/4,rr=r*scale*(.86+.14*Math.sin(k*2.7+level*.9));return V(xx+side*t*.9+Math.cos(a)*rr,yy-1+t*(h+1)+Math.sin(k*3.1+level)*.22,zz+Math.sin(a)*rr+t*.45);};for(let level=0;level<profile.length-1;level++)for(let k=0;k<8;k++){const a=ring(level,k),b=ring(level,k+1),c=ring(level+1,k+1),d=ring(level+1,k),col=tag(rgb(['777f7e','9ca49f','b8bdb8'][(k+level)%3]),47);m.quad(a,b,c,d,col);}for(let k=0;k<8;k++)m.tri(ring(5,k),ring(5,k+1),V(xx+side*.9,yy+h+.10,zz+.45),tag(rgb('b8bdb8'),47));obs.push({x:xx,z:zz,r:r+1});}
+  for(const dz of [-5,5]){const xx=px,qz=z+dz,yy=post(xx,qz,1.15);m.box(xx,yy+.88,qz,.15,.12,3,wood);}
+ }
+ if(kind==='chapel'){
+  const zz=z+13,base=height(px,zz),front=zz-3.5;house(px,zz,8,7,4.7,rgb('b5b6ad'));
+  // Distinct chapel front: stone arch, rose window and a ridge cross.
+  const limestone=tag(rgb('c2c0b1'),40),darkGlass=tag(rgb('424d56'),45),arch=[];
+  for(let k=0;k<=16;k++){const a=k*Math.PI/16;arch.push(V(px+1.15*Math.cos(a),base+1.65+1.15*Math.sin(a),front-.32));}
+  for(let k=0;k<16;k++)m.tube(arch[k],arch[k+1],.11,.11,limestone,8);
+  for(const sign of [-1,1])m.box(px+sign*1.15,base+.04,front-.32,.22,1.63,.18,limestone);
+  discXY(m,px,base+3.68,front-.21,.57,.57,darkGlass,24);ringXY(m,px,base+3.68,front-.26,.70,.70,.12,limestone,24);
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;m.tube(V(px,base+3.68,front-.29),V(px+.54*Math.cos(a),base+3.68+.54*Math.sin(a),front-.29),.025,.025,limestone,6);}
+  m.box(px,base+6.32,front+.15,.11,.90,.11,steel);m.box(px,base+6.86,front+.15,.61,.11,.11,steel);
+  const xx=px+side*7,qz=zz-3,yy=solid(xx,qz,2.8,2.8,9,rgb('9b9c94'));
+  m.tube(V(xx,yy+9,qz),V(xx,yy+11,qz),2.1,0,tag(rgb('5c6568'),43),4);
+  m.box(xx,yy+7.6,qz-1.49,1.2,1.15,.10,tag(rgb('30393c'),43));m.ellipsoid(V(xx,yy+8.05,qz-1.59),V(.29,.40,.20),tag(rgb('96805d'),43),12,8);
+  for(const dz of [-12,11]){const qx=px+side*14,qz=z+dz,qy=height(qx,qz);m.box(qx,qy-.15,qz,2.1,1.2,1.1,stone);obs.push({x:qx,z:qz,r:1.2});}
+ }
+ if(kind==='relay'){
+  const zz=z+15,yy=solid(px,zz,7,7,3.4,steel);m.box(px,yy+3.4,zz,8,.35,8,roof);
+  const xx=px+side*12,qz=z+12,qy=height(xx,qz),top=qy+27;
+  for(const sx of [-1,1])for(const sz of [-1,1]){m.tube(V(xx+sx*2.0,qy-1,qz+sz*2),V(xx+sx*.48,top,qz+sz*.48),.12,.09,steel,8);}
+  for(let i=0;i<6;i++){const a=qy+i*4.4,b=a+4.4,r=2-i*.25,q=r-.25;for(const sign of [-1,1]){m.tube(V(xx-r,a,qz+sign*r),V(xx+q,b,qz+sign*q),.075,.075,steel,6);m.tube(V(xx+sign*r,a,qz-r),V(xx+sign*q,b,qz+q),.075,.075,steel,6);}}
+  m.tube(V(xx,top-1,qz),V(xx,top+5,qz),.08,.04,steel,8);m.ellipsoid(V(xx,top+4.6,qz),V(.18,.22,.18),tag(rgb('d8ac79'),9),12,8);
+  for(const dy of [0,2]){m.box(xx+1,top-5+dy,qz,2,.8,.25,tag(rgb('b8c0bb'),43));}
+  obs.push({x:xx,z:qz,r:3.1});
+ }
  if(kind==='shelter'){house(px,z+7,8,7,4,wood);let xx=px+side*7,zz=z-6;let yy=height(xx,zz);m.tube(V(xx,yy,zz),V(xx,yy+.55,zz),1.1,1.1,roof,12);m.tube(V(xx,yy+.55,zz),V(xx,yy+.9,zz),.42,.22,amber,10);obs.push({x:xx,z:zz,r:1.1});}
 }
 for(let i=0;i<14;i++){let x=190+(rand()-.5)*80,z=690+(rand()-.5)*72,y=height(x,z),w=12+rand()*12,d=12+rand()*8,h=12+rand()*21;if(distRoad(x,z)<Math.hypot(w,d)/2+7||sites.some(p=>Math.hypot(p.x-x,p.z-z)<40))continue;let bottom=foundation(x,z,w,d);m.box(x,bottom,z,w,y+h-bottom,d,tag(rgb('696a77'),41));industrialFacade(m,{x,z,w,d,y,h});m.box(x,y+5,z-d/2-.1,5,1.2,.2,tag(rgb('e6b56c'),13));obs.push({x,z,r:Math.hypot(w,d)/2});}
@@ -235,6 +264,13 @@ for(const [cx,cz] of [[-280,1340],[225,1400],[-310,1540],[200,1660],[-250,1770]]
  m.tube(V(x,y,z),V(x,y+h*.76,z),.19,.07,tag(rgb('5c453a'),46),5);
  for(let j=0;j<5;j++){const sy=y+h*(.12+j*.145),rr=r*(1-j*.16);m.tube(V(x,sy,z),V(x,sy+h*.43,z),rr,.02,rgb(j%2?'345448':'3e6251'),5);}
  lod(farStart,x,z,'far');obs.push({x,z,r:.45});
+}
+// Alpine scree clusters are authored by location, with their own deterministic stream.
+m.material=0;const screeRandom=visualRandom(84047);
+for(const [cx,cz] of [[-220,1930],[230,1980],[-250,2100],[315,2260],[-180,2350]])for(let i=0;i<20;i++){
+ const x=cx+(screeRandom()-.5)*95,z=cz+(screeRandom()-.5)*80,r=.5+screeRandom()*2.2;
+ if(distRoad(x,z)<13||accessDistance(x,z)<5||sites.some(p=>Math.hypot(p.x-x,p.z-z)<55))continue;
+ const y=visualY(x,z);m.ellipsoid(V(x,y+r*.25,z),V(r,r*.8,r*.73),tag(rgb(i%3?'a7aaa3':'777e7d'),47),9,5);if(r>.8)obs.push({x,z,r:r*.75});
 }
 return {m,obs,detailStart,detailEnd,lodRanges};}
 export function cockpit(){

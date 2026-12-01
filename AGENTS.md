@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 24B partial: RC23 three frontier interiors and a persistent optional investigation; 121 local tests and six native GLES views passed. RC22 deployed successfully. Confirm RC23 CI. Next: phase 24C, further authored geographic expansion with terrain/streaming constraints, then phase 25 architectural fidelity and interactive interiors. Hardware/browser performance and manual art validation remain open.
+Phase 24C: RC24 Cordillera Blanca, 2.0746 km² gross map, six roads and fifteen sites; 123 local tests and three native GLES views passed. RC23 deployed successfully. Confirm RC24 CI. Next: phase 25A, architecture fidelity and meaningful interactive interiors; continue expanding the map in later batches with streaming and density constraints. Hardware/browser performance and manual art validation remain open.

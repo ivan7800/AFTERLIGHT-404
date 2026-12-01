@@ -1,8 +1,17 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.23 · Candidata de publicación**
+**v1.0.0-rc.24 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC24 — Cordillera Blanca (fase 24C)
+
+- Límite norte ampliado de z=1850 a z=2400: 820 × 2530 m, área rectangular bruta de 2,0746 km² (+27,78 % respecto a RC23). El eje principal añade 609,94 m y la Travesía de las Agujas 759,44 m de trazado aproximado, medidos integrando la pendiente horizontal; total aproximado de carreteras 5,83 km.
+- Nueva región de caliza clara, pendiente gradual y relieves laterales. El mapa identifica cinco franjas regionales por posición. Paso de las Agujas con pináculos de roca irregulares, Ermita del Deshielo con portal arqueado, rosetón, cruz y campanario, Repetidor de la cordillera con torre de aproximadamente 32 m; cinco agrupaciones de derrubios rocosos deterministas. Tres descubrimientos nuevos (15 en total). Los edificios nuevos son exteriores cerrados, no interiores ni nuevos capítulos.
+- Se preservan los 1.239 obstáculos anteriores con hash SHA-256 22208209179b496213170cac8913a013d03b27c078ba58b56b25d297a256c9c6; 1.340 obstáculos en total. El valle conserva terreno, trazados, guardados y campaña; la cordillera distante se desplaza para quedar fuera del mapa jugable. La cartografía amplía el objetivo de descubrimientos.
+- Almacenamiento lógico del VBO+EBO estático: 77.858.720 → 80.976.048 bytes (+4,00 %); no equivale a memoria total ni a FPS. La región conserva resolución longitudinal de malla de 5 m; no se ha implementado streaming.
+- QA local final: 123/123 pruebas (73,32 s), dos nuevas pruebas de región y conducción continua, 1.765 pasos de simulación de 0,05 s desde z=1860 hasta z>=2395, sin teletransporte durante el recorrido, sin bloqueo ni pérdida de guardado. Se conserva recorrido completo de campaña. Sintaxis JS/MJS y build de 29 módulos correctos; tres shaders compilados y enlazados, tres capturas ALPINE_ONLY sin errores GL (Mesa GLES 3.2 llvmpipe). Se repitió la suite completa tras mejorar la ermita y los pináculos. RC23 superó Quality, Chromium y Pages en 46745221998. RC24 pendiente de CI remoto.
+- Pendiente: densidad y calidad artística de la nueva región, interiores y misiones nuevas, streaming/instancing, medidas reales de hardware y validación manual. Se mantiene una estructura cartográfica longitudinal, todavía lejos del objetivo de 8–12 km².
 
 ## RC23 — El convoy que no llegó (fase 24B, contenido de la frontera)
 
@@ -145,7 +154,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 
 - Motor WebGL 2 nativo con materiales procedurales diferenciados, terreno alineado a carretera, iluminación de estilo cinematográfico aproximada, niebla atmosférica, cielo procedural y sol.
 - Carretera sinuosa, campos de lavanda estilizados, pinos, lago, rocas, refugios y una ciudadela industrial lejana.
-- Mundo determinista: geometría original generada desde funciones de altura y una semilla fija. Área rectangular bruta de 820 × 1980 m (1,62 km², incluida la zona de lago). No es un mapa de 16 km².
+- Mundo determinista: geometría original generada desde funciones de altura y una semilla fija. Área rectangular bruta de 820 × 2530 m (2,07 km², incluida la zona de lago). No es un mapa de 16 km².
 - Motocicleta procedural, cockpit con manos, manillar, velocímetro analógico animado según velocidad y retrovisores con vista trasera renderizada a 320 × 180 compartida (aproximación, no reflexión óptica individual), cámara exterior con motorista.
 - Simulación arcade con subpasos de hasta 1/120 s, aceleración progresiva, tres superficies, adherencia, frenada, marcha atrás, inclinación, suspensión amortiguada, combustible y colisiones simplificadas.
 - Campaña de seis capítulos, cuatro objetivos secundarios, tres desenlaces, mapa, distancia, interfaz, sonido sintetizado de motor, viento, rodadura e impactos, pausa, opciones gráficas y de reducción de movimiento, guardado local y autoguardado.
@@ -216,7 +225,7 @@ Campaña breve jugable con lógica completa y tres desenlaces, todavía no certi
 ## Mundo abierto — v0.4.0
 
 - Límites de conducción: x de -410 a 410 m; z de -130 a 1230 m. Área rectangular bruta de 1,1152 km² (no toda es transitable).
-- Cinco carreteras conectadas, aproximadamente 4,46 km sumando los ejes, más doce accesos cortos. Las cuatro rutas alternativas salen del eje principal y regresan a él.
+- Seis carreteras conectadas, aproximadamente 5,83 km sumando los ejes, más quince accesos cortos. Las cinco rutas alternativas salen del eje principal y regresan a él.
 - Ocho lugares opcionales con posiciones diseñadas: Mirador Violeta, Puesto del Eco, San Telmo, Estación Kilómetro 47, Taller del Viaducto, Pórtico de mantenimiento, Observatorio del Norte y Refugio de la cresta.
 - Explanadas y accesos con grava; descubrimiento automático a menos de 26 m, interacción con E/X a baja velocidad. La estación opcional reposta una sola vez. Tres de esos lugares forman ahora la segunda mitad de la campaña. Los demás son opcionales.
 - Mapa actualizado con rutas alternativas, accesos, símbolos y leyenda de descubrimientos. Los descubrimientos y el repostaje se conservan en el guardado v1, con valores predeterminados para partidas antiguas.

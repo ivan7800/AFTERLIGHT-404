@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.24
+
+Base: main ae182b9. Validación local previa a CI remoto.
+
+## RC24 — Cordillera Blanca (fase 24C)
+
+- Límite norte ampliado de z=1850 a z=2400: 820 × 2530 m, área rectangular bruta de 2,0746 km² (+27,78 % respecto a RC23). El eje principal añade 609,94 m y la Travesía de las Agujas 759,44 m de trazado aproximado, medidos integrando la pendiente horizontal; total aproximado de carreteras 5,83 km.
+- Nueva región de caliza clara, pendiente gradual y relieves laterales. El mapa identifica cinco franjas regionales por posición. Paso de las Agujas con pináculos de roca irregulares, Ermita del Deshielo con portal arqueado, rosetón, cruz y campanario, Repetidor de la cordillera con torre de aproximadamente 32 m; cinco agrupaciones de derrubios rocosos deterministas. Tres descubrimientos nuevos (15 en total). Los edificios nuevos son exteriores cerrados, no interiores ni nuevos capítulos.
+- Se preservan los 1.239 obstáculos anteriores con hash SHA-256 22208209179b496213170cac8913a013d03b27c078ba58b56b25d297a256c9c6; 1.340 obstáculos en total. El valle conserva terreno, trazados, guardados y campaña; la cordillera distante se desplaza para quedar fuera del mapa jugable. La cartografía amplía el objetivo de descubrimientos.
+- Almacenamiento lógico del VBO+EBO estático: 77.858.720 → 80.976.048 bytes (+4,00 %); no equivale a memoria total ni a FPS. La región conserva resolución longitudinal de malla de 5 m; no se ha implementado streaming.
+- QA local final: 123/123 pruebas (73,32 s), dos nuevas pruebas de región y conducción continua, 1.765 pasos de simulación de 0,05 s desde z=1860 hasta z>=2395, sin teletransporte durante el recorrido, sin bloqueo ni pérdida de guardado. Se conserva recorrido completo de campaña. Sintaxis JS/MJS y build de 29 módulos correctos; tres shaders compilados y enlazados, tres capturas ALPINE_ONLY sin errores GL (Mesa GLES 3.2 llvmpipe). Se repitió la suite completa tras mejorar la ermita y los pináculos. RC23 superó Quality, Chromium y Pages en 46745221998. RC24 pendiente de CI remoto.
+- Pendiente: densidad y calidad artística de la nueva región, interiores y misiones nuevas, streaming/instancing, medidas reales de hardware y validación manual. Se mantiene una estructura cartográfica longitudinal, todavía lejos del objetivo de 8–12 km².
+
+Reproducción: npm test; node --check; python tools/build-site.py; python tools/check-shaders.py; ALPINE_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-alpine; python tools/replay-render.py /tmp/afterlight-alpine. Comparación de almacenamiento con stats del mismo renderizador en RC23. Pruebas automatizadas y render software no sustituyen partida manual ni hardware físico. Smoke obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.23
 
 Base: main 9077c00. Validación local previa a CI remoto.
