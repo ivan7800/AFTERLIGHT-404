@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 21A: expedition motorcycle and seated rider geometry implemented in RC15; local 98 tests and six native GLES views passed. Check remote CI before claiming publication. Next: phase 21B, character and fauna asset quality; then phase 22, geometric LOD and measured performance.
+Phase 21A–B: RC15 expedition motorcycle and RC16 actor detail pass. RC16 local 100 tests and eight native GLES actor poses passed. Confirm remote CI. Next: phase 22, geometric LOD and measured performance. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.

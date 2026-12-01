@@ -1,3 +1,4 @@
+import {refineActor} from './actor-detail.js';
 import {expeditionDetails} from './bike-model.js';
 import {lake} from './terrain.js';
 import {bindSkeleton,skinMatrices,skinMesh} from './skinning.js';
@@ -291,6 +292,7 @@ export function actorMesh(kind,continuous=false){
  bone(10);if(deer){E(0,-.05,-.09,.083,.10,.14,body);E(0,-.075,-.112,.067,.067,.111,light);}else{sweep(m,[[0,0,0],[0,-.035,-.11],[0,-.07,-.24],[0,-.04,-.36],[0,-.018,-.43]],[.053,.091,.098,.064,.005],rgb(body),20);E(0,-.027,-.365,.061,.062,.078,light);}
  for(let i=0;i<4;i++){const front=i<2;bone(1+i*2);const u=deer?(front?.069:.097):(front?.036:.052),k=deer?.044:.025;E(0,-.035*f,0,u*1.12,u*1.4,u*1.1,body);if(continuous){sweep(m,[[0,-.015*f,0],[0,-p.upper*.65,0],[0,-p.upper*.85,0],[0,-p.upper,0],[0,-p.upper*1.15,0],[0,-p.upper-p.lower,0]],[u,(u+k)*.5,k*1.1,k,k*.87,deer?.026:.014],rgb(body),18);}else T([0,-.015*f,0],[0,-p.upper,0],u,k,body);bone(2+i*2);if(!continuous){E(0,0,0,k,k,k,body);T([0,0,0],[0,-p.lower,0],k,deer?.026:.014,dark);}bone(11+i);E(0,-p.foot*.40,deer?.018:.025,deer?.039:.028,p.foot*.60,deer?.062:.047,dark,18,10);if(deer)T([0,-.046,.058],[0,-.025,.060],.003,.003,light,8);}
  }
+ refineActor(m,kind,rgb,sweep);
  return m;
 }
 export function createRenderer(canvas){

@@ -1,3 +1,17 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.16
+
+Base: main 04472c9. Validación local previa a CI remoto.
+
+## RC16 — Identidad visual de personajes y fauna (fase 21B)
+
+- Inés y Tomás tienen equipamiento diferenciado, pañuelo, correas y detalles de ropa y mochila; cinta de pelo para Inés y gorro para Tomás. Ciervo y zorro incorporan rasgos faciales; el ciervo gana ramificaciones de cornamenta. Variación continua del color del pelaje sobre la superficie existente.
+- Accesorios vinculados a los huesos existentes y validados en pose. Sin cambios en IA, navegación, colisiones, campaña ni guardados. Recursos procedurales originales, no modelos escaneados ni pelaje físico.
+- QA local: 100/100 pruebas; sintaxis JS/MJS correcta; tres programas gráficos compilados y enlazados con Mesa GLES 3.2; ocho poses renderizadas sin errores GL; build Pages de 25 módulos. Dos pruebas nuevas verifican identidad, huesos, deformación, límite de 65.000 vértices por malla y variación cromática. Rendimiento físico y revisión artística manual pendientes. CI remoto pendiente para RC16.
+
+Comprobaciones: `npm test`; `node --check`; `python tools/check-shaders.py`; `python tools/build-site.py`; `SKIN_ONLY=1 node tools/trace-render.mjs`; `python tools/replay-render.py`. Las capturas son de Mesa llvmpipe y no certifican calidad artística ni FPS de hardware real.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.15
 
 Base: main 1a1a7fe; fase 21A parcial. Validación local previa a CI remoto.
