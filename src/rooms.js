@@ -7,5 +7,7 @@ export const rooms=[
  room('shelter',14,7,8,7,4,[['parts',-2,1.5,'Caja de herramientas'],['fuel',2,1.5,'Combustible de emergencia'],['note',0,2.4,'Cuaderno de viajeros','La luz de la Ciudadela nunca se apagó. Desde la cresta todavía se oye la llamada.']]),
  room('pump',14,13,10,8,4,[['fuel',-2,2,'Reserva de la estación'],['note',2,2,'Registro de presión','03:17. Cerramos la válvula norte. La presión subió con las bombas detenidas. El ingeniero dejó su copia del registro en la cantera.']]),
  room('quarry',14,-13,8,6,3.8,[['parts',-1.8,1.4,'Repuestos de la cantera'],['note',1.8,1.4,'Parte del turno nocturno','No era una vibración de las máquinas. La roca devolvía nuestras conversaciones. Mandamos la última cinta al apartadero antes de abandonar el turno.']]),
- room('rail',14,-16,6,5,3.5,[['note',0,1.2,'Manifiesto del vagón 47','El vagón salió vacío de San Telmo. En la frontera aparecieron cuarenta y siete nombres escritos por dentro. La vía quedó clausurada. No llevamos la cinta más allá.']])
+ room('rail',14,-16,6,5,3.5,[['note',0,1.2,'Manifiesto del vagón 47','El vagón salió vacío de San Telmo. En la frontera aparecieron cuarenta y siete nombres escritos por dentro. La vía quedó clausurada. No llevamos la cinta más allá.']]),
+ room('chapel',14,13,8,7,4.7,[['note',0,1.4,'Cuaderno del campanero','La campana marca el retorno, no las horas. Diecinueve abre el circuito; cuarenta y siete separa la voz del eco. El operador dejó instrucciones en el repetidor.']]),
+ room('relay',14,15,7,7,3.4,[['note',1.8,1.3,'Instrucciones del repetidor','Activa la iluminación de emergencia y ajusta la frecuencia de escucha según el cuaderno de la ermita. Si la portadora se estabiliza, conserva el canal.']])
 ];

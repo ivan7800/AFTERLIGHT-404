@@ -51,7 +51,8 @@ jobs:
         run: |
           for attempt in {1..18}; do
             if ids="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$PAGES_ARTIFACT" --jq '.artifacts[] | select(.expired == false) | .id')" && [[ "$ids" =~ ^[0-9]+$ ]]; then
-              echo "Pages artifact visible: $ids"
+              echo "Pages artifact visible: $ids; allowing metadata propagation"
+              sleep 20
               exit 0
             fi
             echo "Waiting for artifact metadata ($attempt/18)"

@@ -1,8 +1,18 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.26 · Candidata de publicación**
+**v1.0.0-rc.27 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC27 — La voz al otro lado (fase 25C)
+
+- Ermita del Deshielo y Repetidor de la cordillera convertidos en interiores explorables, con perfiles de materiales y luz propios, mobiliario, puertas e interruptores persistentes. Se conserva el exterior de la ermita; el edificio técnico del repetidor usa una cubierta plana. Ocho interiores, ocho puertas y ocho interruptores en total.
+- Investigación opcional «La voz al otro lado»: recupera el cuaderno del campanero y las instrucciones del operador; accede a la consola del repetidor a pie, enciende su iluminación de emergencia y sintoniza el canal indicado. Tres frecuencias cíclicas, respuesta de error y confirmación de portadora estable, indicador de estado verde y entrada de diario. La iluminación sirve de requisito de alimentación simplificado, no de simulación eléctrica. La voz se comunica mediante texto, no mediante grabación.
+- Dos documentos adicionales, 14 coleccionables (ocho documentos, tres bidones y tres cajas de piezas) y seis misiones secundarias. La calibración y su canal se conservan en guardados v1 y copias exportadas, con validación de evidencias y tipos. Las partidas anteriores y los tres finales originales no requieren los documentos alpinos ni completar esta misión.
+- Se mantienen 15 localizaciones, seis capítulos, tres finales, 2,0746 km² brutos y 1.340 proxies de colisión; las dos construcciones alpinas cambian su proxy de edificio cerrado por el de habitación transitable. Hash de los 1.239 obstáculos anteriores a la cordillera idéntico. Almacenamiento lógico de geometría estática 81.023.232 → 81.329.224 bytes, aproximadamente +0,38 %.
+- QA local: 131/131 pruebas (77,69 s), incluidas dos pruebas nuevas de investigación alpina y acceso a los controles; nueve pruebas específicas repetidas tras endurecer la validación del guardado, 9/9. Campaña continua, rutas norte y alpina, sintaxis JS/MJS y build de 31 módulos correctos. Tres shaders Mesa GLES 3.2 compilados y enlazados, cinco capturas ALPINE_ROOMS_ONLY sin errores GL; indicador verde visible en el repetidor calibrado. El render software no acredita rendimiento de GPU física ni partida manual.
+- Publicación: RC26 superó Quality y Chromium, pero su primer despliegue falló porque deploy-pages no encontró el artefacto pese a estar visible mediante la API. Reintento 2 de 46754968804 completado con éxito. Se añade una espera de propagación de 20 segundos tras detectar el artefacto, sin relajar las pruebas obligatorias; efectividad pendiente de CI de RC27.
+- Pendiente: habitaciones secretas específicas, animación de puertas, puzles más elaborados, sombras locales, acabado artístico, streaming/instancing, audio de voces, pruebas de mando físico y rendimiento real. No se amplía la superficie ni la campaña principal en esta entrega.
 
 ## RC26 — Puertas e interruptores persistentes (fase 25B parcial)
 
@@ -178,7 +188,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 ## Exploración y supervivencia (v0.5.0)
 
 - Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira y Shift permite correr.
-- Hay seis interiores con puertas interactivas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera y el apartadero. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y seis documentos únicos, sin regeneración.
+- Hay ocho interiores con puertas interactivas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera, el apartadero, la ermita y el repetidor. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y ocho documentos únicos, sin regeneración.
 - Pulsa I para consultar la mochila y el diario. Los bidones recuperan 35 puntos de combustible; las piezas, 45 de condición (máximo 100). Debes estar detenido en la moto o junto a ella. Los impactos reducen su condición y la aceleración, pero no provocan un bloqueo definitivo.
 - El guardado local conserva la posición de la moto, la exploración a pie, los recursos, el estado mecánico y los documentos. Las partidas anteriores conservan el progreso existente y empiezan con inventario vacío.
 - Los controles de mando y táctiles se ofrecen sin validación física; usa el botón visible o I/Esc para cerrar la mochila.
@@ -195,7 +205,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 
 - Seis capítulos: tres hitos originales y tres etapas nuevas en el pórtico, el observatorio y el refugio de la cresta. El mapa resalta el destino actual. En los nuevos hitos detén la moto (máximo 0,5 m/s), acércate a menos de 22 m y pulsa E/X. Los tres hitos originales conservan su tolerancia anterior.
 - Calibración del receptor: usa el registro del pórtico para elegir el canal correcto. Una elección errónea no bloquea la partida ni consume recursos. Puedes salir del panel, consultar el diario con I y volver a interactuar.
-- Cinco misiones secundarias con progreso persistente: documentos originales, testigos, cartografía, ecos ambientales y la investigación documental de la frontera. Las dos primeras permiten desbloquear el tercer desenlace; no son necesarias para los otros dos. Los documentos nuevos no son requisito del final original.
+- Seis misiones secundarias con progreso persistente: documentos originales, testigos, cartografía, ecos ambientales, investigación de la frontera y calibración del repetidor alpino. Las dos primeras permiten desbloquear el tercer desenlace; no son necesarias para los otros dos. Los documentos nuevos no son requisito del final original.
 - Tres finales originales con epílogo, resultado persistente y cambio de color/intensidad en las luces de la Ciudadela. El final elegido no se puede sustituir en esa partida; para ver otro, inicia una nueva. Puedes seguir explorando tras el epílogo. No hay cinemáticas ni cambios de mapa específicos de cada final.
 - Menús de decisión con ratón, teclado (Tab/Enter, Esc) y control de mando estándar (cruceta arriba/abajo, A/B; pendiente de mando físico). Diario y mapa muestran avance. Las partidas v1 que completaron los tres hitos anteriores empiezan automáticamente en el capítulo IV; no se pierde el inventario ni el progreso anterior.
 - No se ha estimado ni medido la duración de la campaña. Esta versión no añade regiones ni amplía la superficie del mapa.
@@ -236,7 +246,7 @@ Con Node.js 18+ ejecuta `npm test` (sin `npm install`). No hay dependencias de n
 
 ## Estado y alcance
 
-Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, seis edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. Hay LOD geométrico de actores y árboles; no hay streaming. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
+Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, ocho edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. Hay LOD geométrico de actores y árboles; no hay streaming. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
 
 ## Mundo abierto — v0.4.0
 

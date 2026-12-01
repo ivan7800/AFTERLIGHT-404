@@ -1,3 +1,21 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.27
+
+Base: main 5ae2885. Validación local previa a CI remoto.
+
+## RC27 — La voz al otro lado (fase 25C)
+
+- Ermita del Deshielo y Repetidor de la cordillera convertidos en interiores explorables, con perfiles de materiales y luz propios, mobiliario, puertas e interruptores persistentes. Se conserva el exterior de la ermita; el edificio técnico del repetidor usa una cubierta plana. Ocho interiores, ocho puertas y ocho interruptores en total.
+- Investigación opcional «La voz al otro lado»: recupera el cuaderno del campanero y las instrucciones del operador; accede a la consola del repetidor a pie, enciende su iluminación de emergencia y sintoniza el canal indicado. Tres frecuencias cíclicas, respuesta de error y confirmación de portadora estable, indicador de estado verde y entrada de diario. La iluminación sirve de requisito de alimentación simplificado, no de simulación eléctrica. La voz se comunica mediante texto, no mediante grabación.
+- Dos documentos adicionales, 14 coleccionables (ocho documentos, tres bidones y tres cajas de piezas) y seis misiones secundarias. La calibración y su canal se conservan en guardados v1 y copias exportadas, con validación de evidencias y tipos. Las partidas anteriores y los tres finales originales no requieren los documentos alpinos ni completar esta misión.
+- Se mantienen 15 localizaciones, seis capítulos, tres finales, 2,0746 km² brutos y 1.340 proxies de colisión; las dos construcciones alpinas cambian su proxy de edificio cerrado por el de habitación transitable. Hash de los 1.239 obstáculos anteriores a la cordillera idéntico. Almacenamiento lógico de geometría estática 81.023.232 → 81.329.224 bytes, aproximadamente +0,38 %.
+- QA local: 131/131 pruebas (77,69 s), incluidas dos pruebas nuevas de investigación alpina y acceso a los controles; nueve pruebas específicas repetidas tras endurecer la validación del guardado, 9/9. Campaña continua, rutas norte y alpina, sintaxis JS/MJS y build de 31 módulos correctos. Tres shaders Mesa GLES 3.2 compilados y enlazados, cinco capturas ALPINE_ROOMS_ONLY sin errores GL; indicador verde visible en el repetidor calibrado. El render software no acredita rendimiento de GPU física ni partida manual.
+- Publicación: RC26 superó Quality y Chromium, pero su primer despliegue falló porque deploy-pages no encontró el artefacto pese a estar visible mediante la API. Reintento 2 de 46754968804 completado con éxito. Se añade una espera de propagación de 20 segundos tras detectar el artefacto, sin relajar las pruebas obligatorias; efectividad pendiente de CI de RC27.
+- Pendiente: habitaciones secretas específicas, animación de puertas, puzles más elaborados, sombras locales, acabado artístico, streaming/instancing, audio de voces, pruebas de mando físico y rendimiento real. No se amplía la superficie ni la campaña principal en esta entrega.
+
+Reproducción: npm test; node --test tests/{alpine-relay,room-controls,savefile}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py; ALPINE_ROOMS_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-alpine-rooms; python tools/replay-render.py /tmp/afterlight-alpine-rooms. Smoke Chromium obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.26
 
 Base: main 97c3b79. Validación local previa a CI remoto.

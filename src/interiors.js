@@ -6,7 +6,9 @@ const profiles=Object.freeze({
  shelter:{floor:['65523c','79674e','826e50','706048'],material:44,body:'654d38',top:'9d8460',tint:[1,.68,.39]},
  pump:{floor:['606b6a','6e7775','757d79','58635f'],material:40,body:'536d70',top:'899d99',tint:[.68,.88,1]},
  quarry:{floor:['777366','8b8371','726e62','9a8b74'],material:40,body:'655e50',top:'a4977c',tint:[1,.80,.52]},
- rail:{floor:['655e52','796f60','817564','6e6556'],material:44,body:'566962',top:'8c9a89',tint:[.78,1,.85]}
+ rail:{floor:['655e52','796f60','817564','6e6556'],material:44,body:'566962',top:'8c9a89',tint:[.78,1,.85]},
+ chapel:{floor:['999384','b0a697','817d70','a29b8c'],material:40,body:'765f49',top:'a29073',tint:[1,.73,.45]},
+ relay:{floor:['4f5c60','69757a','606d71','81898a'],material:40,body:'49585c',top:'819298',tint:[.66,.86,1]}
 });
 export const interiorProfile=id=>profiles[id]||profiles.village;
 export const fixtureHeight=r=>Math.min(r.h-.28,2.95);
@@ -24,6 +26,8 @@ export function furnishInterior(m,r,y,furniture){
  m.box(r.x,y+at,r.z,1.30,.10,.26,metal);m.box(r.x,y+at-.065,r.z,1.10,.055,.18,lamp);
  for(const sign of [-1,1])m.tube([r.x+sign*.44,y+at+.10,r.z],[r.x+sign*.44,y+r.h-.09,r.z],.018,.018,dark,6);
  const sw=switchPoint(r);m.box(sw.x,y+1.25,sw.z-.09,.18,.24,.055,metal);m.box(sw.x,y+1.31,sw.z-.06,.07,.10,.045,c('c6c3a9',43));
+ // Wall-mounted relay console, above the central aisle.
+ if(r.id==='relay'){const back=r.z+r.d/2-.23;m.box(r.x,y+1.97,back,1.42,.55,.18,metal);m.box(r.x,y+2.10,back-.11,.96,.26,.035,dark);m.box(r.x,y+2.19,back-.14,.22,.07,.025,c('91c3aa',49));for(const sign of [-1,1])m.box(r.x+sign*.55,y+2.15,back-.14,.09,.13,.04,wood);}
  // Distinct props are on the existing furniture tops, not on the floor.
  for(const [i,f] of furniture.entries()){
   const top=y+f.h+.14;
@@ -32,6 +36,8 @@ export function furnishInterior(m,r,y,furniture){
   else if(r.id==='fuel'){for(let j=0;j<2;j++){const zz=f.z+(j-.5)*.37;m.tube([f.x,top,zz],[f.x,top+.22,zz],.12,.12,metal,12);m.box(f.x,top+.22,zz,.16,.035,.16,dark);}}
   else if(r.id==='pump'){m.box(f.x,top,f.z,.49,.25,.44,metal);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.12,top+.25,f.z,.065,.045,.10,c(j===1?'c6a363':'637e75',43));}
   else if(r.id==='quarry'){for(let j=0;j<3;j++){const zz=f.z+(j-1)*.24;m.tube([f.x-.24,top+.04,zz],[f.x+.24,top+.04,zz],.035,.035,metal,8);m.box(f.x+.18,top,zz,.13,.09,.13,wood);}}
+  else if(r.id==='chapel'){m.box(f.x,top,f.z,.52,.085,.48,wood);m.box(f.x,top+.085,f.z,.38,.055,.34,c('b4a58c',41));for(let j=0;j<2;j++)m.box(f.x+(j-.5)*.24,top+.14,f.z,.035,.23,.035,c('dfc69a',44));}
+  else if(r.id==='relay'){m.box(f.x,top,f.z,.49,.30,.48,metal);m.box(f.x,top+.30,f.z,.40,.06,.36,dark);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.12,top+.36,f.z,.06,.035,.09,c('afbdab',43));}
   else if(r.id==='rail'){m.box(f.x,top,f.z,.48,.25,.42,dark);m.box(f.x,top+.25,f.z,.36,.045,.33,metal);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.10,top+.30,f.z,.06,.035,.11,c('aeb29c',43));}
  }
 }
