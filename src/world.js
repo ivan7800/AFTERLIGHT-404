@@ -1,5 +1,5 @@
 // Authored cartography. All coordinates are metres; z increases north.
-export const bounds=Object.freeze({minX:-410,maxX:410,minZ:-130,maxZ:1230});
+export const bounds=Object.freeze({minX:-410,maxX:410,minZ:-130,maxZ:1850});
 export const roadX=z=>56*Math.sin(z/155)+25*Math.sin(z/67)+12*Math.sin(z/33);
 export const roadSlope=z=>56/155*Math.cos(z/155)+25/67*Math.cos(z/67)+12/33*Math.cos(z/33);
 const branch=(id,name,start,end,offset)=>Object.freeze({id,name,start,end,offset});
@@ -7,7 +7,8 @@ export const routes=Object.freeze([
  branch('main','Camino de la señal',bounds.minZ,bounds.maxZ,0),
  branch('west','Ruta del lago',305,665,-175),
  branch('east','Ruta de los talleres',450,895,180),
- branch('north','Paso del observatorio',845,1215,-165)
+ branch('north','Paso del observatorio',845,1215,-165),
+ branch('highland','Camino de la cantera',1260,1810,-185)
 ]);
 export function routeX(r,z){const t=Math.max(0,Math.min(1,(z-r.start)/(r.end-r.start)));return roadX(z)+r.offset*Math.sin(Math.PI*t)**2;}
 export function routeSlope(r,z){const t=(z-r.start)/(r.end-r.start);return roadSlope(z)+(t>0&&t<1?r.offset*Math.PI*Math.sin(2*Math.PI*t)/(r.end-r.start):0);}
@@ -21,7 +22,11 @@ export const sites=Object.freeze([
  site('workshop','Taller del Viaducto','workshop','east',715,32,'Herramientas oxidadas y un mapa de los caminos de servicio.'),
  site('gate','Pórtico de mantenimiento','gate','main',944,25,'La vía de mantenimiento continúa hacia las montañas.'),
  site('observatory','Observatorio del Norte','observatory','north',1050,-35,'El telescopio apunta hacia la Ciudadela, no hacia las estrellas.'),
- site('shelter','Refugio de la cresta','shelter','main',1170,24,'El último refugio conserva mantas y un cuaderno de viajeros.')
+ site('shelter','Refugio de la cresta','shelter','main',1170,24,'El último refugio conserva mantas y un cuaderno de viajeros.'),
+ site('pump','Estación de bombeo','pump','highland',1430,-30,'El agua dejó de circular cuando sellaron la conducción del norte. Las marcas de inspección terminan de golpe.'),
+ site('quarry','Cantera de la Umbría','quarry','main',1515,34,'Los bloques de piedra esperan un convoy que nunca llegó. En la pared queda una flecha hacia el apartadero.'),
+ site('rail','Apartadero de la frontera','rail','highland',1665,-32,'Los raíles se pierden entre los pinos. El último vagón lleva pintado el número 47.'),
+ site('frontier','Mirador de la frontera','frontier','main',1805,24,'Desde el límite del valle se distinguen otras montañas. La señal llega más débil, pero todavía responde.')
 ]);
 // A short gravel driveway links each authored arrival area to its parent road.
 export function accessStart(p){return routeX(routes.find(r=>r.id===p.route),p.z);}

@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.22
+
+Base: main c4fc945. Validación local previa a CI remoto.
+
+## RC22 — La frontera norte (fase 24A)
+
+- Ampliación del límite norte de z=1230 a z=1850; área rectangular bruta de 1,1152 a 1,6236 km² (+45,59 %). Se conserva la anchura de 820 m. Nuevo terreno elevado de forma progresiva y cordillera desplazada fuera del espacio jugable.
+- Prolongación del eje principal (682,75 m de trazado aproximado) y nuevo Camino de la cantera (795,93 m); ambas conexiones conservan continuidad. Cuatro nuevos lugares de interés con arquitectura diferenciada, accesos, descripciones e integración en mapa: estación de bombeo, cantera, apartadero y mirador de la frontera. Cinco agrupaciones de vegetación determinista con LOD.
+- Se conservan las coordenadas del valle original y el hash de sus 1.118 obstáculos; total 1.239 proxies de colisión. La cartografía pasa de 8 a 12 descubrimientos: las partidas antiguas conservan los ocho anteriores pero el objetivo de cartografía se amplía. Se mantiene el esquema de guardado y la campaña original de seis capítulos; no se han añadido interiores, personajes ni capítulos.
+- QA local: 118/118 regresiones y 1/1 nueva prueba de conducción continua de la frontera y restauración (119 pruebas en total ejecutadas en dos invocaciones), sintaxis JS/MJS y build Pages de 29 módulos. Se comprueba la accesibilidad de carreteras y accesos, la conservación de obstáculos y un recorrido desde z=1240 hasta z>=1830 con controles reales de simulación, sin teletransporte durante el recorrido. Renderizador verificado mediante doble WebGL, no captura visual de navegador ni validación artística. RC21 superó Quality, Chromium y Pages en 46739147626. RC22 pendiente de CI remoto.
+- Pendiente: densidad y calidad artística de la frontera, interiores interactivos, nuevas misiones, streaming, memoria/FPS de hardware físico y partida manual. La expansión se mantiene por debajo del objetivo de 8–12 km².
+
+Reproducción: npm test; node --check; python tools/build-site.py. Prueba específica: node --test --test-name-pattern='northern expansion can' tests/render.test.js. El doble WebGL no sustituye al navegador real. Smoke obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.21
 
 Base: main 64025f7. Validación local previa a CI remoto.

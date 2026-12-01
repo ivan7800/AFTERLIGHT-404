@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 23B: RC21 combined arcade grip and independent damped axle suspension; 118 local tests passed, including continuous campaign. RC20 deployed successfully. Confirm RC21 CI. Next: phase 24A, authored cartographic expansion, playable routes and collision validation. Instancing/streaming, manual hardware/browser performance and higher-fidelity geometry remain open. Lateral tyre physics and articulated suspension are not implemented.
+Phase 24A: RC22 northern expansion, four authored sites, 1.6236 km² gross map, 119 local checks passed in two runs. RC21 deployed successfully. Confirm RC22 CI. Next: phase 24B, enrich the northern region and design additional connected regions, prioritizing meaningful content and streaming constraints. Manual visual/hardware validation remains open.

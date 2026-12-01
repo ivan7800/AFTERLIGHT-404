@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.21 · Candidata de publicación**
+**v1.0.0-rc.22 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC22 — La frontera norte (fase 24A)
+
+- Ampliación del límite norte de z=1230 a z=1850; área rectangular bruta de 1,1152 a 1,6236 km² (+45,59 %). Se conserva la anchura de 820 m. Nuevo terreno elevado de forma progresiva y cordillera desplazada fuera del espacio jugable.
+- Prolongación del eje principal (682,75 m de trazado aproximado) y nuevo Camino de la cantera (795,93 m); ambas conexiones conservan continuidad. Cuatro nuevos lugares de interés con arquitectura diferenciada, accesos, descripciones e integración en mapa: estación de bombeo, cantera, apartadero y mirador de la frontera. Cinco agrupaciones de vegetación determinista con LOD.
+- Se conservan las coordenadas del valle original y el hash de sus 1.118 obstáculos; total 1.239 proxies de colisión. La cartografía pasa de 8 a 12 descubrimientos: las partidas antiguas conservan los ocho anteriores pero el objetivo de cartografía se amplía. Se mantiene el esquema de guardado y la campaña original de seis capítulos; no se han añadido interiores, personajes ni capítulos.
+- QA local: 118/118 regresiones y 1/1 nueva prueba de conducción continua de la frontera y restauración (119 pruebas en total ejecutadas en dos invocaciones), sintaxis JS/MJS y build Pages de 29 módulos. Se comprueba la accesibilidad de carreteras y accesos, la conservación de obstáculos y un recorrido desde z=1240 hasta z>=1830 con controles reales de simulación, sin teletransporte durante el recorrido. Renderizador verificado mediante doble WebGL, no captura visual de navegador ni validación artística. RC21 superó Quality, Chromium y Pages en 46739147626. RC22 pendiente de CI remoto.
+- Pendiente: densidad y calidad artística de la frontera, interiores interactivos, nuevas misiones, streaming, memoria/FPS de hardware físico y partida manual. La expansión se mantiene por debajo del objetivo de 8–12 km².
 
 ## RC21 — Adherencia combinada y suspensión por ejes (fase 23B)
 
@@ -129,7 +137,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 
 - Motor WebGL 2 nativo con materiales procedurales diferenciados, terreno alineado a carretera, iluminación de estilo cinematográfico aproximada, niebla atmosférica, cielo procedural y sol.
 - Carretera sinuosa, campos de lavanda estilizados, pinos, lago, rocas, refugios y una ciudadela industrial lejana.
-- Mundo determinista: geometría original generada desde funciones de altura y una semilla fija. Área rectangular bruta de 820 × 1360 m (1,12 km², incluida la zona de lago). No es un mapa de 16 km².
+- Mundo determinista: geometría original generada desde funciones de altura y una semilla fija. Área rectangular bruta de 820 × 1980 m (1,62 km², incluida la zona de lago). No es un mapa de 16 km².
 - Motocicleta procedural, cockpit con manos, manillar, velocímetro analógico animado según velocidad y retrovisores con vista trasera renderizada a 320 × 180 compartida (aproximación, no reflexión óptica individual), cámara exterior con motorista.
 - Simulación arcade con subpasos de hasta 1/120 s, aceleración progresiva, tres superficies, adherencia, frenada, marcha atrás, inclinación, suspensión amortiguada, combustible y colisiones simplificadas.
 - Campaña de seis capítulos, cuatro objetivos secundarios, tres desenlaces, mapa, distancia, interfaz, sonido sintetizado de motor, viento, rodadura e impactos, pausa, opciones gráficas y de reducción de movimiento, guardado local y autoguardado.
@@ -200,7 +208,7 @@ Campaña breve jugable con lógica completa y tres desenlaces, todavía no certi
 ## Mundo abierto — v0.4.0
 
 - Límites de conducción: x de -410 a 410 m; z de -130 a 1230 m. Área rectangular bruta de 1,1152 km² (no toda es transitable).
-- Cuatro carreteras conectadas, unos 2,98 km sumando los ejes, más ocho accesos cortos. Las tres rutas alternativas salen del eje original y regresan a él.
+- Cinco carreteras conectadas, aproximadamente 4,46 km sumando los ejes, más doce accesos cortos. Las cuatro rutas alternativas salen del eje principal y regresan a él.
 - Ocho lugares opcionales con posiciones diseñadas: Mirador Violeta, Puesto del Eco, San Telmo, Estación Kilómetro 47, Taller del Viaducto, Pórtico de mantenimiento, Observatorio del Norte y Refugio de la cresta.
 - Explanadas y accesos con grava; descubrimiento automático a menos de 26 m, interacción con E/X a baja velocidad. La estación opcional reposta una sola vez. Tres de esos lugares forman ahora la segunda mitad de la campaña. Los demás son opcionales.
 - Mapa actualizado con rutas alternativas, accesos, símbolos y leyenda de descubrimientos. Los descubrimientos y el repostaje se conservan en el guardado v1, con valores predeterminados para partidas antiguas.
