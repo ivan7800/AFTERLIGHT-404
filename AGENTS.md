@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 21: improve original 3D assets after validating the imported RC14 build, without sacrificing performance or regressions.
+Phase 21A: expedition motorcycle and seated rider geometry implemented in RC15; local 98 tests and six native GLES views passed. Check remote CI before claiming publication. Next: phase 21B, character and fauna asset quality; then phase 22, geometric LOD and measured performance.

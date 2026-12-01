@@ -1,3 +1,17 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.15
+
+Base: main 1a1a7fe; fase 21A parcial. Validación local previa a CI remoto.
+
+## RC15 — Moto y motorista de expedición (fase 21A)
+
+- Nueva postura sentada con brazos y piernas continuos, guantes junto a los puños, botas junto a reposapiés, casco, protecciones y mochila. Barras de protección, mandos, tapas, parrilla y equipaje en la moto aparcada y en marcha.
+- Geometría procedural original, integrada en las rutas existentes de materiales, sombras y cámaras. Sin modificar física, guardados, mapa ni campaña. No es un modelo profesional importado ni una animación esquelética del conductor.
+- QA local: 98/98 pruebas, sintaxis JS correcta, 3/3 shaders Mesa GLES y seis vistas nativas sin errores. Build Pages de 24 módulos. Coste geométrico exterior: 121.044 vértices aparcada y 138.306 con motorista (antes 107.076 y 110.748). No equivale a una medición de FPS. CI remoto pendiente para este commit. RC14 sí superó el despliegue de GitHub Actions en la ejecución 46723291138.
+
+Comprobaciones: `npm test`; `node --check` en JS/MJS; `python tools/check-shaders.py`; `python tools/build-site.py` en directorio vacío; `BIKE_ONLY=1 node tools/trace-render.mjs` y `python tools/replay-render.py`. La prueba adicional verifica malla finita, chasis común, puntos de contacto aproximados y presupuesto del motorista. Se conserva el smoke real remoto como condición de Pages. No se ha medido rendimiento en GPU física ni probado manualmente la campaña.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.14
 
 Base exacta: ZIP RC13. Fase 20 abordada, candidata no publicada.

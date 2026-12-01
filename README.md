@@ -1,8 +1,14 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.14 · Candidata de publicación**
+**v1.0.0-rc.15 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC15 — Moto y motorista de expedición (fase 21A)
+
+- Nueva postura sentada con brazos y piernas continuos, guantes junto a los puños, botas junto a reposapiés, casco, protecciones y mochila. Barras de protección, mandos, tapas, parrilla y equipaje en la moto aparcada y en marcha.
+- Geometría procedural original, integrada en las rutas existentes de materiales, sombras y cámaras. Sin modificar física, guardados, mapa ni campaña. No es un modelo profesional importado ni una animación esquelética del conductor.
+- QA local: 98/98 pruebas, sintaxis JS correcta, 3/3 shaders Mesa GLES y seis vistas nativas sin errores. Build Pages de 24 módulos. Coste geométrico exterior: 121.044 vértices aparcada y 138.306 con motorista (antes 107.076 y 110.748). No equivale a una medición de FPS. CI remoto pendiente para este commit. RC14 sí superó el despliegue de GitHub Actions en la ejecución 46723291138.
 
 ## RC14 — Optimización y auditoría (fase 20)
 
