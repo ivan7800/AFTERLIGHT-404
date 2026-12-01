@@ -1,9 +1,9 @@
 # AFTERLIGHT-404 — development guidelines
 
-Repository: `ivan7800/AFTERLIGHT-404`. Source of truth: `main`, once the RC14 source import is complete.
+Repository: `ivan7800/AFTERLIGHT-404`. Source of truth: `main`.
 
 ## Import status
-This initial commit contains development guidelines only. Import the complete `AFTERLIGHT-404-v1.0.0-rc.14.zip` contents at the repository root before attempting a deployment. Do not treat this commit as a playable release.
+The complete RC14 source, assets, documentation and tests were imported in commit `71e1bb80eb609e06a7d4cdfa3f8ceddb56b9320a`. The Git tree was verified against the original ZIP and all 97 local tests passed. Browser CI and public Pages deployment still require independent verification.
 
 ## Workflow
 - Inspect the current `main` commit, README, CHANGELOG, QA, tests and workflows before editing.
