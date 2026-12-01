@@ -4,9 +4,19 @@ from threading import Thread
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os, subprocess, sys
+import os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
+
+def wait_until(page, expression, timeout=30000):
+    """Poll through Playwright evaluation without invoking in-page string eval (CSP)."""
+    deadline = time.monotonic() + timeout / 1000
+    while time.monotonic() < deadline:
+        if page.evaluate(expression):
+            return
+        page.wait_for_timeout(100)
+    raise TimeoutError(f'Browser condition timed out: {expression}')
+
 with TemporaryDirectory() as tmp:
     subprocess.run([sys.executable, str(root/'tools/build-site.py'), str(Path(tmp)/'AFTERLIGHT-404')],check=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=tmp))
@@ -21,15 +31,15 @@ with TemporaryDirectory() as tmp:
             page.on('response', lambda res: failed.append(f'{res.status}: {res.url}') if res.status >=400 and not res.url.endswith('favicon.ico') else None)
             page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' and 'favicon.ico' not in msg.text and '404 (File not found)' not in msg.text else None)
             page.goto(f'http://127.0.0.1:{server.server_port}/AFTERLIGHT-404/', timeout=45000)
-            page.wait_for_function("window.__afterlight?.mode === 'menu' || !document.querySelector('#error').hidden", timeout=60000)
+            wait_until(page, "window.__afterlight?.mode === 'menu' || !document.querySelector('#error').hidden", timeout=60000)
             assert page.evaluate('window.__afterlight?.mode') == 'menu', page.locator('#errorText').text_content()
             page.locator('#settingsBtn').click()
             page.locator('#quality').select_option('0.75')
             page.locator('#settingsBack').click()
             page.locator('#start').click()
-            page.wait_for_function("window.__afterlight.mode === 'play'")
+            wait_until(page, "window.__afterlight.mode === 'play'")
             page.keyboard.down('w')
-            try: page.wait_for_function('window.__afterlight.state.speed > 0.1', timeout=15000)
+            try: wait_until(page, 'window.__afterlight.state.speed > 0.1', timeout=15000)
             finally: page.keyboard.up('w')
             page.locator('#pauseBtn').click()
             page.locator('#saveBtn').click()
@@ -44,11 +54,11 @@ with TemporaryDirectory() as tmp:
             page.locator('#importFile').set_input_files(str(backup))
             page.locator('#importApply').click()
             page.locator('#resume').click(timeout=60000)
-            page.wait_for_function("window.__afterlight.mode === 'play'")
+            wait_until(page, "window.__afterlight.mode === 'play'")
             page.locator('#mountBtn').click()
-            page.wait_for_function('window.__afterlight.state.onFoot')
+            wait_until(page, 'window.__afterlight.state.onFoot')
             page.locator('#mountBtn').click()
-            page.wait_for_function('!window.__afterlight.state.onFoot')
+            wait_until(page, '!window.__afterlight.state.onFoot')
             page.locator('#mapBtn').click()
             assert page.locator('#map').is_visible()
             page.locator('#mapBack').click()
@@ -61,7 +71,7 @@ with TemporaryDirectory() as tmp:
             assert page.locator('#pause').is_visible()
             page.locator('#recoveryBtn').click()
             page.locator('#recoveryConfirm').click()
-            page.wait_for_function("window.__afterlight.mode === 'play' && window.__afterlight.state.z === -35")
+            wait_until(page, "window.__afterlight.mode === 'play' && window.__afterlight.state.z === -35")
             assert page.evaluate("document.querySelector('#scene').getContext('webgl2').getError()") == 0
             assert not errors, errors
             assert not [f for f in failed if not f.endswith('favicon.ico')], failed
