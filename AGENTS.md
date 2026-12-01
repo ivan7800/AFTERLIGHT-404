@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 23A: RC20 arcade transmission, shift torque interruption, weight transfer and final interaction fix; 114 local tests passed including continuous campaign. RC19 deployed successfully. Confirm RC20 CI. Next: phase 23B combined grip, suspension and braking. Instancing/streaming, manual hardware/browser performance and higher-fidelity geometry remain open.
+Phase 23B: RC21 combined arcade grip and independent damped axle suspension; 118 local tests passed, including continuous campaign. RC20 deployed successfully. Confirm RC21 CI. Next: phase 24A, authored cartographic expansion, playable routes and collision validation. Instancing/streaming, manual hardware/browser performance and higher-fidelity geometry remain open. Lateral tyre physics and articulated suspension are not implemented.

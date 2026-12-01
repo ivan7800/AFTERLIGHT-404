@@ -1,8 +1,17 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.20 · Candidata de publicación**
+**v1.0.0-rc.21 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC21 — Adherencia combinada y suspensión por ejes (fase 23B)
+
+- Presupuesto arcade de adherencia: la demanda lateral consume parte de la reserva de frenado y tracción. Lluvia, grava y terreno irregular reducen la adherencia; la pérdida progresiva de dirección usa el indicador de deslizamiento existente. No simula dinámica lateral independiente ni neumáticos físicos.
+- Suspensión delantera y trasera con muelles amortiguados independientes, rugosidad muestreada a cada lado longitudinal de la moto y compresión según transferencia de peso. Su promedio y diferencia alimentan la elevación y el cabeceo existentes; no hay animación independiente de horquillas ni simulación de contacto físico de ruedas.
+- Reinicio de estados transitorios al montar, desmontar, cargar o recuperar partida. Se conservan controles, mapa, colisiones y formato de guardado.
+- Ensayo reproducible de frenada: newState(), speed=15 m/s, elapsed=0 (seco) o 120 (lluvia), step con brake:1, reverse:false y dt=.01 hasta parar. Seco 7,82 m en 1,06 s; lluvia 9,42 m en 1,28 s. Valores de equilibrio del juego, no distancias reales de seguridad vial.
+- QA local: 118/118 pruebas (cuatro nuevas), recorrido continuo de los seis capítulos superado, sintaxis JS/MJS y build Pages de 29 módulos correctos. RC20 superó Quality, Chromium y Pages en 46737997335. RC21 pendiente de CI remoto.
+- Pendiente: sensaciones con mando físico, sonido, derrape lateral y suspensión visual articulada si las pruebas de juego lo justifican. La siguiente fase prioriza expansión cartográfica y contenido jugable; el instancing/streaming y benchmark de hardware siguen abiertos.
 
 ## RC20 — Transmisión automática y transferencia de peso (fase 23A)
 

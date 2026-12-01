@@ -1,3 +1,4 @@
+import {tractionBudget,suspensionDefaults,updateSuspension} from './traction.js';
 import {drivetrainDefaults,updateDrivetrain,transferWeight} from './drivetrain.js';
 import {newCampaign,restoreCampaign,campaignAction} from './campaign.js';
 import {newLife,restoreLife,updateLife,talk,nearbyPerson,climate} from './life.js';
@@ -14,26 +15,26 @@ export const landmarks=[{name:'Refugio de los pinos',x:roadX(90)+12,z:90,detail:
 // Surface properties are gameplay tuning, not measured tyre coefficients.
 const surfaces={road:{name:'CAMINO DE TIERRA',grip:1,drag:.75,limit:25,rough:.022},shoulder:{name:'ARCÉN DE GRAVA',grip:.72,drag:1.35,limit:16,rough:.065},field:{name:'TERRENO IRREGULAR',grip:.5,drag:2.1,limit:12,rough:.12}};
 export function surfaceAt(x,z){const d=distRoad(x,z);return d<=4.8?surfaces.road:d<=7.5||accessDistance(x,z)<=2.6?surfaces.shoulder:surfaces.field;}
-export const newState=()=>({x:roadX(-35),z:-35,yaw:roadAngle(-35),speed:0,fuel:100,stage:0,elapsed:0,camera:0,lean:0,steer:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),throttle:0,impact:0,discovered:[],resupplied:false,onFoot:false,parked:null,walkSpeed:0,walkPhase:0,condition:100,inventory:{fuel:0,parts:0},collected:[],life:newLife(),headlight:true,met:[],heard:[],campaign:newCampaign()});
+export const newState=()=>({x:roadX(-35),z:-35,yaw:roadAngle(-35),speed:0,fuel:100,stage:0,elapsed:0,camera:0,lean:0,steer:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,discovered:[],resupplied:false,onFoot:false,parked:null,walkSpeed:0,walkPhase:0,condition:100,inventory:{fuel:0,parts:0},collected:[],life:newLife(),headlight:true,met:[],heard:[],campaign:newCampaign()});
 const smooth=(a,b,k,dt)=>mix(a,b,1-Math.exp(-k*dt));
 function tick(s,input,dt,obstacles){
  const dry=surfaceAt(s.x,s.z),surface={...dry,grip:dry.grip*(1-climate(s.elapsed).rain*.22)},throttle=clamp(input.throttle||0,0,1),brake=clamp(input.brake||0,0,1),turn=clamp(input.turn||0,-1,1);
  const previous=s.speed, v=Math.abs(previous),heading=s.yaw;
  s.throttle=smooth(s.throttle,s.fuel>0?throttle:0,9,dt);
+ s.steer=smooth(s.steer,turn,7,dt);
+ const grip=tractionBudget(surface.grip,previous,s.steer,s.throttle,brake);
  const transmission=updateDrivetrain(s,dt);
- const drive=transmission.torque*s.throttle*(s.fuel>0&&brake===0?8.7:0)*(.45+.55*s.condition/100)*(1-.35*clamp(v/25,0,1)),drag=surface.drag+v*.045;
+ const drive=grip.drive*transmission.torque*s.throttle*(s.fuel>0&&brake===0?8.7:0)*(.45+.55*s.condition/100)*(1-.35*clamp(v/25,0,1)),drag=surface.drag+v*.045;
  const grade=(height(s.x+Math.sin(heading),s.z+Math.cos(heading))-height(s.x-Math.sin(heading),s.z-Math.cos(heading)))/2;
  const reverse=input.reverse!==false&&brake>0&&throttle===0;
- if(previous>0)s.speed=Math.max(0,previous+(drive-brake*13*surface.grip-drag-grade*2)*dt);
+ if(previous>0)s.speed=Math.max(0,previous+(drive-brake*13*grip.braking-drag-grade*2)*dt);
  else if(reverse)s.speed=Math.max(-3,previous-brake*2.5*dt);
  else if(previous<0)s.speed=Math.min(0,previous+(drag+drive+brake*8)*dt);
  else s.speed=throttle>0&&brake===0&&s.fuel>0?Math.max(0,(drive-drag-grade*2)*dt):0;
  // No instantaneous speed drop when crossing a surface boundary.
  if(s.speed>surface.limit)s.speed=Math.max(surface.limit,s.speed-(2.8+(s.speed-surface.limit)*1.8)*dt);
  s.speed=clamp(s.speed,-3,25);
- s.steer=smooth(s.steer,turn,7,dt);
- const demand=Math.abs(s.steer)*v/25;
- s.slip=smooth(s.slip,clamp(demand*(1-surface.grip)*1.9+brake*v/25*(1-surface.grip)*.5,0,.7),5,dt);
+ s.slip=smooth(s.slip,grip.slip,5,dt);
  const yawRate=s.steer*(.46+Math.min(v,9)*.055)*Math.min(1,v/2)*surface.grip*(1-s.slip*.6)*Math.sign(s.speed);
  s.yaw+=yawRate*dt;
  s.lean=smooth(s.lean,clamp(-yawRate*v/17,-.42,.42),5,dt);
@@ -46,11 +47,7 @@ function tick(s,input,dt,obstacles){
  s.loadTransfer=transferWeight(s.loadTransfer||0,acceleration,dt);
  const f=Math.sin(s.yaw),g=Math.cos(s.yaw),front=height(s.x+f*.8,s.z+g*.8),rear=height(s.x-f*.8,s.z-g*.8);
  const rough=surfaceAt(s.x,s.z).rough, motion=clamp(Math.abs(s.speed)/5,0,1);
- const ripple=(Math.sin(s.z*2.1+s.x*.7)*.65+Math.sin(s.x*3.4-s.z*4.6)*.35)*rough*motion;
- const target=clamp((front+rear)/2-height(s.x,s.z)+ripple,-.15,.15);
- s.heaveVelocity+=(target-s.heave)*115*dt-s.heaveVelocity*17*dt;
- s.heave=clamp(s.heave+s.heaveVelocity*dt,-.18,.18);
- s.pitch=smooth(s.pitch,clamp(Math.atan2(front-rear,1.6)-s.loadTransfer*.095,-.35,.35),8,dt);
+ updateSuspension(s,front,rear,rough,motion,dt);
  s.wheelAngle=(s.wheelAngle+s.speed*dt/.33)%(Math.PI*2);
  s.rpm=smooth(s.rpm,transmission.rpm,8,dt);
  s.fuel=clamp(s.fuel-(s.throttle*.025+Math.abs(s.speed)*.0004)*dt,0,100);s.elapsed+=dt;
@@ -66,6 +63,6 @@ export function recoveryNeeded(s,obs=[]){return s.onFoot?footBlocked(s.x,s.z,obs
 export function recoverExpedition(s,obs=[]){
  const spawn=[-35,-40,-30,-45,-25,-50,-20].map(z=>({x:roadX(z),z,yaw:roadAngle(z)})).find(p=>!bikeBlocked(p.x,p.z,obs));
  if(!spawn)return {ok:false,text:'No se encontró un punto seguro; no se ha modificado la partida.'};
- Object.assign(s,spawn,{onFoot:false,parked:null,speed:0,walkSpeed:0,walkPhase:0,steer:0,lean:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),throttle:0,impact:0,fuel:Math.max(s.fuel,25),condition:Math.max(s.condition,40)});
+ Object.assign(s,spawn,{onFoot:false,parked:null,speed:0,walkSpeed:0,walkPhase:0,steer:0,lean:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,fuel:Math.max(s.fuel,25),condition:Math.max(s.condition,40)});
  return {ok:true,text:'Regreso de emergencia al inicio de la carretera. Conservas tu progreso.'};
 }
