@@ -1,3 +1,12 @@
+## RC28 — Exploración peatonal precisa (fase 26A)
+
+- Aceleración progresiva al caminar y correr; reducción inmediata de la velocidad al reducir o soltar el mando para conservar precisión cerca de objetos. Velocidad máxima normal 2,6 m/s, carrera hacia delante 4,5 m/s, marcha atrás 2 m/s. Movimiento diagonal normalizado.
+- Desplazamiento lateral Q/R y cruceta izquierda/derecha; se mantienen W/S, A/D, gatillos y botones anteriores. A pie, el eje vertical izquierdo permite avanzar/retroceder, el eje horizontal derecho girar y L3 correr. No se modifican los controles de conducción.
+- Colisiones peatonales comprueban primero la posición combinada y permiten deslizarse por ejes si está bloqueada. El ciclo de pasos avanza solo con distancia real recorrida. Oscilación suave de cámara vertical y lateral, desactivable con movimiento reducido. No se añade todavía un modelo corporal visible del protagonista ni nuevos clips de animación esquelética.
+- Estados transitorios reiniciados al montar, desmontar, cargar y recuperar; esquema de guardado v1, puertas, interruptores, inventario, misión del repetidor y finales conservados.
+- QA local: 135/135 pruebas (75,90 s), cuatro nuevas pruebas de entrada, locomoción, ciclo de pasos y reinicio; las 15 pruebas específicas de exploración, puertas y locomoción también superadas. Recorrido completo de campaña y rutas norte/alpina, sintaxis JS/MJS, build de 32 módulos y compilación/enlace de tres shaders GLES en Mesa llvmpipe correctos. RC27 superó Quality, Chromium y Pages en 46756616462. RC28 pendiente de CI remoto.
+- Pendiente: validación física de mando y táctil, sensaciones de cámara, respuesta de audio, animaciones visibles, nuevas mecánicas de interacción y optimización de hardware. No hay medición de FPS ni nueva captura visual en esta fase.
+
 ## RC27 — La voz al otro lado (fase 25C)
 
 - Ermita del Deshielo y Repetidor de la cordillera convertidos en interiores explorables, con perfiles de materiales y luz propios, mobiliario, puertas e interruptores persistentes. Se conserva el exterior de la ermita; el edificio técnico del repetidor usa una cubierta plana. Ocho interiores, ocho puertas y ocho interruptores en total.

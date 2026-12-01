@@ -1,8 +1,17 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.27 · Candidata de publicación**
+**v1.0.0-rc.28 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC28 — Exploración peatonal precisa (fase 26A)
+
+- Aceleración progresiva al caminar y correr; reducción inmediata de la velocidad al reducir o soltar el mando para conservar precisión cerca de objetos. Velocidad máxima normal 2,6 m/s, carrera hacia delante 4,5 m/s, marcha atrás 2 m/s. Movimiento diagonal normalizado.
+- Desplazamiento lateral Q/R y cruceta izquierda/derecha; se mantienen W/S, A/D, gatillos y botones anteriores. A pie, el eje vertical izquierdo permite avanzar/retroceder, el eje horizontal derecho girar y L3 correr. No se modifican los controles de conducción.
+- Colisiones peatonales comprueban primero la posición combinada y permiten deslizarse por ejes si está bloqueada. El ciclo de pasos avanza solo con distancia real recorrida. Oscilación suave de cámara vertical y lateral, desactivable con movimiento reducido. No se añade todavía un modelo corporal visible del protagonista ni nuevos clips de animación esquelética.
+- Estados transitorios reiniciados al montar, desmontar, cargar y recuperar; esquema de guardado v1, puertas, interruptores, inventario, misión del repetidor y finales conservados.
+- QA local: 135/135 pruebas (75,90 s), cuatro nuevas pruebas de entrada, locomoción, ciclo de pasos y reinicio; las 15 pruebas específicas de exploración, puertas y locomoción también superadas. Recorrido completo de campaña y rutas norte/alpina, sintaxis JS/MJS, build de 32 módulos y compilación/enlace de tres shaders GLES en Mesa llvmpipe correctos. RC27 superó Quality, Chromium y Pages en 46756616462. RC28 pendiente de CI remoto.
+- Pendiente: validación física de mando y táctil, sensaciones de cámara, respuesta de audio, animaciones visibles, nuevas mecánicas de interacción y optimización de hardware. No hay medición de FPS ni nueva captura visual en esta fase.
 
 ## RC27 — La voz al otro lado (fase 25C)
 
@@ -168,9 +177,11 @@ En Linux: `./start-linux.sh` (o `sh start-linux.sh`). En cualquier sistema con P
 | Bajar / subir a la motocicleta | F | LB |
 | Mochila y diario | I | RB |
 | Encender / apagar faro | L | Back / View |
-| Caminar / retroceder | W / S | RT / LT o A / B |
+| Caminar / retroceder | W / S | RT / LT, A / B o eje vertical izquierdo |
 | Girar a pie | A / D | Stick izquierdo |
-| Correr a pie | Shift | — |
+| Correr a pie | Shift | L3 |
+| Desplazamiento lateral a pie | Q / R | Cruceta izquierda/derecha |
+| Giro adicional a pie | A / D | Eje horizontal derecho (también se conserva el izquierdo) |
 
 Hay botones táctiles de conducción para pantallas con puntero grueso. Para menús usa teclado, ratón o toque. El mando físico y la pantalla táctil no se han probado en este entorno. Para interactuar con un punto de la ruta debes estar a menos de 22 m y circular a menos de 3 m/s.
 
@@ -187,7 +198,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 
 ## Exploración y supervivencia (v0.5.0)
 
-- Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira y Shift permite correr.
+- Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira, Q/R permite desplazarse lateralmente y Shift permite correr hacia delante.
 - Hay ocho interiores con puertas interactivas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera, el apartadero, la ermita y el repetidor. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y ocho documentos únicos, sin regeneración.
 - Pulsa I para consultar la mochila y el diario. Los bidones recuperan 35 puntos de combustible; las piezas, 45 de condición (máximo 100). Debes estar detenido en la moto o junto a ella. Los impactos reducen su condición y la aceleración, pero no provocan un bloqueo definitivo.
 - El guardado local conserva la posición de la moto, la exploración a pie, los recursos, el estado mecánico y los documentos. Las partidas anteriores conservan el progreso existente y empiezan con inventario vacío.

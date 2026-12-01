@@ -1,3 +1,4 @@
+import {walkingDefaults} from './pedestrian.js';
 import {restoreRoomControls,operateControl,restoreRelay} from './room-controls.js';
 import {tractionBudget,suspensionDefaults,updateSuspension} from './traction.js';
 import {drivetrainDefaults,updateDrivetrain,transferWeight} from './drivetrain.js';
@@ -16,7 +17,7 @@ export const landmarks=[{name:'Refugio de los pinos',x:roadX(90)+12,z:90,detail:
 // Surface properties are gameplay tuning, not measured tyre coefficients.
 const surfaces={road:{name:'CAMINO DE TIERRA',grip:1,drag:.75,limit:25,rough:.022},shoulder:{name:'ARCÉN DE GRAVA',grip:.72,drag:1.35,limit:16,rough:.065},field:{name:'TERRENO IRREGULAR',grip:.5,drag:2.1,limit:12,rough:.12}};
 export function surfaceAt(x,z){const d=distRoad(x,z);return d<=4.8?surfaces.road:d<=7.5||accessDistance(x,z)<=2.6?surfaces.shoulder:surfaces.field;}
-export const newState=()=>({x:roadX(-35),z:-35,yaw:roadAngle(-35),speed:0,fuel:100,stage:0,elapsed:0,camera:0,lean:0,steer:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,discovered:[],resupplied:false,onFoot:false,parked:null,walkSpeed:0,walkPhase:0,condition:100,inventory:{fuel:0,parts:0},collected:[],roomControls:{},relayAligned:false,relayChannel:19,life:newLife(),headlight:true,met:[],heard:[],campaign:newCampaign()});
+export const newState=()=>({x:roadX(-35),z:-35,yaw:roadAngle(-35),speed:0,fuel:100,stage:0,elapsed:0,camera:0,lean:0,steer:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,discovered:[],resupplied:false,onFoot:false,parked:null,...walkingDefaults(),condition:100,inventory:{fuel:0,parts:0},collected:[],roomControls:{},relayAligned:false,relayChannel:19,life:newLife(),headlight:true,met:[],heard:[],campaign:newCampaign()});
 const smooth=(a,b,k,dt)=>mix(a,b,1-Math.exp(-k*dt));
 function tick(s,input,dt,obstacles){
  const dry=surfaceAt(s.x,s.z),surface={...dry,grip:dry.grip*(1-climate(s.elapsed).rain*.22)},throttle=clamp(input.throttle||0,0,1),brake=clamp(input.brake||0,0,1),turn=clamp(input.turn||0,-1,1);
@@ -64,6 +65,6 @@ export function recoveryNeeded(s,obs=[]){return s.onFoot?footBlocked(s.x,s.z,obs
 export function recoverExpedition(s,obs=[]){
  const spawn=[-35,-40,-30,-45,-25,-50,-20].map(z=>({x:roadX(z),z,yaw:roadAngle(z)})).find(p=>!bikeBlocked(p.x,p.z,obs));
  if(!spawn)return {ok:false,text:'No se encontró un punto seguro; no se ha modificado la partida.'};
- Object.assign(s,spawn,{onFoot:false,parked:null,speed:0,walkSpeed:0,walkPhase:0,steer:0,lean:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,fuel:Math.max(s.fuel,25),condition:Math.max(s.condition,40)});
+ Object.assign(s,spawn,{onFoot:false,parked:null,speed:0,...walkingDefaults(),steer:0,lean:0,heave:0,heaveVelocity:0,pitch:0,slip:0,wheelAngle:0,rpm:900,...drivetrainDefaults(),...suspensionDefaults(),throttle:0,impact:0,fuel:Math.max(s.fuel,25),condition:Math.max(s.condition,40)});
  return {ok:true,text:'Regreso de emergencia al inicio de la carretera. Conservas tu progreso.'};
 }
