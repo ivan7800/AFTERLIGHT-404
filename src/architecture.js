@@ -12,8 +12,9 @@ export function wallFrame(x,z,w,d,face){
 }
 function window(m,f,u,y,w=1.2,h=1.3,shutters=true){
  f.box(m,u,y-.10,w+.30,h+.22,.10,trim);f.box(m,u,y,w,h,.16,shade);f.box(m,u,y+.08,w-.16,h-.16,.21,glass);
- f.box(m,u,y+.04,.065,h-.08,.27,timber);f.box(m,u,y+h*.54,w-.08,.065,.27,timber);f.box(m,u,y-.10,w+.4,.12,.19,stone);
- if(shutters)for(const s of [-1,1]){f.box(m,u+s*(w/2+.24),y,.37,h,.14,timber);for(let j=1;j<6;j++)f.box(m,u+s*(w/2+.24),y+h*j/6,.34,.035,.20,shade);}
+ const detail=draw=>{const [x,,z]=f.point(u,y);if(m.minor)m.minor(x,z,draw);else draw();};
+ detail(()=>{f.box(m,u,y+.04,.065,h-.08,.27,timber);f.box(m,u,y+h*.54,w-.08,.065,.27,timber);});f.box(m,u,y-.10,w+.4,.12,.19,stone);
+ if(shutters)for(const s of [-1,1]){f.box(m,u+s*(w/2+.24),y,.37,h,.14,timber);detail(()=>{for(let j=1;j<6;j++)f.box(m,u+s*(w/2+.24),y+h*j/6,.34,.035,.20,shade);});}
 }
 export function facade(m,{x,z,w,d,y,h,open=false,style='village'}){
  const rural=style!=='fuel'&&style!=='industrial', sill=style==='shelter'?timber:stone;

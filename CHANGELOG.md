@@ -1,3 +1,11 @@
+## RC18 — LOD de pinos y detalles arquitectónicos (fase 22B parcial)
+
+- Pinos con geometría cercana original y alternativa distante de menor complejidad: tronco y cinco niveles de copa, sin ramas pequeñas. Posiciones, semilla, terreno y obstáculos conservados. Ventanas y contraventanas mantienen su forma base; travesaños y lamas pequeñas se omiten en sectores lejanos.
+- LOD estático por sectores de 64 m y distancia al sector de 75/110/160 m según perfil. Alternativas mutuamente excluyentes, empaquetadas en un VBO; orden por nivel y fila espacial para reducir fragmentación de rangos. Vista principal, espejo y sombras usan el mismo origen y política. Diagnóstico worldLOD:false conserva nivel cercano.
+- Ocho escenas idénticas a RC17 (WORLD_ONLY): suma de vértices del mundo 9.122.013 → 6.803.754 (-25,41 %); espejo 1.025.220 → 943.092 (-8,01 %); sombras 2.362.914 → 2.166.552 (-8,31 %, incluye objetos). Llamadas de dibujo del mundo 205 → 285 (+39,02 %); primera implementación descartada: 1.224. El VBO del mundo añade 228.240 vértices (8,71 MiB). No se demuestra una mejora de FPS; puede aumentar el coste CPU y la memoria.
+- QA local: 105/105 pruebas, tres shaders Mesa GLES 3.2, ocho fotogramas nativos sin errores GL, sintaxis JS/MJS y build de 26 módulos. Hash de los 1.118 obstáculos conservado. RC17 superó CI y Pages en 46731151049. RC18 pendiente de CI remoto.
+- Pendiente: instancing, streaming, transiciones suaves de LOD y medición de tiempos de fotograma/memoria en navegador y hardware físico. No se ha ampliado el mapa ni se ha añadido una nueva campaña.
+
 ## RC17 — Niveles de detalle geométrico de actores (fase 22A)
 
 - Dos mallas por tipo de actor, con el mismo esqueleto y un único búfer GPU por tipo. La malla cercana es idéntica a RC16 (hash de los vértices float32); la lejana reduce la teselación radial y de elipsoides, conservando accesorios, huesos y pesos de deformación.

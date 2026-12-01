@@ -64,3 +64,11 @@ test('actor LOD uses packed draw ranges in main, mirror and shadow passes',()=>{
  assert.ok(draws.slice(start).some(d=>d.first===high.actorVertices&&d.n===low.actorVertices&&d.offscreen));
  s.life[0].z=s.z+5;renderer.draw(s,settings);assert.equal(renderer.stats.farActors,0);assert.equal(renderer.stats.actorVertices,high.actorVertices);delete globalThis.window;
 });
+
+test('world LOD reduces submitted landscape geometry without changing obstacles',()=>{
+ const {renderer}=fixture(),s=newState();s.z=130;s.x=roadX(s.z);s.yaw=0;s.camera=1;
+ renderer.draw(s,{...opts,worldLOD:false});const full=renderer.stats;
+ renderer.draw(s,opts);const reduced=renderer.stats;
+ assert.ok(reduced.worldVertices<full.worldVertices*.85);assert.equal(reduced.totalWorldVertices,full.totalWorldVertices);
+ assert.equal(createHash('sha256').update(JSON.stringify(renderer.obstacles)).digest('hex'),'5f5ec7cc227345fc3a73702e51db714c23803ff9c18b9fa5ac0a7c7677b85711');delete globalThis.window;
+});
