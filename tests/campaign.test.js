@@ -18,3 +18,10 @@ test('third ending unlocks only with three collected documents and two conversat
 test('four side quests reflect actual collection, discoveries, conversations and events',()=>{const s=newState();assert.equal(secondary(s).length,4);assert.ok(secondary(s).every(q=>q.count===0));evidence(s);for(const p of sites){at(s,p);interact(s);}for(const z of [280,925]){at(s,{x:roadX(z),z});assert.ok(discoverEvent(s));}assert.ok(secondary(save(s)).every(q=>q.count===q.total));});
 test('legacy completed expedition resumes at chapter four; saves sanitize forged endings and progress',()=>{let s=opening(newState());delete s.campaign;s=save(s);assert.equal(objective(s,landmarks).index,3);assert.deepEqual(s.campaign,{progress:0,ending:null});s.campaign={progress:3,ending:'broadcast'};assert.deepEqual(save(s).campaign,{progress:2,ending:null});s.campaign={progress:3,ending:'__proto__'};assert.deepEqual(save(s).campaign,{progress:2,ending:null});s.stage=1;s.campaign={progress:3,ending:'keep'};assert.deepEqual(save(s).campaign,{progress:0,ending:null});});
 test('checkpoint reload preserves gate clue and correct puzzle state',()=>{let s=opening(newState());at(s,site('gate'));interact(s);s=save(s);assert.match(narrativeJournal(s,landmarks).at(-1).text,/47/);at(s,site('observatory'));assert.equal(interact(s).decision,'tune');assert.ok(decide(s,'tune','47').ok);s=save(s);assert.equal(objective(s,landmarks).index,5);assert.match(narrativeJournal(s,landmarks).at(-1).text,/recuerdos/);});
+
+test('nearby Tomás cannot permanently mask the final campaign interaction',()=>{
+ const s=tune(newState()),a=s.life.find(a=>a.id==='tomas');at(s,a);s.onFoot=true;s.parked={x:a.x+10,z:a.z,yaw:0};
+ assert.match(interact(s).text,/^Tomás:/);assert.ok(s.met.includes('tomas'));
+ assert.equal(interact(s).decision,'ending');assert.ok(decide(s,'ending','silence').ok);
+ assert.match(interact(s).text,/^Tomás:/);
+});

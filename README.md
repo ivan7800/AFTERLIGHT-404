@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.19 · Candidata de publicación**
+**v1.0.0-rc.20 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC20 — Transmisión automática y transferencia de peso (fase 23A)
+
+- Cinco marchas arcade con histéresis (subidas a 18/35/53/72 km/h y bajadas a 14/30/47/65 km/h), cambio de 160 ms y reducción de par máxima del 28 %, recuperada progresivamente. Revoluciones diferenciadas por marcha y marcha atrás acotada. Las relaciones son parámetros ficticios de juego, no una simulación mecánica validada.
+- Transferencia de peso suavizada durante aceleración/frenado, aplicada al cabeceo existente de la motocicleta. Los estados transitorios se reinician al montar, desmontar, restaurar partidas y recuperar la expedición. Se conservan límite de velocidad, terreno, controles, colisiones y formato de guardado.
+- Corregida una interacción de campaña que la nueva temporización del recorrido reveló: cerca de Tomás, el diálogo repetido podía ocultar la decisión final. Se conserva el primer diálogo, se prioriza el objetivo activo en la siguiente interacción y se permite volver a hablar cuando no hay objetivo cercano. HUD coherente con la prioridad; recogida de objetos sigue siendo prioritaria.
+- QA local: primera suite 112/113, fallo al acceder a la decisión final; tras corregirlo, 114/114, incluido recorrido continuo de seis capítulos y prueba específica de Tomás. Cinco pruebas nuevas de transmisión, RPM, transferencia de peso y reinicio; una nueva de campaña. Sintaxis JS/MJS y build de 28 módulos correctos. RC19 superó Quality, Chromium y Pages en 46737000351. RC20 pendiente de CI remoto.
+- Pendiente: adherencia combinada, frenado y derrapes, suspensión avanzada, validación de sensaciones con mando físico, sonido y rendimiento. No se ha ampliado el mundo.
 
 ## RC19 — Geometría estática indexada (fase 22C parcial)
 

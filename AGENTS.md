@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 22C partial: RC19 lossless indexed static world, 108 local tests and eight RGB-identical GLES captures. RC18 deployed successfully. Confirm RC19 CI. Next: phase 23 motorcycle physics. Instancing/streaming and hardware/browser performance remain open, revisit at world expansion. Asset quality is still procedural; revisit higher-fidelity geometry before stable release.
+Phase 23A: RC20 arcade transmission, shift torque interruption, weight transfer and final interaction fix; 114 local tests passed including continuous campaign. RC19 deployed successfully. Confirm RC20 CI. Next: phase 23B combined grip, suspension and braking. Instancing/streaming, manual hardware/browser performance and higher-fidelity geometry remain open.
