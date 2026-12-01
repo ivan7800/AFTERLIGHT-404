@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.25 · Candidata de publicación**
+**v1.0.0-rc.26 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC26 — Puertas e interruptores persistentes (fase 25B parcial)
+
+- Seis puertas correderas con estados abierto/cerrado, malla compartida, colisión peatonal y de NPC cuando están cerradas. Pueden operarse desde ambos lados mediante E/X o el botón de interacción; el HUD identifica la acción contextual. Se impide cerrar sobre el jugador, una moto aparcada o un personaje. El cambio entre estados es instantáneo, sin animación de desplazamiento.
+- Seis interruptores junto a las entradas interiores; apagan y encienden independientemente la iluminación local y la apariencia emisiva de las luminarias. No simulan una red eléctrica. La malla de puertas se incluye en vista principal, retrovisor y pase de sombras solares; los cambios invalidan las cachés correspondientes.
+- Estados por habitación guardados y exportados en el esquema v1. Las partidas anteriores conservan puertas abiertas y luces encendidas por defecto; se descartan identificadores y tipos inválidos y se abre una puerta si el jugador restaurado ocupa el umbral. La recogida de recursos mantiene prioridad. No se modifican los 1.340 obstáculos estáticos ni los contenidos de campaña.
+- QA local: 129/129 pruebas (74,48 s), cuatro nuevas pruebas de puertas, bloqueo de paso, seguridad, iluminación, persistencia y restauración. Se repitieron las cuatro pruebas específicas tras reforzar la comprobación de accesibilidad del interruptor; 4/4 correctas. Suite de campaña y rutas completa, sintaxis JS/MJS y build Pages de 31 módulos correctos. Tres shaders compilados y enlazados en Mesa GLES 3.2, cuatro capturas CONTROLS_ONLY sin errores GL (puerta abierta/cerrada de día y luz encendida/apagada de noche). RC25 superó Quality, Chromium y Pages en 46753335585. RC26 pendiente de CI remoto.
+- Pendiente: animaciones de puertas, mecanismos eléctricos y equipamiento más complejos, nuevos interiores de la cordillera, calidad artística, sombras locales, streaming/instancing, rendimiento y partida manual en hardware real. No se han añadido capítulos ni ampliado el mapa.
 
 ## RC25 — Identidad interior e iluminación localizada (fase 25A parcial)
 
@@ -170,7 +178,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 ## Exploración y supervivencia (v0.5.0)
 
 - Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira y Shift permite correr.
-- Hay seis interiores con puertas abiertas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera y el apartadero. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y seis documentos únicos, sin regeneración.
+- Hay seis interiores con puertas interactivas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera y el apartadero. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y seis documentos únicos, sin regeneración.
 - Pulsa I para consultar la mochila y el diario. Los bidones recuperan 35 puntos de combustible; las piezas, 45 de condición (máximo 100). Debes estar detenido en la moto o junto a ella. Los impactos reducen su condición y la aceleración, pero no provocan un bloqueo definitivo.
 - El guardado local conserva la posición de la moto, la exploración a pie, los recursos, el estado mecánico y los documentos. Las partidas anteriores conservan el progreso existente y empiezan con inventario vacío.
 - Los controles de mando y táctiles se ofrecen sin validación física; usa el botón visible o I/Esc para cerrar la mochila.

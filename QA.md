@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.26
+
+Base: main 97c3b79. Validación local previa a CI remoto.
+
+## RC26 — Puertas e interruptores persistentes (fase 25B parcial)
+
+- Seis puertas correderas con estados abierto/cerrado, malla compartida, colisión peatonal y de NPC cuando están cerradas. Pueden operarse desde ambos lados mediante E/X o el botón de interacción; el HUD identifica la acción contextual. Se impide cerrar sobre el jugador, una moto aparcada o un personaje. El cambio entre estados es instantáneo, sin animación de desplazamiento.
+- Seis interruptores junto a las entradas interiores; apagan y encienden independientemente la iluminación local y la apariencia emisiva de las luminarias. No simulan una red eléctrica. La malla de puertas se incluye en vista principal, retrovisor y pase de sombras solares; los cambios invalidan las cachés correspondientes.
+- Estados por habitación guardados y exportados en el esquema v1. Las partidas anteriores conservan puertas abiertas y luces encendidas por defecto; se descartan identificadores y tipos inválidos y se abre una puerta si el jugador restaurado ocupa el umbral. La recogida de recursos mantiene prioridad. No se modifican los 1.340 obstáculos estáticos ni los contenidos de campaña.
+- QA local: 129/129 pruebas (74,48 s), cuatro nuevas pruebas de puertas, bloqueo de paso, seguridad, iluminación, persistencia y restauración. Se repitieron las cuatro pruebas específicas tras reforzar la comprobación de accesibilidad del interruptor; 4/4 correctas. Suite de campaña y rutas completa, sintaxis JS/MJS y build Pages de 31 módulos correctos. Tres shaders compilados y enlazados en Mesa GLES 3.2, cuatro capturas CONTROLS_ONLY sin errores GL (puerta abierta/cerrada de día y luz encendida/apagada de noche). RC25 superó Quality, Chromium y Pages en 46753335585. RC26 pendiente de CI remoto.
+- Pendiente: animaciones de puertas, mecanismos eléctricos y equipamiento más complejos, nuevos interiores de la cordillera, calidad artística, sombras locales, streaming/instancing, rendimiento y partida manual en hardware real. No se han añadido capítulos ni ampliado el mapa.
+
+Reproducción: npm test; node --check; python tools/build-site.py; python tools/check-shaders.py; CONTROLS_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-controls; python tools/replay-render.py /tmp/afterlight-controls. Las capturas son renderizados GLES software; las pruebas de interacción son de simulación y doble gráfico, no una partida manual en navegador. Smoke Chromium obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.25
 
 Base: main 00491dd. Validación local previa a CI remoto.

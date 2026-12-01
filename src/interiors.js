@@ -1,3 +1,4 @@
+import {roomDark,switchPoint} from './room-controls.js';
 // Authored interior identity, fixtures and bounded local lighting. All dimensions in metres.
 const profiles=Object.freeze({
  village:{floor:['78664c','8a765b','938066','6c604d'],material:44,body:'796650',top:'ad9675',tint:[1,.79,.51]},
@@ -9,19 +10,20 @@ const profiles=Object.freeze({
 });
 export const interiorProfile=id=>profiles[id]||profiles.village;
 export const fixtureHeight=r=>Math.min(r.h-.28,2.95);
-export function interiorLight(rooms,eye,height,enabled=true){
+export function interiorLight(rooms,eye,height,enabled=true,roomControls={}){
  if(!enabled)return null;
  const r=rooms.find(r=>Math.abs(eye[0]-r.x)<=r.w/2+2&&Math.abs(eye[2]-r.z)<=r.d/2+3);
- if(!r)return null;
+ if(!r||roomDark(roomControls,r.id))return null;
  const y=height(r.x,r.z);if(eye[1]<y-.4||eye[1]>y+r.h+1)return null;
  return {id:r.id,origin:[r.x,y+fixtureHeight(r)-.10,r.z],center:[r.x,y+r.h/2,r.z],half:[r.w/2+.10,r.h/2+.10,r.d/2+.10],tint:interiorProfile(r.id).tint,strength:.86};
 }
 const c=(h,material)=>Object.assign([0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),{material});
 export function furnishInterior(m,r,y,furniture){
- const p=interiorProfile(r.id),metal=c('52605c',43),wood=c(p.top,44),lamp=c('eed3a2',9),dark=c('393f3e',43),at=fixtureHeight(r);
+ const p=interiorProfile(r.id),metal=c('52605c',43),wood=c(p.top,44),lamp=c('eed3a2',48),dark=c('393f3e',43),at=fixtureHeight(r);
  // Suspended light, contained above walking height.
  m.box(r.x,y+at,r.z,1.30,.10,.26,metal);m.box(r.x,y+at-.065,r.z,1.10,.055,.18,lamp);
  for(const sign of [-1,1])m.tube([r.x+sign*.44,y+at+.10,r.z],[r.x+sign*.44,y+r.h-.09,r.z],.018,.018,dark,6);
+ const sw=switchPoint(r);m.box(sw.x,y+1.25,sw.z-.09,.18,.24,.055,metal);m.box(sw.x,y+1.31,sw.z-.06,.07,.10,.045,c('c6c3a9',43));
  // Distinct props are on the existing furniture tops, not on the floor.
  for(const [i,f] of furniture.entries()){
   const top=y+f.h+.14;

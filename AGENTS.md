@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 25A partial: RC25 six differentiated interior profiles, local room lighting and props; 125 local tests and twelve native GLES captures passed. RC24 deployed successfully. Confirm RC25 CI. Next: phase 25B, genuinely interactive doors and equipment, persistent state and collision validation; enrich alpine interiors. Hardware/browser performance, streaming and manual art validation remain open.
+Phase 25B partial: RC26 six persistent pocket doors and light switches, collision and safety checks; 129 local tests, four targeted retests and four native GLES captures passed. RC25 deployed successfully. Confirm RC26 CI. Next: phase 25C, alpine interiors, meaningful equipment interactions and secrets. Door animation, local shadows, higher-fidelity art, hardware/browser performance and streaming remain open.

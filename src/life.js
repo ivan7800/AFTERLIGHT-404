@@ -31,7 +31,7 @@ export function updateLife(s,dt,obs=[]){
   if(targetSpeed&&len>.001){for(const offset of [0,.45,-.45,.95,-.95,1.55,-1.55,2.1,-2.1]){
    const angle=heading+offset,turned=turnToward(a.yaw,angle,dt*(fright?5:3.2));const error=Math.abs(Math.atan2(Math.sin(angle-turned),Math.cos(angle-turned)));const step=Math.min(len,velocity*dt)*Math.max(0,Math.cos(error));
    if(step<.0001)continue;const nx=a.x+Math.sin(turned)*step,nz=a.z+Math.cos(turned)*step;
-   if(nx<bounds.minX+1||nx>bounds.maxX-1||nz<bounds.minZ+1||nz>bounds.maxZ-1||footBlocked(nx,nz,obs,s.parked)||Math.hypot(nx-s.x,nz-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(nx-o.x,nz-o.z)<.65))continue;
+   if(nx<bounds.minX+1||nx>bounds.maxX-1||nz<bounds.minZ+1||nz>bounds.maxZ-1||footBlocked(nx,nz,obs,s.parked,s.roomControls)||Math.hypot(nx-s.x,nz-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(nx-o.x,nz-o.z)<.65))continue;
    a.x=nx;a.z=nz;a.yaw=turned;moved=step;break;
   }if(!moved)a.yaw=turnToward(a.yaw,heading,dt*(fright?5:3.2));}
   a.moving=moved>0;a.gait=blend(a.gait||0,moved/dt,1-Math.exp(-dt*8));
