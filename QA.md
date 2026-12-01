@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.25
+
+Base: main 00491dd. Validación local previa a CI remoto.
+
+## RC25 — Identidad interior e iluminación localizada (fase 25A parcial)
+
+- Seis perfiles de interior diferenciados por suelo, material, paleta de muebles y temperatura de luz. Los muebles conservan sus colisiones y dimensiones; se sustituyen los objetos genéricos por libros, mantas, recipientes, instrumentos, herramientas y paneles específicos de cada lugar. Luminarias suspendidas sobre la altura de paso.
+- Iluminación local aproximada en shader, con atenuación por distancia, componente direccional y volumen de habitación; se activa cerca del edificio y se limita a ese volumen. Opción de diagnóstico interiorLighting:false. No es iluminación global, no proyecta sombras locales y los materiales PBR con salida temprana no reciben esta contribución. Las luces no son aún interruptores interactivos ni dependen de la alimentación eléctrica.
+- Se conservan seis interiores, doce coleccionables, cinco misiones secundarias, campaña de seis capítulos y tres finales. No se altera el mapa ni el esquema de guardado. Se mantienen los 1.340 obstáculos; el hash de los 1.239 anteriores a la cordillera coincide con RC24. Almacenamiento lógico estático 80.976.048 → 81.023.232 bytes (+0,058 %).
+- QA local final: 125/125 pruebas (79,13 s), dos nuevas pruebas de perfiles/volúmenes y seguridad de decoración, verificación adicional del envío de uniformes y desactivación de luz en el test de renderizado, campaña continua y rutas norte/alpina. Sintaxis JS/MJS y build de 30 módulos correctos; tres shaders compilados y enlazados con Mesa GLES 3.2. Doce capturas nocturnas INTERIORS_ONLY (seis pares con luz desactivada/activada) sin errores GL; aumenta el brillo medio RGB en los seis pares. RC24 superó Quality, Chromium y Pages en 46750638574. RC25 pendiente de CI remoto.
+- Pendiente: acabado artístico de alta fidelidad, puertas y elementos realmente interactivos, luz con oclusión/sombras locales, variación espacial del mobiliario, interiores de la cordillera, streaming/instancing, rendimiento y partida manual en hardware real. No se afirma calidad 9,5/10 ni FPS medidos.
+
+Reproducción: npm test; node --check; python tools/build-site.py; python tools/check-shaders.py; INTERIORS_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-interiors; python tools/replay-render.py /tmp/afterlight-interiors. Las capturas son renderizados GLES software, no una partida manual. Smoke Chromium obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.24
 
 Base: main ae182b9. Validación local previa a CI remoto.

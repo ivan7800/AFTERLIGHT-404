@@ -48,8 +48,7 @@ export function roomDetails(m,r,y,furniture){
  for(const [i,f] of furniture.entries()){
   const wood=id==='fuel'?steel:timber;
   for(let j=0;j<3;j++){const zz=f.z+(j-1)*f.d*.28;m.box(f.x,y+.12,zz,f.w+.015,.25,f.d*.25,wood);m.box(f.x+(i?-.44:.44)*f.w,y+.23,zz,.07,.045,.22,steel);}
-  if(id==='fuel'){for(let j=0;j<3;j++){const zz=f.z+(j-1)*f.d*.28;m.box(f.x,y+f.h+.04,zz,.32,.32,.26,c(['a56a45','6f8373','a39674'][j],43));m.box(f.x,y+f.h+.18,zz-.14,.22,.07,.03,trim);}}
-  else {for(let j=0;j<4;j++){const zz=f.z+(j-1.5)*f.d*.19;m.box(f.x,y+f.h+.05,zz,.27,.12+(j%2)*.10,.20,c(['816746','657468','a18a69','87715b'][j],44));}}
+
  }
  for(let j=0;j<4;j++){let xx=x+(j-1.5)*w*.19;m.box(xx,y+h-.15,z,.14,.12,d-.32,timber);}
  for(const s of [-1,1]){m.box(x+s*(w/2-.15),y+.10,z,.08,.14,d-.28,timber);}
