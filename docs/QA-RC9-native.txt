@@ -1,0 +1,4 @@
+ASSET_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-rc9-trace
+python tools/replay-render.py /tmp/afterlight-rc9-trace
+captured gltf-fuel
+All recorded GLES calls completed without GL errors

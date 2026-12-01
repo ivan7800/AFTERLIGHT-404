@@ -1,0 +1,66 @@
+[
+  {
+    "worldVertices": 1686501,
+    "worldDraws": 348,
+    "mirrorVertices": 608424,
+    "shadowVertices": 715194,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 1686501,
+    "worldDraws": 348,
+    "mirrorVertices": 0,
+    "shadowVertices": 0,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 1686501,
+    "worldDraws": 348,
+    "mirrorVertices": 0,
+    "shadowVertices": 715194,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 1686501,
+    "worldDraws": 348,
+    "mirrorVertices": 608424,
+    "shadowVertices": 0,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 318117,
+    "worldDraws": 145,
+    "mirrorVertices": 0,
+    "shadowVertices": 387819,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 439578,
+    "worldDraws": 97,
+    "mirrorVertices": 0,
+    "shadowVertices": 616836,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 439578,
+    "worldDraws": 97,
+    "mirrorVertices": 0,
+    "shadowVertices": 616836,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  },
+  {
+    "worldVertices": 1637412,
+    "worldDraws": 345,
+    "mirrorVertices": 0,
+    "shadowVertices": 0,
+    "totalWorldVertices": 2440530,
+    "sectors": 520
+  }
+]

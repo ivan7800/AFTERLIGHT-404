@@ -1,0 +1,5 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+material/world : compile + link OK
+sky : compile + link OK
+shadow : compile + link OK

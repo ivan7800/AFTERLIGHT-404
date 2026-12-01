@@ -1,0 +1,247 @@
+# AFTERLIGHT-404 — Beyond the Last Horizon
+
+**v1.0.0-rc.14 · Candidata de publicación**
+
+Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC14 — Optimización y auditoría (fase 20)
+
+- El lago utiliza una única definición de límites y nivel compartida por el renderizador, el mapa y la detección de agua. La motocicleta y el personaje se detienen antes de entrar en zonas sumergidas; el rescate existente recupera partidas antiguas bloqueadas conservando su progreso. La detección usa altura analítica y superficie triangulada, con muestreo del radio de colisión. No añade natación, física de agua ni reflejos reales.
+- Generación del terreno con dos filas de vértices en caché, liberación anticipada del array de geometría y reutilización de las poses de actores por fotograma. No se altera la altura física ni el formato de guardado.
+- Sectores de vegetación de 48 m (antes 96 m); sectores restantes de 96 m. Agrupación de rangos visibles contiguos del mismo VBO en los tres pases (principal, retrovisor y sombra). El diagnóstico distingue lotes de dibujo y sectores visibles. No se han creado mallas LOD geométricas nuevas.
+- Comparación de ocho escenas idénticas con RC13: 2.076 → 205 llamadas de dibujo del mundo en el pase principal (-90,13 %); 9.580.689 → 9.122.013 vértices enviados (-4,79 %); retrovisores -15,75 % y sombras -22,14 % de vértices enviados. No son mediciones de FPS ni de memoria. Véase `docs/QA-RC14-comparison.json` y `QA.md`.
+- `npm test` (97 pruebas); `python tools/check-shaders.py`; `WORLD_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-rc14` y `python tools/replay-render.py /tmp/afterlight-rc14`. Chromium sigue bloqueado por la política del entorno; no se certifica una versión estable. La publicación continúa pendiente.
+
+## RC13 — Deformación esquelética (fase 19 parcial)
+
+Los cuatro modelos originales (Inés, Tomás, ciervo y zorro) emplean skinning lineal de dos huesos por vértice, pose de reposo y matrices inversas de bind. Las extremidades continuas se generan con anillos de transición alrededor de rodillas y codos; los pesos varían suavemente. Las botas, cara y accesorios conservan un anclaje rígido. La cinemática inversa y la IA anteriores se conservan; el mismo shader de vértices se utiliza en la vista, retrovisores y mapa de sombras. La nueva malla usa 48 bytes por vértice en lugar de 40 exclusivamente para actores. El resto de la geometría mantiene su formato.
+
+Pruebas: `npm test`; `python tools/check-shaders.py`; `SKIN_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-skin` y `python tools/replay-render.py /tmp/afterlight-skin`. Los ocho fotogramas auténticos están en `docs/previews/rc13/`. Se conserva el estilo procedural; no se ha incorporado una malla profesional, importación glTF con skins/animaciones, nuevos clips ni PBR específico para piel y pelaje. No se garantiza que no existan intersecciones en articulaciones extremas ni deslizamiento del pie. Véase QA.md.
+
+## RC12 — Materiales del paisaje y vegetación (fase 18 parcial)
+
+- Textura original lineal RGBA de 256 × 256 con cuatro canales (suelo, grava, roca, corteza), repetición y mipmaps. Mapeo triplanar y microrrelieve por derivadas; mezcla del BRDF PBR con el sombreado anterior para preservar el color. Activo en Equilibrado/Alto y con transición entre 65 y 115 m; Rendimiento mantiene el sombreado legado. No es PBR completo para todo el mundo.
+- Ramas adicionales, rocas con más segmentos, etiquetas visuales propias y hierba con puntas animadas por viento. La opción de movimiento reducido desactiva el viento en ambos pases (visible y sombras). La animación afecta solo a una parte de las hojas de hierba, no a todas las plantas.
+- Interpolación exacta de los triángulos del terreno para anclar vegetación y rocas; sin cambios en altura física, distribución de obstáculos, campaña ni guardado.
+- Ondulación adicional del lago y modulación por lluvia; reflejo aproximado del cielo, no reflejo de escena ni simulación de agua.
+
+Pruebas: `npm test`; `python tools/check-shaders.py`; `WORLD_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-world` y `python tools/replay-render.py /tmp/afterlight-world`. Véase QA.md y las capturas auténticas en `docs/previews/rc12/`. No incorpora modelos botánicos importados, instancing ni nuevos niveles de detalle geométricos. El estilo sigue siendo low-poly.
+
+## RC11 — Motocicleta con materiales PBR (fase 17)
+
+La moto procedural existente utiliza el mismo BRDF GGX/Schlick del bidón, con parámetros independientes de cromado, acero, pintura, goma y tejido. Una textura original de 128 × 128 con cuatro canales lineales aporta microdetalle: metal cepillado, cuero, pintura y tejido. El mapeo triplanar en coordenadas del objeto evita depender de UV nuevas y mantiene el detalle al girar el manillar o las ruedas; las derivadas producen un relieve aparente sutil. La lluvia altera rugosidad y color. El material se activa únicamente en la motocicleta (cockpit, exterior y aparcada) y conserva el dial, aguja y retrovisores originales. Los guardabarros, discos de freno, muelles, escape y alforjas se han revisado. La geometría continúa siendo procedural, sin nuevo modelo GLB de alta fidelidad ni HDR real. La campaña, colisiones y guardado no se han modificado. Para comparar, ejecutar `BIKE_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-bike` y `python tools/replay-render.py /tmp/afterlight-bike` en Linux con Mesa y Pillow. Véase `QA.md`.
+
+## RC10 — Materiales de alta fidelidad (fase 16)
+
+El bidón interactivo utiliza `src/assets/fuel-can-pbr.glb` y tres mapas originales de 256 × 256: color base, normales y ORM (R oclusión, G rugosidad, B metalicidad). El importador admite un subconjunto estático y opaco de glTF 2.0 con `TEXCOORD_0` float, factores metallic-roughness, color base y emisivo y referencias a imágenes PNG/JPEG embebidas. El renderizador PBR usa GGX/Schlick, normales tangentes reconstruidas por derivadas, sRGB para color y datos lineales para normales/ORM, mipmaps y texturas blancas de reserva. El ambiente se aproxima con el cielo procedural; no hay IBL HDR completo.
+
+El recurso incluido trae sus píxeles RGBA precalculados, generados de las mismas imágenes GLB, para mantener el arranque síncrono sin bibliotecas externas. Otros modelos necesitan aportar píxeles decodificados compatibles al cargador de materiales; todavía no hay decodificador automático de imágenes arbitrarias ni integración de mallas animadas. Se conserva el importador legado RC9. En RC10, el resto del mundo y la moto mantenían sus materiales anteriores; RC11 amplía la ruta PBR a la motocicleta. No se ha medido el rendimiento físico. Reproducción del recurso: `python tools/make-pbr-fuel.py`. Véase `docs/PBR-PIPELINE.md` y `QA.md`.
+
+## Ejecutar en Windows 11
+
+1. Descomprime el ZIP en una carpeta local.
+2. Si tienes Python 3 instalado, ejecuta `START-WINDOWS.bat`. Si no, instálalo desde python.org (opción Add Python to PATH) o mediante `winget install -e --id Python.Python.3.11`.
+3. Abre `http://127.0.0.1:8080` en Edge, Chrome o Firefox con WebGL 2 y aceleración gráfica habilitada.
+4. Pulsa Iniciar expedición.
+
+No se necesitan Node.js, npm, servidores remotos, claves API ni descargas de modelos para jugar. No abras `index.html` por doble clic: los módulos ES requieren un servidor HTTP. Si el puerto 8080 está ocupado, utiliza `python -m http.server 8081 --bind 127.0.0.1` y abre el puerto 8081.
+
+En Linux: `./start-linux.sh` (o `sh start-linux.sh`). En cualquier sistema con Python 3: `python -m http.server 8080 --bind 127.0.0.1` desde la carpeta del juego.
+
+## Controles
+
+| Acción | Teclado | Mando estándar (durante la partida) |
+|---|---|---|
+| Acelerar | W / ↑ | RT / A |
+| Frenar y marcha atrás | S / ↓ | LT / B |
+| Solo frenar (sin marcha atrás) | Espacio | — |
+| Girar | A/D / ←/→ | Stick izquierdo |
+| Cambiar cámara | C | Y |
+| Interactuar | E | X |
+| Mapa | M | Ratón / teclado |
+| Pausa | Esc | Start |
+| Bajar / subir a la motocicleta | F | LB |
+| Mochila y diario | I | RB |
+| Encender / apagar faro | L | Back / View |
+| Caminar / retroceder | W / S | RT / LT o A / B |
+| Girar a pie | A / D | Stick izquierdo |
+| Correr a pie | Shift | — |
+
+Hay botones táctiles de conducción para pantallas con puntero grueso. Para menús usa teclado, ratón o toque. El mando físico y la pantalla táctil no se han probado en este entorno. Para interactuar con un punto de la ruta debes estar a menos de 22 m y circular a menos de 3 m/s.
+
+**Recuperación de emergencia:** Esc → Recuperación de emergencia → Confirmar. Vuelves al inicio de la carretera con al menos 25 % de combustible y 40 % de estado mecánico, sin perder progreso, inventario ni descubrimientos. También se ofrece al cargar una posición bloqueada.
+
+## Qué contiene
+
+- Motor WebGL 2 nativo con materiales procedurales diferenciados, terreno alineado a carretera, iluminación de estilo cinematográfico aproximada, niebla atmosférica, cielo procedural y sol.
+- Carretera sinuosa, campos de lavanda estilizados, pinos, lago, rocas, refugios y una ciudadela industrial lejana.
+- Mundo determinista: geometría original generada desde funciones de altura y una semilla fija. Área rectangular bruta de 820 × 1360 m (1,12 km², incluida la zona de lago). No es un mapa de 16 km².
+- Motocicleta procedural, cockpit con manos, manillar, velocímetro analógico animado según velocidad y retrovisores con vista trasera renderizada a 320 × 180 compartida (aproximación, no reflexión óptica individual), cámara exterior con motorista.
+- Simulación arcade con subpasos de hasta 1/120 s, aceleración progresiva, tres superficies, adherencia, frenada, marcha atrás, inclinación, suspensión amortiguada, combustible y colisiones simplificadas.
+- Campaña de seis capítulos, cuatro objetivos secundarios, tres desenlaces, mapa, distancia, interfaz, sonido sintetizado de motor, viento, rodadura e impactos, pausa, opciones gráficas y de reducción de movimiento, guardado local y autoguardado.
+
+## Exploración y supervivencia (v0.5.0)
+
+- Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira y Shift permite correr.
+- Hay tres interiores con puertas abiertas: una casa central de San Telmo, la tienda de Kilómetro 47 y el Refugio de la cresta. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay dos bidones, dos cajas de piezas y tres documentos únicos, sin regeneración.
+- Pulsa I para consultar la mochila y el diario. Los bidones recuperan 35 puntos de combustible; las piezas, 45 de condición (máximo 100). Debes estar detenido en la moto o junto a ella. Los impactos reducen su condición y la aceleración, pero no provocan un bloqueo definitivo.
+- El guardado local conserva la posición de la moto, la exploración a pie, los recursos, el estado mecánico y los documentos. Las partidas anteriores conservan el progreso existente y empiezan con inventario vacío.
+- Los controles de mando y táctiles se ofrecen sin validación física; usa el botón visible o I/Esc para cerrar la mochila.
+
+## Mundo vivo (v0.6.0)
+
+- Clima continuo: despejado al comenzar, lluvia a partir de 65 s, niebla después y retorno gradual a despejado. El ciclo meteorológico dura 480 segundos de juego activo; no es aleatorio. La lluvia reduce hasta un 18,7 % la adherencia seca, oscurece el terreno y añade sonido sintetizado y una capa de lluvia CSS (desactivada al reducir movimiento).
+- El reloj parte de las 19:15 y avanza un minuto del juego por cada seis segundos reales de partida activa. Noche con estrellas, amanecer y luz diurna; la opción de ciclo de iluminación fija la hora y luz visual, pero no detiene la meteorología ni las rutinas.
+- Faro encendido por defecto; pulsa L, el botón de pantalla o Back/View del mando durante la conducción. Ilumina terreno y modelos del mundo delante de la motocicleta, sin sombras proyectadas ni oclusión por paredes; se desactiva al bajar de la moto.
+- Dos ciervos y un zorro patrullan rutas establecidas y huyen del jugador cercano. Inés (Kilómetro 47) y Tomás (Refugio de la cresta) recorren sus zonas, se detienen al acercarse el jugador y descansan de noche. Baja de la moto y pulsa E a menos de 3,2 m para conversar. Los supervivientes aparecen en el mapa.
+- Dos sucesos ambientales por proximidad a la carretera; sus textos y las conversaciones se guardan en el diario. Las posiciones de los actores se reinician al cargar, no las conversaciones ni los sucesos ya vistos. Son modelos procedurales sencillos y movimiento por puntos de paso con evitación local, no IA avanzada.
+
+## La última señal (v0.7.0)
+
+- Seis capítulos: tres hitos originales y tres etapas nuevas en el pórtico, el observatorio y el refugio de la cresta. El mapa resalta el destino actual. En los nuevos hitos detén la moto (máximo 0,5 m/s), acércate a menos de 22 m y pulsa E/X. Los tres hitos originales conservan su tolerancia anterior.
+- Calibración del receptor: usa el registro del pórtico para elegir el canal correcto. Una elección errónea no bloquea la partida ni consume recursos. Puedes salir del panel, consultar el diario con I y volver a interactuar.
+- Cuatro misiones secundarias con progreso persistente: documentos, testigos, cartografía y ecos ambientales. Las dos primeras permiten desbloquear un tercer desenlace; no son necesarias para los otros dos. Las cuatro usan interacciones y coleccionables del mundo existente, no zonas nuevas.
+- Tres finales originales con epílogo, resultado persistente y cambio de color/intensidad en las luces de la Ciudadela. El final elegido no se puede sustituir en esa partida; para ver otro, inicia una nueva. Puedes seguir explorando tras el epílogo. No hay cinemáticas ni cambios de mapa específicos de cada final.
+- Menús de decisión con ratón, teclado (Tab/Enter, Esc) y control de mando estándar (cruceta arriba/abajo, A/B; pendiente de mando físico). Diario y mapa muestran avance. Las partidas v1 que completaron los tres hitos anteriores empiezan automáticamente en el capítulo IV; no se pierde el inventario ni el progreso anterior.
+- No se ha estimado ni medido la duración de la campaña. Esta versión no añade regiones ni amplía la superficie del mapa.
+
+## Publicar en GitHub Pages
+
+Crea un repositorio llamado `AFTERLIGHT-404`. Sube los contenidos de esta carpeta, incluida la carpeta oculta `.github`, a la raíz del repositorio. No subas el ZIP sin extraer.
+
+```bash
+git init
+git add .
+git commit -m "AFTERLIGHT-404 v1.0.0-rc.14"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/AFTERLIGHT-404.git
+git push -u origin main
+```
+
+En Settings → Pages → Build and deployment → Source selecciona **GitHub Actions**. Ejecuta el workflow `Quality and GitHub Pages` desde Actions si la configuración se hizo después del primer push. El despliegue depende de las pruebas unitarias y de Chromium (Browser smoke), que usa el mismo contenido generado por `python tools/build-site.py site`. Si alguna falla, no se despliega. Usa rutas relativas para funcionar dentro de un repositorio de Pages. La URL esperada es `https://TU-USUARIO.github.io/AFTERLIGHT-404/`.
+
+## Validación de publicación RC7
+
+68 pruebas automatizadas superadas localmente; los tres programas gráficos compilan. El navegador real sigue bloqueado por la política del entorno de pruebas. Consulta `QA.md` antes de declarar la versión estable. Las capturas incluidas corresponden al motor RC6, que se conserva sin cambios gráficos.
+
+## Desarrollo
+
+- `src/sim.js`: estado, terreno, física arcade, colisiones y objetivos; lógica pura reutilizable.
+- `src/render.js`: geometría, shaders, matrices, carga de buffers y cámaras.
+- `src/main.js`: entrada, HUD, menús, mapa y persistencia.
+- `src/explore.js`: interiores, colisiones a pie, recursos, inventario y lógica de montaje.
+- `src/world.js`: carreteras, lugares e índice espacial.
+- `src/life.js`: ciclo meteorológico, iluminación, entidades, conversaciones y sucesos.
+- `src/campaign.js`: capítulos, misiones secundarias, sintonización, finales y migración de la campaña.
+- `src/audio.js`: mezcla procedural de audio en Web Audio y cálculo de parámetros independiente.
+- `style.css` / `index.html`: interfaz y accesibilidad básica.
+- `tests/`: pruebas de simulación y prueba de construcción del renderizador con GL simulado.
+
+Con Node.js 18+ ejecuta `npm test` (sin `npm install`). No hay dependencias de npm. Las pruebas no sustituyen una partida en navegador con GPU. `src/visibility.js` contiene el agrupamiento y recorte conservador de sectores.
+
+## Estado y alcance
+
+Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, solo tres edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. No hay streaming ni LOD de mallas multinivel. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
+
+## Mundo abierto — v0.4.0
+
+- Límites de conducción: x de -410 a 410 m; z de -130 a 1230 m. Área rectangular bruta de 1,1152 km² (no toda es transitable).
+- Cuatro carreteras conectadas, unos 2,98 km sumando los ejes, más ocho accesos cortos. Las tres rutas alternativas salen del eje original y regresan a él.
+- Ocho lugares opcionales con posiciones diseñadas: Mirador Violeta, Puesto del Eco, San Telmo, Estación Kilómetro 47, Taller del Viaducto, Pórtico de mantenimiento, Observatorio del Norte y Refugio de la cresta.
+- Explanadas y accesos con grava; descubrimiento automático a menos de 26 m, interacción con E/X a baja velocidad. La estación opcional reposta una sola vez. Tres de esos lugares forman ahora la segunda mitad de la campaña. Los demás son opcionales.
+- Mapa actualizado con rutas alternativas, accesos, símbolos y leyenda de descubrimientos. Los descubrimientos y el repostaje se conservan en el guardado v1, con valores predeterminados para partidas antiguas.
+- Índice espacial de colisiones por celdas de 32 m; reduce candidatos de colisión, pero no es LOD ni streaming gráfico. Desde RC1 el renderizador agrupa los triángulos por sectores visibles.
+
+## RC3 — Fase 10: paisaje cinematográfico
+
+- Tres cordilleras lejanas con volumen real y relieve estratificado, fuera del mapa jugable.
+- Variaciones de tierra y roca según pendiente, rodadas y material propio para rutas secundarias.
+- Campos de lavanda con bandas de color persistentes a distancia, vegetación baja y flores cerca de la ruta inicial, y siluetas de pinos refinadas.
+- Nubes procedurales de cuatro escalas, agua con dos ondas y reflejo del cielo aproximado.
+- Se mantiene el recorte de vegetación baja por distancia según calidad; no se ha implementado streaming ni LOD de mallas de árboles. Mayor coste de geometría, sin FPS medidos.
+- No se cambia la altura física, la distribución de obstáculos, las misiones ni el guardado. Las pruebas comparativas confirman 1.118 proxies idénticos a RC2.
+
+## RC2 — Fase 9: motocicleta y cockpit
+
+- Manillar de malla continua con giro independiente de hasta ±6,9°; los controles, espejos y guantes acompañan el giro, el depósito y el velocímetro permanecen fijos respecto al cockpit. Reducción de movimiento desactiva el giro visual adicional y la vibración de ralentí.
+- Guantes procedurales con palma de sección variable, cuatro dedos curvados y pulgar, puños, paneles y costuras. No hay esqueleto de dedos ni captura de movimiento.
+- Velocímetro graduado 0–90 km/h, marcas intermedias y aguja calibrada. Los retrovisores tienen carcasa y superficies planas con UV locales; mantienen una cámara trasera compartida.
+- Motocicleta exterior y aparcada con neumáticos anulares, llantas abiertas, radios, motor con aletas, horquilla, faro, asiento y retrovisores. Nuevos materiales de tela, pintura y metal cepillado. Todo generado por código, sin dependencias externas.
+- 53 pruebas Node, dos programas GLSL y 18 poses nativas comprobadas. La calidad artística y la experiencia real en navegador siguen pendientes de validación. Véase QA.md.
+
+## Optimización heredada de RC1
+
+- Geometría estática en 451 sectores con recorte conservador por frustum, también en espejos. Vegetación baja recortada por distancia (110/180/260 m según calidad, medidos al límite del sector). Se conservan colisiones y geometría original. No es streaming ni reducción de polígonos de modelos.
+- Tamaño interno de render limitado a 2560 × 1440, render bajo demanda en menús y pausa, diagnóstico opcional de FPS aproximados y vértices enviados en la cámara principal.
+- Materiales de terreno, cielo y detalles del cockpit ajustados; sigue siendo arte procedural low-poly.
+- Confirmación antes de reemplazar una partida, guardado inicial y al abandonar la página; pérdida del contexto en el menú sin sobrescribir el guardado.
+- Navegación básica de menús con cruceta y A/B; los ajustes de entrada de selección y volumen requieren teclado/ratón/táctil. Respeta la preferencia del sistema de reducir movimiento por defecto.
+- Prueba de navegador opcional en Actions → Browser smoke (manual) → Run workflow, o `pip install playwright`, `python -m playwright install chromium`, `python tools/browser-smoke.py`. Esta prueba aún no se ha completado en el entorno de desarrollo.
+- Para declarar 1.0 estable: ejecutar aceptación manual, prueba de navegador, medición de rendimiento, prueba física de mando y audio. Continúan pendientes arte de mayor fidelidad, puentes y túneles transitables.
+
+## Cambios de v0.2.0 — Fase 2
+
+- Materiales de metal, tela, goma, tierra, vegetación, agua y luces; sombreado procedural, cielo más contrastado, niebla azulada y lomas lejanas continuas.
+- Manillar curvo, mandos, cables, tornillería, puños, guantes, cuadro y equipamiento exterior más detallados.
+- Vista trasera compartida, actualizada cada cuatro fotogramas en Equilibrada y cada dos en Alta; desactivada en Rendimiento o si el framebuffer no es compatible.
+- Aguja analógica controlada por la velocidad real; conserva el HUD numérico.
+- Se conserva la simulación arcade, el guardado v1, los controles y los tres objetivos. La distribución de vegetación puede variar frente a v0.1.0.
+
+## Cambios de v0.3.0 — Fase 3
+
+- Superficies: tierra, arcén de grava y campo irregular; distintos valores de adherencia, resistencia, frenada y velocidad objetivo. Las transiciones de velocidad son progresivas.
+- Suspensión arcade basada en altura de terreno y rugosidad sintética, con resorte amortiguado; cabeceo, inclinación en curva, respuesta longitudinal y deslizamiento aproximado (reduce autoridad de giro, no simula neumáticos independientes).
+- Giro de radios de ruedas, postura de moto exterior y movimiento del cockpit. La opción de reducción de movimiento elimina cabeceo, balanceo y vibración de cámara; la moto exterior sigue animada.
+- Cinco marchas automáticas aproximadas, indicador de RPM y sonido sintetizado de motor dependiente de carga y revoluciones, viento, rodadura e impactos. No incluye grabaciones de una moto real.
+- Freno de espacio sin marcha atrás. Se mantiene la compatibilidad con partidas v1 y los tres objetivos.
+
+Capturas reales del renderizador (sin interfaz HTML), generadas con Mesa por software: `docs/previews/`. No representan una prueba de navegador ni una imagen objetivo de calidad AAA.
+
+Comprobaciones nativas opcionales en Linux con Mesa/EGL, Node y Python 3 (Pillow solo para capturas):
+
+```bash
+python tools/check-shaders.py
+node tools/trace-render.mjs /tmp/afterlight-trace
+python tools/replay-render.py /tmp/afterlight-trace
+```
+
+La traza genera unos 72 MB temporales; no es necesaria para jugar y no se incluye en el ZIP.
+
+## RC4 — Fase 11: arquitectura
+
+Fachadas, tejados, carpinterías, materiales arquitectónicos procedurales, interiores decorados y detalles de las instalaciones existentes. Conserva los tres interiores, todos los obstáculos y la campaña. Consulta QA.md para resultados y limitaciones.
+
+## RC5 — Fase 12: personajes y fauna
+
+Los cinco actores del valle usan cuatro modelos articulados (Inés, Tomás, ciervo y zorro), con 15 matrices de articulación por modelo, ciclos de apoyo y balanceo, rodillas y pies independientes mediante IK analítica, y adaptación limitada al relieve. Los NPC gesticulan al conversar y la fauna conserva una memoria temporal de huida. El giro y la velocidad cambian gradualmente. No se modifican la campaña, el mapa, el formato de guardado ni los controles.
+
+Ver `QA.md` para resultados reproducibles y `docs/previews/` para poses reales del motor. El rig es de segmentos rígidos, no de malla deformable ponderada; los modelos siguen siendo estilizados. No se han certificado FPS ni la naturalidad de las animaciones en una partida real de navegador.
+
+## RC6 — Fase 13: iluminación
+
+- Sombras solares dinámicas por mapa de profundidad de 1024 × 1024, filtrado PCF de nueve muestras y corrección de pendiente. Alcance lateral de 48 m (equilibrado) o 65 m (alto) respecto al centro de la proyección; se suavizan en los bordes. Edificios, terreno, vegetación, actores y moto proyectan sombras.
+- Perfil equilibrado: actualización cada tres fotogramas o desplazamiento apreciable; alto: cada fotograma. Rendimiento: desactivadas. Las sombras solares desaparecen de noche y se atenúan con lluvia/niebla; fallback si el framebuffer no está completo.
+- Iluminación difusa y especular revisada, suelo mojado con Fresnel y reflejo del cielo aproximado, curva tonal suave. La moto exterior y los objetos aparcados reciben iluminación en coordenadas mundiales.
+- No hay SSAO, sombras del faro, trazado de rayos, bloom ni reflejos reales del paisaje. Ver QA.md.
+- `AFTERLIGHT_CHROMIUM=/usr/bin/chromium python tools/browser-smoke.py` permite elegir un ejecutable del sistema en Linux, sin cambiar el comportamiento de CI.
+
+## RC8 — Copias de seguridad y recorrido continuo
+
+Desde pausa, **Exportar copia de partida** descarga `AFTERLIGHT-404-partida.json`, aunque el navegador no pueda guardar localmente. Desde el menú principal se puede exportar la partida local o importar una copia. La importación valida JSON v1, limita el archivo a 64 KiB y exige confirmar antes de reemplazar la partida local. No transmite datos por red. El guardado restaura la moto detenida y las rutinas ambientales se reinician, como en RC7.
+
+Si se carga una posición bloqueada, cancelar el rescate devuelve al menú sin sobrescribir la partida. Se puede recuperar o importar otra copia.
+
+La prueba automatizada continua recorre los seis capítulos: tres en motocicleta, tres a pie, y elige el final Silencio. Los otros finales y las secundarias tienen pruebas lógicas, no recorridos físicos completos. Consulta `QA.md` para los resultados y los criterios pendientes.
+
+## RC9 — Fase 15: importación de modelos estáticos
+
+El motor incorpora `src/gltf.js`, un lector de un subconjunto de glTF 2.0 y GLB. `loadGLB(bytes)` procesa contenedores binarios; `loadGLTF(json, buffers)` procesa el documento JSON y los buffers explícitamente suministrados. El motor convierte los triángulos al formato de vértices existente y utiliza las transformaciones jerárquicas de la escena. El bidón recogible de Kilómetro 47 y del refugio utiliza `src/assets/fuel-can.glb`, un recurso original de 14 componentes y 840 triángulos. La versión embebida en `fuel-can.js` evita peticiones adicionales durante el arranque. Ambos archivos se regeneran con `python tools/make-fuel-model.py` y las pruebas verifican que coincidan. No se requieren descargas ni dependencias nuevas.
+
+### Contrato del importador
+- Geometría triangular estática, posiciones y normales FLOAT, índices de 8/16/32 bits o geometría no indexada; offsets y strides; normales planas calculadas si faltan.
+- Escena seleccionada, nodos jerárquicos, matrices o TRS, inversión de winding con escalado negativo y normales corregidas por inversa transpuesta.
+- Color base opaco de materiales; todavía no se representan los parámetros metálico/rugosidad de glTF ni las texturas.
+- Rechaza animación, skinning, morph targets, materiales texturados, transparencia, extensiones requeridas y colores por vértice. No es un importador glTF general. No descarga URIs, ni permite importar archivos de modelos desde la interfaz del jugador. Límites: 32 MiB de buffers, 600.000 vértices expandidos, 4.096 nodos, profundidad 64.
+- Integración sin cambiar colisiones, recogida, campaña, guardado ni shaders. El resto de los modelos continúa siendo procedural.
+
+Prueba gráfica reproducible en Linux/Mesa: `ASSET_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-asset` y `python tools/replay-render.py /tmp/afterlight-asset`. Captura auténtica en `docs/previews/afterlight-gltf-fuel.png`. Consulte QA.md: navegador real todavía bloqueado.

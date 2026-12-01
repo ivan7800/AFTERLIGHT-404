@@ -1,0 +1,159 @@
+# RC13 — 1.0.0-rc.13 — Fase 19 (parcial)
+
+## 1.0.0-rc.14
+
+- Colisiones de agua compartidas por moto, peatón, fauna y recuperación de guardados; cartografía del lago coherente.
+- Caché de filas del terreno y poses por fotograma; liberación temprana de geometría temporal.
+- Sectores de detalle de 48 m y agrupación de rangos visibles contiguos en tres pases.
+- 5 pruebas nuevas, 97 en total. Comparación de ocho escenas con RC13; no se han medido FPS.
+- Sigue siendo candidata; no publicada.
+
+
+- Skinning lineal en GPU con hasta dos influencias por vértice, matrices de bind inversas y normales mezcladas.
+- Superficies continuas en piernas de los cuatro modelos y brazos de los dos personajes. Los elementos rígidos conservan su propio hueso.
+- Mismo shader para sombras, reflejo trasero y render principal. Sin cambios en simulación, IA, mapa ni campaña.
+- Tres pruebas nuevas (92/92) y ocho fotogramas nativos sin errores. Sin certificación en navegador, sin publicación.
+
+---
+
+# RC12 — 1.0.0-rc.12 — Fase 18 (parcial)
+
+- Microtexturas y BRDF PBR híbrido para terreno, carreteras, rocas, corteza y vegetación; mezcla por distancia y perfil gráfico.
+- Ramas adicionales, rocas refinadas, hierba animada con raíces fijas y reducción de movimiento respetada.
+- Anclaje visual de vegetación y rocas mediante interpolación exacta del terreno renderizado.
+- Ondas de agua de detalle con lluvia, sin reflejos de escena.
+- Cuatro pruebas nuevas y ampliación de la integración del render; 89 pruebas superadas y ocho capturas nativas.
+- Sin publicación, sin certificación de rendimiento ni salto a modelos profesionales.
+
+# RC11 — 1.0.0-rc.11 — Fase 17
+
+- Materiales PBR de la motocicleta en cockpit, vista exterior y aparcada, con BRDF compartida con el GLB.
+- Microdetalle original 128 × 128 RGBA, mapeo triplanar, mipmaps, relieve por derivadas y respuesta a la lluvia.
+- Guardabarros, discos de freno, muelles, escapes y alforjas revisados; goma diferenciada del metal de radios.
+- Se preservan animaciones, retrovisores, aguja, campaña, simulación y colisiones. Tres pruebas nuevas y aserciones de aislamiento del material.
+- Sigue siendo geometría procedural estilizada, no modelo de alta fidelidad importado; no publicada.
+
+---
+
+# RC10 — 1.0.0-rc.10 — Fase 16
+
+- Importación optativa de materiales opacos metallic-roughness, UV y metadatos de texturas GLB.
+- Shader PBR GGX/Schlick con mapas de color, normales, ORM y emisivo, ambiente aproximado, sombras y niebla existentes.
+- Bidón interactivo original con tres mapas 256 × 256 y 840 triángulos; los píxeles RGBA locales coinciden con los PNG embebidos.
+- Mipmaps, separación sRGB/lineal, caché de texturas por rol y valores de reserva.
+- Cinco pruebas nuevas; se adapta la prueba de dibujo para verificar los 14 rangos del modelo y su desaparición tras recogerlo.
+- No se cambia la campaña, colisiones, simulación ni guardado. No publicada. Pendiente navegador, FPS, recursos de alta fidelidad del resto del mundo.
+
+---
+
+# RC9 — 1.0.0-rc.9 — Fase 15
+
+- Importador estático GLB/glTF 2.0 con buffers explícitos, jerarquía, índices, transformaciones y validación de límites.
+- Bidón original GLB integrado en los dos puntos de recogida existentes; generación reproducible y copia embebida verificada.
+- 77 pruebas superadas, 3 programas GLSL enlazados, una captura nativa nueva sin errores. Chromium sigue bloqueado por política local.
+- Sin PBR real, texturas, skinning ni animación glTF; sin cambios de mapa, simulación o campaña.
+
+# RC8 — 1.0.0-rc.8
+
+- Exportación e importación local de copias JSON v1, validación y confirmación de reemplazo.
+- Cancelar la recuperación de una posición bloqueada vuelve al menú sin sobrescribir la partida.
+- Recorrido automatizado continuo de los seis capítulos hasta el final Silencio mediante controles y colisiones reales de simulación.
+- Smoke de navegador ampliado con descarga e importación de partida.
+- 71 pruebas superadas; Chromium bloqueado por política de navegación local.
+
+# v1.0.0-rc.7 — Auditoría de publicación
+
+- Rescate confirmado con preservación de progreso y detección de posiciones bloqueadas.
+- Smoke de navegador sobre el contenido estático publicado; CI bloquea despliegue si falla.
+- CSP local y servidor npm limitado a loopback.
+- 68 pruebas superadas; compilación nativa 3/3. Navegador real pendiente por política local.
+
+# Changelog
+
+## v1.0.0-rc.6 — Fase 13, iluminación
+
+- Mapa de profundidad solar de 1024², sombras dinámicas de escenario, moto y actores, PCF y corrección de pendiente.
+- Atenuación por clima, transición nocturna, perfiles de calidad y fallback de framebuffer.
+- Materiales mojados, iluminación y curva tonal revisadas; iluminación mundial de objetos exteriores.
+- Nueva prueba de comparación visual con y sin sombras; pruebas matemáticas y de integración.
+
+## v1.0.0-rc.5 — Fase 12, personajes y fauna
+
+- Cuatro modelos originales revisados, con rig de 15 matrices por personaje, segmentos rígidos, articulaciones de dos eslabones y pies independientes.
+- Ciclos de apoyo y balanceo, marcha cuadrúpeda diferenciada, transición a trote, ajuste limitado al relieve, respiración y gesto de conversación.
+- Orientación gradual, memoria de huida de 2,5 s, suavizado de velocidad, separación entre actores y evitación local de obstáculos.
+- 62 pruebas Node, 2 programas GLSL y 24 fotogramas GLES sin errores. Navegador real pendiente.
+
+## v1.0.0-rc.4 — Fase 11, arquitectura
+
+- Fachadas con ventanas, contraventanas, zócalos, piedra y revoco; tejados con tejas y chimeneas; mobiliario y decoración diferenciados de los tres interiores.
+- Detalles de estación de combustible, observatorio y edificios industriales, conservando los 1.118 proxies originales. Seis materiales procedurales nuevos.
+- 57 pruebas superadas y 20 fotogramas GLES sin errores. Prueba real de navegador y FPS pendientes.
+
+## v1.0.0-rc.3 — Fase 10, paisaje
+
+- Cordilleras tridimensionales, capas geológicas, terreno con variación de pendiente, bandas de lavanda y vegetación de arcén.
+- Material diferenciado para carreteras secundarias y accesos; agua y nubes refinadas.
+- Generador visual independiente del mapa de colisiones. 55 pruebas y 18 capturas nativas; navegador real pendiente.
+
+## v1.0.0-rc.2 — Fase 9, motocicleta y cockpit
+- Geometría de manillar continua, nueva carcasa de espejos, giro independiente y vibración de ralentí reducida; opción de movimiento reducido respetada.
+- Guantes de sección variable con dedos y pulgar curvados, mandos, cables, depósito y velocímetro graduado.
+- Ruedas anulares y llantas abiertas, detalles exteriores de motor, horquilla, asiento y faro; materiales adicionales.
+- 53 pruebas Node superadas, 2 programas GLSL compilados, 18 fotogramas GLES sin errores. Playwright no tiene el ejecutable Chromium instalado. Sigue siendo candidata, no versión estable ni arte fotorrealista.
+
+## v1.0.0-rc.1 — Optimización y candidata a lanzamiento
+- 451 sectores estáticos, recorte por frustum y distancia para vegetación baja; límite de resolución y render bajo demanda en pausa y menús.
+- Ajustes de sombreado y cockpit, diagnóstico gráfico opcional, foco de menús, preferencias de movimiento reducido y etiquetas táctiles.
+- Confirmación de nueva partida, guardado inicial/al salir y protección de partidas en menú ante pérdida de contexto.
+- 51 pruebas automatizadas aprobadas, 2 shaders y 18 poses nativas sin errores; Chromium no inicializa EGL/ANGLE en el entorno. Workflow manual de prueba de navegador incluido, aún no ejecutado en GitHub.
+
+## v0.7.0 — La última señal
+- Seis capítulos encadenados, cuatro misiones secundarias y tres epílogos; calibración de radio y final adicional condicionado a las evidencias.
+- Diario de campaña, HUD y mapa actualizados, paneles de decisión, progreso y resultado persistentes; migración de partidas v1.
+- Señal luminosa de la Ciudadela que cambia tras la decisión final, con shader propio.
+- 49 pruebas automatizadas (incluida una integración de interfaz con dobles de DOM/WebGL), dos programas GLSL y 18 capturas GLES. No equivale a una partida real de navegador.
+
+## v0.6.0 — Un mundo vivo
+- Meteorología continua (lluvia, niebla, viento), reducción de adherencia, cielo nocturno, faro con iluminación de escena y ambiente sonoro.
+- Dos ciervos, un zorro y dos supervivientes con rutas, evasión local, animación de piernas y diálogos.
+- Dos sucesos ambientales, diario ampliado, indicadores meteorológicos y control de faro; guardado v1 compatible.
+- 40 pruebas Node, dos programas GLSL y 15 fotogramas GLES. Pruebas reales de navegador pendientes.
+
+## v0.5.0 — Exploración y supervivencia
+- Montaje y desmontaje seguros, posición de motocicleta persistente, cámara a pie, carrera, rodadura peatonal sintetizada y marcador de moto en el mapa.
+- Tres interiores accesibles con puertas, paredes, suelos, mobiliario y colisión compartida. Siete recursos únicos visibles y recogibles: dos bidones, dos cajas de piezas y tres documentos.
+- Mochila y diario, repostaje y reparación limitados, condición mecánica y pérdida gradual de aceleración por impactos.
+- Guardado compatible con v1 y validación de inventario y coordenadas de la moto. Sin dependencias nuevas.
+- 34 pruebas lógicas y del renderizador simulado; nueve poses renderizadas con GLES. Pendiente aceptación real en navegador.
+
+
+## v0.4.0 — Fase 4: el valle y sus caminos
+- Extensión norte del mundo; cuatro carreteras conectadas y ocho accesos de grava.
+- Ocho lugares opcionales con arquitectura procedural diferenciada, explanadas y cimentaciones.
+- Descubrimientos persistentes y repostaje opcional de un solo uso, sin alterar los tres objetivos principales.
+- Mapa con leyenda, rutas alternativas y progreso; índice espacial de colisiones.
+- 27 pruebas Node, dos programas GLSL y seis capturas nativas verificadas.
+- Sin interiores, puentes ni túneles transitables, LOD gráfico o certificación en navegador.
+
+## v0.3.0 — Fase 3: conducción y audio
+- Subpasos de física, aceleración progresiva, tres superficies, reducción gradual de velocidad fuera de pista y frenada prioritaria.
+- Suspensión amortiguada, cabeceo, balanceo, deslizamiento aproximado, impactos y ruedas animadas.
+- Cinco marchas automáticas, HUD de RPM y audio por capas (motor, viento, rodadura e impacto).
+- Espacio frena sin marcha atrás; conserva partida v1.
+- 20 pruebas Node y tres fotogramas de traza GLES nativa sin errores.
+
+## v0.2.0 — Fase 2: dirección gráfica y cockpit
+- Nuevos materiales procedurales y sombreado, cielo, niebla, relieve lejano continuo y carretera con rodadas suaves.
+- Terreno alineado a la carretera; interpolación de colores, vegetación irregular y agua con ondulación visual.
+- Manillar suavizado, guantes, accesorios y moto exterior mejorados.
+- Velocímetro analógico funcional y vista trasera dinámica compartida con frecuencia escalada por calidad y fallback.
+- 11 pruebas Node; compilación/enlace GLSL y reproducción nativa de llamadas de dibujo en Mesa. Capturas auténticas incluidas.
+- Sin cambios en la simulación ni el formato de guardado.
+
+## 0.1.0 — Primera expedición
+
+- Motor WebGL 2 independiente, geometría procedural y paisaje de atardecer.
+- Física arcade, cockpit y cámara exterior, expedición de tres etapas, HUD y mapa.
+- Audio sintetizado, ajustes, persistencia, lanzadores locales y workflow de publicación.
+- Pruebas unitarias y de geometría con API GL simulada; prueba real de navegador pendiente.

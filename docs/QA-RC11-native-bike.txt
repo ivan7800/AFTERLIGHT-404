@@ -1,0 +1,9 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+captured bike-legacy
+captured bike-pbr
+captured bike-third
+captured bike-parked-close
+captured bike-wet
+captured bike-night
+All recorded GLES calls completed without GL errors

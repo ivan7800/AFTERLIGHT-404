@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: PBR GLB preserves prop geometry, maps and UVs, with complete nonoverlapping material ranges
+ok 1 - PBR GLB preserves prop geometry, maps and UVs, with complete nonoverlapping material ranges
+  ---
+  duration_ms: 27.892672
+  type: 'test'
+  ...
+# Subtest: embedded PNG texels equal runtime RGBA byte for byte
+ok 2 - embedded PNG texels equal runtime RGBA byte for byte
+  ---
+  duration_ms: 117.354012
+  type: 'test'
+  ...
+# Subtest: PBR rejects missing UV, wrong texcoord, invalid factors, external images and invalid image bounds
+ok 3 - PBR rejects missing UV, wrong texcoord, invalid factors, external images and invalid image bounds
+  ---
+  duration_ms: 2.662308
+  type: 'test'
+  ...
+# Subtest: PBR texture upload uses sRGB only for color, shared ORM texture, mipmaps, and dedicated texture units
+ok 4 - PBR texture upload uses sRGB only for color, shared ORM texture, mipmaps, and dedicated texture units
+  ---
+  duration_ms: 140.052379
+  type: 'test'
+  ...
+# Subtest: untextured PBR materials retain factors and emissive metadata with white texture defaults
+ok 5 - untextured PBR materials retain factors and emissive metadata with white texture defaults
+  ---
+  duration_ms: 7.836693
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.919132

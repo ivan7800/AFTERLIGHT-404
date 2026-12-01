@@ -1,0 +1,174 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.14
+
+Base exacta: ZIP RC13. Fase 20 abordada, candidata no publicada.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 97/97 (5 nuevas) |
+| GLSL Mesa GLES 3.2 | 3/3 compilados y enlazados |
+| Traza GLES nativa | 8 fotogramas RC14, 8 RC13, sin errores GL |
+| Obstáculos originales | 1.118, hash validado por suite; agua se comprueba por separado |
+| Vértices totales | 3.004.296 (sin cambios) |
+| Sectores | 591 (antes 520) |
+| Campaña | Recorrido continuo de seis capítulos y final silencio; otros dos finales por lógica |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+| Build Pages | 23 módulos JS |
+
+Comparación de 8 escenas con WORLD_ONLY=1 en cada ZIP; conteos del renderizador, no tiempos ni FPS. Pase principal: 2.076 → 205 drawArrays del mundo (-90,13 %); 9.580.689 → 9.122.013 vértices (-4,79 %); retrovisores 1.216.848 → 1.025.220 (-15,75 %); sombras 3.033.063 → 2.361.630 (-22,14 %). En cada captura menos del 0,002 % de píxeles cambian más de 8 niveles en algún canal RGB. Solo las ocho poses ensayadas. Detalle por distancia más preciso, no nuevo LOD geométrico. No se han medido consumo de memoria, FPS, audio ni mando físico. La colisión del lago se muestrea con radio aproximado; no garantiza todos los casos extremos de la orilla ni añade natación. Se conservan las limitaciones gráficas RC13, incluido estilo procedural, sin importación glTF animada externa. No se ha certificado una versión estable.
+
+Registros en `docs/QA-RC14-*`.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.13
+
+Base: ZIP RC12. Fase 19 parcial. No publicada.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 92/92 (3 nuevas) |
+| GLSL Mesa GLES 3.2 | 3/3 compilados y enlazados |
+| Traza GLES nativa | 8 fotogramas, sin errores GL |
+| Obstáculos | 1.118, hash original validado en suite |
+| Vértices totales | 3.004.296 |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+
+Pruebas nuevas: rango de índices y pesos en los cuatro modelos, conservación de posiciones de reposo, normalización, deformación distinta de la transformación rígida y coincidencia de vértices compartidos. Las capturas son dos poses por modelo, no una prueba temporal de animaciones. Se usa el mismo shader para sombras y vista. No se han repetido todos los fotogramas históricos. Los modelos no constituyen una malla completamente soldada; brazos y piernas se deforman, pero cabeza, torso, accesorios y pies siguen rígidos. Pueden existir intersecciones, contracción de la articulación y deslizamiento. No se admiten skins o clips externos de glTF. No hay materiales PBR nuevos para actores. No se midieron FPS, audio o mando físico. La limitación de desplazamiento bajo el agua de RC12 sigue pendiente. Los logs se incluyen en docs/QA-RC13-*.txt. No publicada.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.12
+
+Base: RC11. Fase 18 parcial, materiales del paisaje. No publicada.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 89/89 (4 nuevas) |
+| GLSL Mesa GLES 3.2 | 3/3 compilados y enlazados |
+| Traza GLES nativa | 8 fotogramas, sin errores GL |
+| Obstáculos | 1.118, hash original validado en suite |
+| Vértices totales | 3.022.536 (+4,49 % respecto a RC11) |
+| Sintaxis JS/MJS | Correcta |
+| Build Pages | 20 módulos JS |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+
+Registros en `docs/QA-RC12-*`. El par legado/PBR usa la misma geometría RC12, no compara íntegramente RC11 y RC12; el retrovisor puede conservar el fotograma anterior por su cadencia. Se ensayan también lluvia, noche, lago, lavanda, dos instantes de vegetación y perfil Rendimiento. No se repitió la totalidad de las capturas históricas. Las nuevas pruebas cubren determinismo de textura, unidad 8, mipmaps, etiquetas de raíces y puntas, interpolación de terreno y alcance de uniformes por perfil. La prueba continua de campaña y el hash de obstáculos siguen pasando. La animación de hierba no es una simulación física; algunas flores siguen siendo geométricas y no se garantiza la ausencia de intersecciones en todo el mapa. El agua no tiene reflejos de escena ni simulación física, y el modelo previo de terreno permite entrar bajo su plano; la física del agua no ha sido modificada. El sombreado híbrido se aplica solo al mundo estático y no cambia los materiales de moto o bidón. No hay instancing ni nuevos LOD geométricos. No se midieron FPS ni audio ni mando físico. La calidad artística no equivale a la referencia original.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.11
+
+Base: ZIP RC10. Fase 17, implementación parcial de alta fidelidad: PBR aplicado a la motocicleta procedural, no nuevo modelo GLB. No publicada.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 85/85 (3 nuevas) |
+| GLSL Mesa GLES 3.2 | 3/3 compilados y enlazados |
+| Traza GLES nativa | 6 vistas de la moto + 2 del bidón; sin errores GL |
+| Regresión bidón PBR | La captura cercana coincide píxel a píxel (RGB) con RC10 |
+| Colisiones | 1.118, hash original validado en suite |
+| Sintaxis JS/MJS | Correcta |
+| Build Pages | 19 módulos JS |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+
+Registros en `docs/QA-RC11-*.txt`. Las seis escenas de moto incluyen comparación aislada del material legado/PBR sobre la geometría nueva, cámara exterior, aparcada, lluvia y noche. El microdetalle usa un mapa RGBA lineal de 128 × 128 con cuatro canales, mipmaps y unidad 7, separado de las unidades 2–6 del bidón. No se añaden llamadas de dibujo por material a la motocicleta. Los perfiles gráficos comparten esta ruta. Las pruebas verifican etiquetas de giro, textura y alcance del uniforme en las tres vistas. El motor conserva 1.118 obstáculos; los módulos de simulación, campaña, mundo, exploración y guardado son idénticos a RC10.
+
+Limitaciones: geometría procedural y guantes rígidos; no se ha importado una nueva motocicleta GLB profesional. El metal refleja una aproximación ambiental desaturada, no el mundo real; relieve por derivadas, no mapas normales específicos de la moto. El faro no proyecta sombras. No se han repetido los 26 fotogramas de regresión generales de RC10, ni medido FPS. El recorrido continuo de campaña sigue incluido en las pruebas de simulación. La prueba de navegador, audio y mando físico siguen pendientes. No se ha publicado en GitHub. Las capturas anteriores mantienen su procedencia histórica.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.10
+
+Base: ZIP RC9. Sin publicación.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 82/82 (5 nuevas) |
+| GLSL Mesa GLES 3.2 | 3/3 compilados y enlazados |
+| Traza GLES nativa | 26 escenas de regresión + 2 vistas del recurso; sin errores GL |
+| GLB PBR | 840 triángulos, 14 rangos, 3 PNG de 256 × 256 |
+| Texturas | RGBA de ejecución idéntico a los PNG; uso sRGB/lineal y mipmaps probado |
+| Colisiones | 1.118, hash original validado en suite |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+
+Registros en `docs/QA-RC10-*.txt`. Las pruebas de interfaz son simuladas; la traza nativa no sustituye al navegador. No se certifican FPS, sonido ni mando físico. La ruta PBR es opaca, estática, sin HDR IBL real ni decodificación general automática de PNG/JPEG; se comprueba un único recurso incluido. El mapa y la motocicleta conservan el shader legado. Emisivo se comprueba como metadato y ruta de shader, no se usa un mapa emisivo en este bidón. No se realiza validación exhaustiva de glTF. Los rangos del bidón implican 14 llamadas de dibujo cuando es visible; coste real no medido.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.9
+
+Base exacta: ZIP RC8. No publicada.
+
+| Prueba | Resultado |
+|---|---|
+| `npm test` | 77/77, incluidas 6 nuevas |
+| Sintaxis JS/MJS | Correcta |
+| GLB original y bytes embebidos | Coinciden exactamente |
+| Modelo | 840 triángulos, 2.520 vértices expandidos |
+| Integración de render | Carga y dibujo de bidón, deja de dibujarse cuando se registra recogido |
+| Mesa GLES 3.2 | 3/3 programas compilados y enlazados; 1 nueva captura nativa sin errores |
+| Colisiones | 1.118, hash original validado |
+| Build Pages | 16 módulos JS, GLB incluido |
+| Chromium real | `ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+
+Registros `docs/QA-RC9-*.txt`. Las pruebas nuevas verifican integridad, límites, transformaciones, normales, winding, accesores intercalados, rechazo de entradas incompatibles y dibujo del recurso. La campaña continua anterior sigue incluida en la suite. No se ejecutó una auditoría de conformidad completa de glTF ni un fuzzing exhaustivo. Solo se ensaya un recurso original estático, no modelos comerciales externos. El shader actual utiliza el color base aproximado; PBR, texturas y mallas animadas siguen pendientes. La captura nativa del bidón no representa una mejora general de paisajes o moto. FPS, experiencia real en navegador, audio y mando físico siguen pendientes.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.8
+
+## Validación de RC8
+
+Base exacta: ZIP RC7, sin cambios de geometría, shaders, física o historia. No publicada.
+
+| Prueba | Resultado |
+|---|---|
+| RC7 reproducida | 68/68 |
+| RC8 `npm test` | 71/71 |
+| Recorrido continuo de campaña | 6/6 capítulos, final Silencio, sin teletransporte |
+| Sintaxis JS/MJS y script Python de smoke | Correcta |
+| Mesa OpenGL ES 3.2 | 3/3 shaders compilados y enlazados |
+| Build Pages | 14 módulos JS |
+| Chromium real | Bloqueado antes de cargar: `net::ERR_BLOCKED_BY_ADMINISTRATOR` |
+
+Los registros están en `docs/QA-RC8-*.txt`. La nueva prueba continua usa un controlador de ensayo para conducir por la carretera y un planificador de trayectorias peatonales exclusivo del test; los desplazamientos se ejecutan mediante `step`, con colisiones reales. No es una partida manual ni prueba del renderizado de navegador. Los otros dos finales y las cuatro secundarias siguen probándose por lógica. El smoke ampliado de descarga e importación no ha podido ejecutarse más allá de la navegación. La interfaz se comprobó con dobles DOM/WebGL; la descarga efectiva todavía requiere navegador. Las capturas conservadas son de RC6.
+
+La copia JSON es portable entre versiones compatibles con esquema v1. No cifra ni firma el archivo; no hay servicio de nube. El estado se normaliza al restaurar igual que al continuar una partida. La importación exige confirmación y valida tamaño y contenido, sin ejecución de código del archivo.
+
+**Pendientes de lanzamiento estable:** smoke remoto, partida manual, todos los finales y secundarias en juego, pruebas de FPS/memoria, audio, mando y Steam Deck, y calidad artística respecto a la referencia.
+
+---
+
+# QA — AFTERLIGHT-404 v1.0.0-rc.7
+
+## Resultado de la fase 14
+Candidata de publicación, no versión estable certificada. No publicada. Base exacta: ZIP RC6. Se mantienen los módulos gráficos, la geometría, los contenidos narrativos y el esquema de guardado v1. No se ha modificado la dirección artística en esta fase.
+
+## Comprobaciones ejecutadas
+| Comprobación | Resultado |
+|---|---|
+| `npm test` en RC6 | 65/65 |
+| `npm test` en RC7 | 68/68 (registro en `docs/QA-RC7-tests.txt`) |
+| `node --check` en JS/MJS | Correcto |
+| `python tools/check-shaders.py` | 3/3 programas compilados y enlazados en Mesa OpenGL ES 3.2 |
+| `python tools/build-site.py <directorio vacío>` | Correcto, 13 módulos JS |
+| Chromium real (sistema) | Bloqueado: `net::ERR_BLOCKED_BY_ADMINISTRATOR` antes de cargar el juego |
+| Render nativo | Capturas RC6 conservadas; render.js y shaders sin cambios, no se repite la traza de 26 poses en RC7 |
+
+La prueba nueva de conducción sigue una trayectoria mediante entradas de aceleración, frenado y giro, con simulación y colisiones reales, desde el inicio hasta los tres primeros capítulos. Los capítulos posteriores, las tres ramas y las cuatro misiones secundarias se comprueban con pruebas de lógica y posiciones de ensayo, no con una partida continua de inicio a fin. Las comprobaciones de UI usan dobles DOM/WebGL; no son pruebas de navegador. La distribución de los 1.118 obstáculos sigue validada por hash en las pruebas.
+
+## Correcciones
+- Recuperación explícita desde pausa: vuelve a un punto seguro del camino inicial, con combustible mínimo 25 % y estado mínimo 40 %. Conserva recursos, misiones, final, tiempo y descubrimientos. Cancelable. No modifica la partida si no encuentra punto seguro.
+- Detecta posiciones de guardado bloqueadas y ofrece rescate; no reinicia silenciosamente una partida ilegible al pulsar continuar.
+- Aviso al iniciar si el almacenamiento no está disponible. Restablece el texto del botón de guardado al volver a pausa.
+- CSP local en HTML, sin scripts externos ni eval, permite estilos en línea (HUD) e imágenes data (lluvia). No es una auditoría de seguridad exhaustiva. `npm run serve` queda limitado a loopback como los lanzadores.
+- GitHub Actions ejecuta pruebas unitarias, sintaxis y browser smoke sobre la misma estructura estática que se despliega. Despliegue condicionado a ambos trabajos, solo main. Smoke también manual y en pull requests. No se han ejecutado los workflows remotos.
+
+## Criterios pendientes antes de declarar 1.0 estable
+1. Ejecutar `Browser smoke` y `Quality and GitHub Pages` en GitHub. Revisar la URL real, errores de consola/red y que WebGL2 dibuje correctamente.
+2. Completar una partida manual en PC: conducción, los seis capítulos, las cuatro secundarias, guardar/reanudar, tres finales (partidas separadas), rescate, cancelación y salida.
+3. Probar Chrome/Edge y Firefox; Steam Deck/mando físico; controles táctiles; escuchar el audio; comprobar almacenamiento no disponible, cambio de foco y pérdida de contexto gráfico.
+4. Medir FPS, tiempo de fotograma y memoria con perfiles bajo/equilibrado/alto, de día, noche, lluvia y dentro de un edificio. No existe aún benchmark de hardware.
+5. Revisar limitaciones artísticas: modelos procedurales low-poly, rig rígido, reflejos aproximados, sombras cercanas, sin PBR/SSAO/bloom. No equivale al anuncio de referencia.
+
+La RC7 es apta para subir como candidata y ejecutar CI. Si falla el smoke, Pages no publica automáticamente. No se debe cambiar la etiqueta a estable hasta superar las comprobaciones pendientes.

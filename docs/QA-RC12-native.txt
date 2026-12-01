@@ -1,0 +1,11 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+captured world-legacy
+captured world-pbr
+captured world-wet
+captured world-night
+captured world-lake
+captured world-lavender
+captured world-wind
+captured world-low
+All recorded GLES calls completed without GL errors

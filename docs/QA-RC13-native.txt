@@ -1,0 +1,11 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+captured skin-ines-a
+captured skin-ines-b
+captured skin-tomas-a
+captured skin-tomas-b
+captured skin-deer-a
+captured skin-deer-b
+captured skin-fox-a
+captured skin-fox-b
+All recorded GLES calls completed without GL errors

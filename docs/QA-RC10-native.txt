@@ -1,0 +1,34 @@
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+captured start
+captured road
+captured third
+captured village
+captured fuel
+captured observatory
+captured doorway
+captured facade-detail
+captured interior
+captured interior-detail
+captured parked
+captured rain
+captured fog
+captured night-lamp
+captured night-dark
+captured deer
+captured npc
+captured deer-stride
+captured fox-stride
+captured ines-walk
+captured tomas-talk
+captured signal-before
+captured signal-silence
+captured signal-broadcast
+captured sun-no-shadow
+captured sun-shadow
+All recorded GLES calls completed without GL errors
+GLES: OpenGL ES 3.2 Mesa 25.0.7-2
+Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+captured gltf-fuel
+captured pbr-fuel-close
+All recorded GLES calls completed without GL errors

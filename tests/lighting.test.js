@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {shadowMatrix,shadowWeight,shadowSettings} from '../src/lighting.js';
+const transform=(m,p)=>[0,1,2].map(i=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2]+m[i+12]);
+test('directional projection contains anchor and closer-to-light depth is smaller',()=>{const a=[80,13,400],l=[-.75,.45,.65],m=shadowMatrix(a,l,48,1024),p=transform(m,a),q=transform(m,a.map((v,i)=>v+l[i]*10));assert.ok(Math.abs(p[0])<1/1024&&Math.abs(p[1])<1/1024&&Math.abs(p[2])<1e-6);assert.ok(q[2]<p[2]);assert.ok(Math.abs(q[0]-p[0])<1e-6&&Math.abs(q[1]-p[1])<1e-6);});
+test('shadow weight is bounded and reduces in precipitation, fog and night',()=>{let clear=shadowWeight({night:0,rain:0,fog:0});assert.ok(clear>shadowWeight({night:0,rain:.85,fog:.43}));assert.equal(shadowWeight({night:1,rain:0,fog:0}),0);assert.equal(shadowSettings(.75).enabled,false);assert.equal(shadowSettings(1.5).interval,1);});

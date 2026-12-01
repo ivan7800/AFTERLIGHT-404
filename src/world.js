@@ -1,0 +1,32 @@
+// Authored cartography. All coordinates are metres; z increases north.
+export const bounds=Object.freeze({minX:-410,maxX:410,minZ:-130,maxZ:1230});
+export const roadX=z=>56*Math.sin(z/155)+25*Math.sin(z/67)+12*Math.sin(z/33);
+export const roadSlope=z=>56/155*Math.cos(z/155)+25/67*Math.cos(z/67)+12/33*Math.cos(z/33);
+const branch=(id,name,start,end,offset)=>Object.freeze({id,name,start,end,offset});
+export const routes=Object.freeze([
+ branch('main','Camino de la señal',bounds.minZ,bounds.maxZ,0),
+ branch('west','Ruta del lago',305,665,-175),
+ branch('east','Ruta de los talleres',450,895,180),
+ branch('north','Paso del observatorio',845,1215,-165)
+]);
+export function routeX(r,z){const t=Math.max(0,Math.min(1,(z-r.start)/(r.end-r.start)));return roadX(z)+r.offset*Math.sin(Math.PI*t)**2;}
+export function routeSlope(r,z){const t=(z-r.start)/(r.end-r.start);return roadSlope(z)+(t>0&&t<1?r.offset*Math.PI*Math.sin(2*Math.PI*t)/(r.end-r.start):0);}
+export function roadDistance(x,z){let d=Math.abs(x-roadX(z))/Math.hypot(1,roadSlope(z));for(let i=1;i<routes.length;i++){const r=routes[i];if(z>=r.start&&z<=r.end)d=Math.min(d,Math.abs(x-routeX(r,z))/Math.hypot(1,routeSlope(r,z)));}return d;}
+function site(id,name,kind,route,z,offset,detail){return Object.freeze({id,name,kind,route,z,x:routeX(routes.find(r=>r.id===route),z)+offset,detail});}
+export const sites=Object.freeze([
+ site('violet','Mirador Violeta','lookout','main',175,22,'Desde aquí se distinguen los campos y las luces del otro lado del valle.'),
+ site('lake','Puesto del Eco','dock','west',382,-25,'Una inscripción en el antiguo puesto de vigilancia recuerda la última evacuación del lago.'),
+ site('village','San Telmo','village','west',500,-38,'Las casas de San Telmo siguen cerradas. Un letrero anuncia el último mercado.'),
+ site('fuel','Estación Kilómetro 47','fuel','east',590,30,'Una reserva de combustible sellada permite llenar el depósito una sola vez.'),
+ site('workshop','Taller del Viaducto','workshop','east',715,32,'Herramientas oxidadas y un mapa de los caminos de servicio.'),
+ site('gate','Pórtico de mantenimiento','gate','main',944,25,'La vía de mantenimiento continúa hacia las montañas.'),
+ site('observatory','Observatorio del Norte','observatory','north',1050,-35,'El telescopio apunta hacia la Ciudadela, no hacia las estrellas.'),
+ site('shelter','Refugio de la cresta','shelter','main',1170,24,'El último refugio conserva mantas y un cuaderno de viajeros.')
+]);
+// A short gravel driveway links each authored arrival area to its parent road.
+export function accessStart(p){return routeX(routes.find(r=>r.id===p.route),p.z);}
+export function accessDistance(x,z){let d=Infinity;for(const p of sites){if(Math.abs(z-p.z)>8)continue;const a=accessStart(p),cx=Math.max(Math.min(a,p.x),Math.min(Math.max(a,p.x),x));d=Math.min(d,Math.hypot(x-cx,z-p.z));}return d;}
+export const siteDistance=(s,p)=>Math.hypot(s.x-p.x,s.z-p.z);
+export function nearestSite(s,radius=Infinity){let best=null,d=radius;for(const p of sites){const n=siteDistance(s,p);if(n<d){best=p;d=n;}}return best;}
+// Spatial index: only collision candidates near the vehicle are inspected.
+export function collisionIndex(obstacles,cell=32){const buckets=new Map(),key=(x,z)=>`${x},${z}`;for(const o of obstacles){const r=o.r+.55;for(let x=Math.floor((o.x-r)/cell);x<=Math.floor((o.x+r)/cell);x++)for(let z=Math.floor((o.z-r)/cell);z<=Math.floor((o.z+r)/cell);z++){const k=key(x,z);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(o);}}return {near(x,z){return buckets.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[];},size:buckets.size};}

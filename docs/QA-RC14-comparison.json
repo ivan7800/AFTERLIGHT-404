@@ -1,0 +1,178 @@
+[
+  {
+    "scene": "world-legacy",
+    "rc13": {
+      "worldVertices": 1686501,
+      "worldDraws": 348,
+      "mirrorVertices": 608424,
+      "shadowVertices": 710490,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 1650810,
+      "worldDraws": 24,
+      "mirrorVertices": 512610,
+      "shadowVertices": 574815,
+      "visibleSectors": 357,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.00036458333333333335,
+    "pixels_delta_gt_8_pct": 0.0013503086419753088
+  },
+  {
+    "scene": "world-pbr",
+    "rc13": {
+      "worldVertices": 1686501,
+      "worldDraws": 348,
+      "mirrorVertices": 0,
+      "shadowVertices": 0,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 1650810,
+      "worldDraws": 24,
+      "mirrorVertices": 0,
+      "shadowVertices": 0,
+      "visibleSectors": 357,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.00036458333333333335,
+    "pixels_delta_gt_8_pct": 0.0013503086419753088
+  },
+  {
+    "scene": "world-wet",
+    "rc13": {
+      "worldVertices": 1686501,
+      "worldDraws": 348,
+      "mirrorVertices": 0,
+      "shadowVertices": 710490,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 1650810,
+      "worldDraws": 24,
+      "mirrorVertices": 0,
+      "shadowVertices": 574815,
+      "visibleSectors": 357,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 9.96656378600823e-05,
+    "pixels_delta_gt_8_pct": 0.0009645061728395061
+  },
+  {
+    "scene": "world-night",
+    "rc13": {
+      "worldVertices": 1686501,
+      "worldDraws": 348,
+      "mirrorVertices": 608424,
+      "shadowVertices": 0,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 1650810,
+      "worldDraws": 24,
+      "mirrorVertices": 512610,
+      "shadowVertices": 0,
+      "visibleSectors": 357,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 3.279320987654321e-05,
+    "pixels_delta_gt_8_pct": 0.0
+  },
+  {
+    "scene": "world-lake",
+    "rc13": {
+      "worldVertices": 318117,
+      "worldDraws": 145,
+      "mirrorVertices": 0,
+      "shadowVertices": 387819,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 318117,
+      "worldDraws": 30,
+      "mirrorVertices": 0,
+      "shadowVertices": 259086,
+      "visibleSectors": 145,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.0,
+    "pixels_delta_gt_8_pct": 0.0
+  },
+  {
+    "scene": "world-lavender",
+    "rc13": {
+      "worldVertices": 439578,
+      "worldDraws": 97,
+      "mirrorVertices": 0,
+      "shadowVertices": 612132,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 330696,
+      "worldDraws": 29,
+      "mirrorVertices": 0,
+      "shadowVertices": 476457,
+      "visibleSectors": 99,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.0,
+    "pixels_delta_gt_8_pct": 0.0
+  },
+  {
+    "scene": "world-wind",
+    "rc13": {
+      "worldVertices": 439578,
+      "worldDraws": 97,
+      "mirrorVertices": 0,
+      "shadowVertices": 612132,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 330696,
+      "worldDraws": 29,
+      "mirrorVertices": 0,
+      "shadowVertices": 476457,
+      "visibleSectors": 99,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.0,
+    "pixels_delta_gt_8_pct": 0.0
+  },
+  {
+    "scene": "world-low",
+    "rc13": {
+      "worldVertices": 1637412,
+      "worldDraws": 345,
+      "mirrorVertices": 0,
+      "shadowVertices": 0,
+      "totalWorldVertices": 2440530,
+      "sectors": 520
+    },
+    "rc14": {
+      "worldVertices": 1539264,
+      "worldDraws": 21,
+      "mirrorVertices": 0,
+      "shadowVertices": 0,
+      "visibleSectors": 350,
+      "totalWorldVertices": 2440530,
+      "sectors": 591
+    },
+    "mean_abs_rgb_delta": 0.0004533179012345679,
+    "pixels_delta_gt_8_pct": 0.00154320987654321
+  }
+]

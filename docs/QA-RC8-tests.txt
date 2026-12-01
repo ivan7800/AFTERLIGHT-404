@@ -1,0 +1,441 @@
+
+> afterlight-404@1.0.0-rc.8 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: wall frames face outward and the authored facades preserve the doorway
+ok 1 - wall frames face outward and the authored facades preserve the doorway
+  ---
+  duration_ms: 3.300373
+  type: 'test'
+  ...
+# Subtest: interior details leave a clear central aisle below head height
+ok 2 - interior details leave a clear central aisle below head height
+  ---
+  duration_ms: 1.576984
+  type: 'test'
+  ...
+# Subtest: engine load, speed and terrain affect mix; pause and mute silence all layers
+ok 3 - engine load, speed and terrain affect mix; pause and mute silence all layers
+  ---
+  duration_ms: 1.242068
+  type: 'test'
+  ...
+# Subtest: six ordered chapters, no skipping, calibration requires location and correct frequency
+ok 4 - six ordered chapters, no skipping, calibration requires location and correct frequency
+  ---
+  duration_ms: 1.611274
+  type: 'test'
+  ...
+# Subtest: complete campaign via silence; ending immutable and saved
+ok 5 - complete campaign via silence; ending immutable and saved
+  ---
+  duration_ms: 1.077915
+  type: 'test'
+  ...
+# Subtest: complete campaign via keep; ending immutable and saved
+ok 6 - complete campaign via keep; ending immutable and saved
+  ---
+  duration_ms: 0.373153
+  type: 'test'
+  ...
+# Subtest: complete campaign via broadcast; ending immutable and saved
+ok 7 - complete campaign via broadcast; ending immutable and saved
+  ---
+  duration_ms: 1.3382
+  type: 'test'
+  ...
+# Subtest: third ending unlocks only with three collected documents and two conversations
+ok 8 - third ending unlocks only with three collected documents and two conversations
+  ---
+  duration_ms: 0.488292
+  type: 'test'
+  ...
+# Subtest: four side quests reflect actual collection, discoveries, conversations and events
+ok 9 - four side quests reflect actual collection, discoveries, conversations and events
+  ---
+  duration_ms: 0.522393
+  type: 'test'
+  ...
+# Subtest: legacy completed expedition resumes at chapter four; saves sanitize forged endings and progress
+ok 10 - legacy completed expedition resumes at chapter four; saves sanitize forged endings and progress
+  ---
+  duration_ms: 0.845902
+  type: 'test'
+  ...
+# Subtest: checkpoint reload preserves gate clue and correct puzzle state
+ok 11 - checkpoint reload preserves gate clue and correct puzzle state
+  ---
+  duration_ms: 0.465669
+  type: 'test'
+  ...
+# Subtest: safe dismount, remote mount denied, re-mount restores exact parked pose
+ok 12 - safe dismount, remote mount denied, re-mount restores exact parked pose
+  ---
+  duration_ms: 1.599957
+  type: 'test'
+  ...
+# Subtest: blocked dismount leaves bike unchanged
+ok 13 - blocked dismount leaves bike unchanged
+  ---
+  duration_ms: 0.369767
+  type: 'test'
+  ...
+# Subtest: foot movement does not consume fuel; walking and sprinting are bounded
+ok 14 - foot movement does not consume fuel; walking and sprinting are bounded
+  ---
+  duration_ms: 2.964486
+  type: 'test'
+  ...
+# Subtest: each doorway traversable, walls and furniture solid, flat floor
+ok 15 - each doorway traversable, walls and furniture solid, flat floor
+  ---
+  duration_ms: 26.089953
+  type: 'test'
+  ...
+# Subtest: seven unique collectibles, no repeated loot, diary and stock survive reload
+ok 16 - seven unique collectibles, no repeated loot, diary and stock survive reload
+  ---
+  duration_ms: 1.753245
+  type: 'test'
+  ...
+# Subtest: resources require stationary nearby bike, clamp refill and persist consumption
+ok 17 - resources require stationary nearby bike, clamp refill and persist consumption
+  ---
+  duration_ms: 0.453411
+  type: 'test'
+  ...
+# Subtest: impact damage, invalid stock and parking sanitized, legacy defaults
+ok 18 - impact damage, invalid stock and parking sanitized, legacy defaults
+  ---
+  duration_ms: 1.216249
+  type: 'test'
+  ...
+# Subtest: distant ranges have real depth, close at both feet and do not enter playable map
+ok 19 - distant ranges have real depth, close at both feet and do not enter playable map
+  ---
+  duration_ms: 3.097493
+  type: 'test'
+  ...
+# Subtest: visual random sequence is independent, deterministic and bounded
+ok 20 - visual random sequence is independent, deterministic and bounded
+  ---
+  duration_ms: 1.264341
+  type: 'test'
+  ...
+# Subtest: weather transitions continuously and repeats; clock reaches night and daylight
+ok 21 - weather transitions continuously and repeats; clock reaches night and daylight
+  ---
+  duration_ms: 0.936876
+  type: 'test'
+  ...
+# Subtest: fauna patrols, flees nearby player and avoids solid obstacles
+ok 22 - fauna patrols, flees nearby player and avoids solid obstacles
+  ---
+  duration_ms: 3.79144
+  type: 'test'
+  ...
+# Subtest: NPC dialogue only on foot nearby, meeting and event persist
+ok 23 - NPC dialogue only on foot nearby, meeting and event persist
+  ---
+  duration_ms: 1.587629
+  type: 'test'
+  ...
+# Subtest: invalid persistent life fields sanitized and old saves default to light on
+ok 24 - invalid persistent life fields sanitized and old saves default to light on
+  ---
+  duration_ms: 0.276739
+  type: 'test'
+  ...
+# Subtest: weather audio responds to rain and mutes on pause
+ok 25 - weather audio responds to rain and mutes on pause
+  ---
+  duration_ms: 0.375065
+  type: 'test'
+  ...
+# Subtest: rain reduces steering response without instant speed loss
+ok 26 - rain reduces steering response without instant speed loss
+  ---
+  duration_ms: 5.982732
+  type: 'test'
+  ...
+# Subtest: directional projection contains anchor and closer-to-light depth is smaller
+ok 27 - directional projection contains anchor and closer-to-light depth is smaller
+  ---
+  duration_ms: 1.055292
+  type: 'test'
+  ...
+# Subtest: shadow weight is bounded and reduces in precipitation, fog and night
+ok 28 - shadow weight is bounded and reduces in precipitation, fog and night
+  ---
+  duration_ms: 0.177062
+  type: 'test'
+  ...
+# Subtest: emergency return preserves ending, inventory, discoveries, climate and elapsed time
+ok 29 - emergency return preserves ending, inventory, discoveries, climate and elapsed time
+  ---
+  duration_ms: 14.26
+  type: 'test'
+  ...
+# Subtest: blocked saved positions detected and rescue chooses a safe alternate or does not mutate
+ok 30 - blocked saved positions detected and rescue chooses a safe alternate or does not mutate
+  ---
+  duration_ms: 0.593538
+  type: 'test'
+  ...
+# Generated 2797758 vertices, 1118 collision proxies
+# Subtest: finite tagged geometry, mirror pass, functional needle, exterior camera and performance mode
+ok 31 - finite tagged geometry, mirror pass, functional needle, exterior camera and performance mode
+  ---
+  duration_ms: 4217.548437
+  type: 'test'
+  ...
+# Subtest: incomplete mirror framebuffer falls back to procedural sky
+ok 32 - incomplete mirror framebuffer falls back to procedural sky
+  ---
+  duration_ms: 3206.932919
+  type: 'test'
+  ...
+# Subtest: detailed cockpit separates steering assembly from fixed gauge and uses planar mirror faces
+ok 33 - detailed cockpit separates steering assembly from fixed gauge and uses planar mirror faces
+  ---
+  duration_ms: 111.564932
+  type: 'test'
+  ...
+# Subtest: tyre has an open centre, circular radial dimensions and both parked and ridden variants
+ok 34 - tyre has an open centre, circular radial dimensions and both parked and ridden variants
+  ---
+  duration_ms: 164.381069
+  type: 'test'
+  ...
+# Subtest: near-field shadow depth pass respects quality, darkness and framebuffer failure
+ok 35 - near-field shadow depth pass respects quality, darkness and framebuffer failure
+  ---
+  duration_ms: 6583.538916
+  type: 'test'
+  ...
+# Subtest: continuous campaign: ride three opening checkpoints, walk three northern checkpoints, choose ending and recover
+ok 36 - continuous campaign: ride three opening checkpoints, walk three northern checkpoints, choose ending and recover
+  ---
+  duration_ms: 3716.513364
+  type: 'test'
+  ...
+# Subtest: two-link IK maintains bone lengths even for unreachable and coincident goals
+ok 37 - two-link IK maintains bone lengths even for unreachable and coincident goals
+  ---
+  duration_ms: 1.38584
+  type: 'test'
+  ...
+# Subtest: stance and swing are continuous, with raised swing and stationary ground height during stance
+ok 38 - stance and swing are continuous, with raised swing and stationary ground height during stance
+  ---
+  duration_ms: 0.26412
+  type: 'test'
+  ...
+# Subtest: four rigs bind valid bones with continuous articulated leg connections across gait
+ok 39 - four rigs bind valid bones with continuous articulated leg connections across gait
+  ---
+  duration_ms: 341.440448
+  type: 'test'
+  ...
+# Subtest: terrain offset influences stance foot and reduced movement removes idle breathing
+ok 40 - terrain offset influences stance foot and reduced movement removes idle breathing
+  ---
+  duration_ms: 0.896236
+  type: 'test'
+  ...
+# Subtest: fear persists beyond detection threshold, heading changes gradually and gesture decays
+ok 41 - fear persists beyond detection threshold, heading changes gradually and gesture decays
+  ---
+  duration_ms: 2.099747
+  type: 'test'
+  ...
+# Subtest: backup round trip preserves campaign, evidence, position and fuel
+ok 42 - backup round trip preserves campaign, evidence, position and fuel
+  ---
+  duration_ms: 2.04814
+  type: 'test'
+  ...
+# Subtest: reject malformed, oversized, invalid and incompatible imports
+ok 43 - reject malformed, oversized, invalid and incompatible imports
+  ---
+  duration_ms: 0.332402
+  type: 'test'
+  ...
+# Subtest: untrusted imports discard extra keys, invalid inventory and forged endings
+ok 44 - untrusted imports discard extra keys, invalid inventory and forged endings
+  ---
+  duration_ms: 0.387463
+  type: 'test'
+  ...
+# Subtest: new state follows the road
+ok 45 - new state follows the road
+  ---
+  duration_ms: 1.880432
+  type: 'test'
+  ...
+# Subtest: throttle moves forward and uses fuel
+ok 46 - throttle moves forward and uses fuel
+  ---
+  duration_ms: 20.686951
+  type: 'test'
+  ...
+# Subtest: brake decelerates
+ok 47 - brake decelerates
+  ---
+  duration_ms: 0.364058
+  type: 'test'
+  ...
+# Subtest: turning changes direction and lean
+ok 48 - turning changes direction and lean
+  ---
+  duration_ms: 2.114879
+  type: 'test'
+  ...
+# Subtest: offroad speed slows progressively to its limit
+ok 49 - offroad speed slows progressively to its limit
+  ---
+  duration_ms: 15.764848
+  type: 'test'
+  ...
+# Subtest: world boundary and obstacle block motion
+ok 50 - world boundary and obstacle block motion
+  ---
+  duration_ms: 0.542062
+  type: 'test'
+  ...
+# Subtest: three sequential checkpoints and fuel refill
+ok 51 - three sequential checkpoints and fuel refill
+  ---
+  duration_ms: 0.766795
+  type: 'test'
+  ...
+# Subtest: save rejects invalid values and resets velocity
+ok 52 - save rejects invalid values and resets velocity
+  ---
+  duration_ms: 0.622385
+  type: 'test'
+  ...
+# Subtest: empty fuel does not accelerate forward
+ok 53 - empty fuel does not accelerate forward
+  ---
+  duration_ms: 3.502052
+  type: 'test'
+  ...
+# Subtest: three surfaces distinguish grip and roughness
+ok 54 - three surfaces distinguish grip and roughness
+  ---
+  duration_ms: 0.707467
+  type: 'test'
+  ...
+# Subtest: space brake does not engage reverse; reverse is explicit
+ok 55 - space brake does not engage reverse; reverse is explicit
+  ---
+  duration_ms: 2.889135
+  type: 'test'
+  ...
+# Subtest: rough terrain produces bounded suspension response
+ok 56 - rough terrain produces bounded suspension response
+  ---
+  duration_ms: 13.870674
+  type: 'test'
+  ...
+# Subtest: suspension, rpm, wheel angle and slip stay finite for mixed input
+ok 57 - suspension, rpm, wheel angle and slip stay finite for mixed input
+  ---
+  duration_ms: 42.837499
+  type: 'test'
+  ...
+# Subtest: time subdivision yields similar driving result
+ok 58 - time subdivision yields similar driving result
+  ---
+  duration_ms: 2.770289
+  type: 'test'
+  ...
+# Subtest: brake collision creates bounded impact and stops vehicle
+ok 59 - brake collision creates bounded impact and stops vehicle
+  ---
+  duration_ms: 0.245082
+  type: 'test'
+  ...
+# Subtest: old saves keep progression and reset transient physics
+ok 60 - old saves keep progression and reset transient physics
+  ---
+  duration_ms: 0.225494
+  type: 'test'
+  ...
+# Subtest: stationary motorcycle does not creep downhill without input
+ok 61 - stationary motorcycle does not creep downhill without input
+  ---
+  duration_ms: 3.172574
+  type: 'test'
+  ...
+# Subtest: decision UI: resume, wrong channel, correct channel, journal, ending and persisted reload
+ok 62 - decision UI: resume, wrong channel, correct channel, journal, ending and persisted reload
+  ---
+  duration_ms: 3419.882966
+  type: 'test'
+  ...
+# Subtest: sector packing preserves all triangles including spanning boundaries and detail
+ok 63 - sector packing preserves all triangles including spanning boundaries and detail
+  ---
+  duration_ms: 1.449805
+  type: 'test'
+  ...
+# Subtest: frustum retains crossing bounds and rejects outside and distant detail only
+ok 64 - frustum retains crossing bounds and rejects outside and distant detail only
+  ---
+  duration_ms: 0.305482
+  type: 'test'
+  ...
+# Subtest: all three branches connect tangentially to the original road and remain in bounds
+ok 65 - all three branches connect tangentially to the original road and remain in bounds
+  ---
+  duration_ms: 12.433288
+  type: 'test'
+  ...
+# Subtest: eight distinct optional discoveries, no main quest advancement
+ok 66 - eight distinct optional discoveries, no main quest advancement
+  ---
+  duration_ms: 6.904307
+  type: 'test'
+  ...
+# Subtest: fuel station refills once and persists after reload
+ok 67 - fuel station refills once and persists after reload
+  ---
+  duration_ms: 0.54748
+  type: 'test'
+  ...
+# Subtest: new northern bounds valid; legacy saves default optional progress
+ok 68 - new northern bounds valid; legacy saves default optional progress
+  ---
+  duration_ms: 0.683842
+  type: 'test'
+  ...
+# Subtest: invalid discovery identifiers and duplicates discarded
+ok 69 - invalid discovery identifiers and duplicates discarded
+  ---
+  duration_ms: 0.281266
+  type: 'test'
+  ...
+# Subtest: spatial collision index matches brute force at cell boundaries
+ok 70 - spatial collision index matches brute force at cell boundaries
+  ---
+  duration_ms: 11.941079
+  type: 'test'
+  ...
+# Subtest: all site driveways have finite gentle terrain and gravel or road traction
+ok 71 - all site driveways have finite gentle terrain and gravel or road traction
+  ---
+  duration_ms: 7.681376
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18275.924187
