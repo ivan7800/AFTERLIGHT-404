@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 24A: RC22 northern expansion, four authored sites, 1.6236 km² gross map, 119 local checks passed in two runs. RC21 deployed successfully. Confirm RC22 CI. Next: phase 24B, enrich the northern region and design additional connected regions, prioritizing meaningful content and streaming constraints. Manual visual/hardware validation remains open.
+Phase 24B partial: RC23 three frontier interiors and a persistent optional investigation; 121 local tests and six native GLES views passed. RC22 deployed successfully. Confirm RC23 CI. Next: phase 24C, further authored geographic expansion with terrain/streaming constraints, then phase 25 architectural fidelity and interactive interiors. Hardware/browser performance and manual art validation remain open.

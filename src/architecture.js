@@ -17,7 +17,7 @@ function window(m,f,u,y,w=1.2,h=1.3,shutters=true){
  if(shutters)for(const s of [-1,1]){f.box(m,u+s*(w/2+.24),y,.37,h,.14,timber);detail(()=>{for(let j=1;j<6;j++)f.box(m,u+s*(w/2+.24),y+h*j/6,.34,.035,.20,shade);});}
 }
 export function facade(m,{x,z,w,d,y,h,open=false,style='village'}){
- const rural=style!=='fuel'&&style!=='industrial', sill=style==='shelter'?timber:stone;
+ const rural=!['fuel','industrial','pump','quarry'].includes(style), sill=style==='shelter'?timber:stone;
  for(let face=0;face<4;face++){
   const f=wallFrame(x,z,w+(open?.25:0),d+(open?.25:0),face),half=(face%2?d:w)/2;
   // Room doorway is 1.8 m wide and 2.35 m high. Keep all trim outside the opening.
@@ -67,6 +67,18 @@ export function roomDetails(m,r,y,furniture){
  // Wall-mounted notice board and shelves, no new floor blockers.
  m.box(x,y+1.35,back-.045,1.5,.9,.09,timber);m.box(x,y+1.44,back-.105,1.28,.72,.025,c('b5a58b',41));
  for(let j=0;j<4;j++)m.box(x+(j-1.5)*.24,y+1.60+(j%2)*.24,back-.127,.19,.18,.02,c(['e3d3ad','c6baa0','d9c49a','a8a58d'][j],41));
+ // Northern interiors have distinct functional equipment, fixed against the rear wall.
+ if(id==='pump'){
+  m.box(x,y+2.02,back-.28,2.4,.62,.20,steel);
+  for(const sign of [-1,1]){const xx=x+sign*.65;m.tube([xx,y+2.33,back-.42],[xx,y+2.33,back-.54],.20,.20,trim,16);m.tube([xx,y+2.33,back-.55],[xx,y+2.45,back-.55],.018,.018,c('e0b76b',43),6);}
+  m.tube([x-w*.35,y+2.85,back-.25],[x+w*.35,y+2.85,back-.25],.09,.09,c('71848a',43),10);
+ }else if(id==='quarry'){
+  m.box(x,y+2.02,back-.13,2.6,.65,.09,timber);
+  for(let j=0;j<5;j++){const xx=x+(j-2)*.44;m.box(xx,y+2.16,back-.20,.045,.36,.065,steel);m.box(xx,y+2.45,back-.20,.24,.08,.08,steel);}
+ }else if(id==='rail'){
+  m.box(x,y+2.03,back-.14,2.0,.62,.10,steel);
+  for(let j=0;j<4;j++){const xx=x+(j-1.5)*.39;m.box(xx,y+2.19,back-.22,.28,.22,.07,c(j===2?'ae8052':'607d76',43));}
+ }
 }
 export function industrialFacade(m,{x,z,w,d,y,h}){
  for(let face=0;face<4;face++){

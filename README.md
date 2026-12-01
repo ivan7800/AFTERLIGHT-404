@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.22 · Candidata de publicación**
+**v1.0.0-rc.23 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC23 — El convoy que no llegó (fase 24B, contenido de la frontera)
+
+- La estación de bombeo, la cantera y el apartadero pasan de edificios cerrados a interiores accesibles a pie. Tres espacios con puertas abiertas, mobiliario, suelo y equipamiento ambiental específico: manómetros y conducción elevada, herramientas de cantera y panel ferroviario. Las estructuras reutilizan el sistema existente de colisiones interiores; no hay nuevos obstáculos exteriores ni cambios de coordenadas del valle.
+- Cinco coleccionables adicionales: tres documentos vinculados entre sí (registro de presión, parte del turno nocturno y manifiesto del vagón 47), un bidón y repuestos. Total: seis interiores, doce coleccionables (seis documentos, tres bidones y tres cajas de piezas) y cinco misiones secundarias. La nueva investigación «El convoy que no llegó» usa el diario y progreso persistente, sin imponer un orden de recogida.
+- Compatibilidad: se mantienen los tres documentos originales y dos testimonios como requisito del desenlace broadcast. Las nuevas pistas no invalidan finales ni partidas existentes. Se conserva el formato v1 y la campaña principal de seis capítulos; la nueva investigación no es un capítulo ni un final adicional.
+- QA local: 121/121 pruebas en una ejecución de npm test (63,24 s), incluidas las dos nuevas pruebas de compatibilidad del final original y equipamiento interior, la campaña continua y el recorrido norte. Sintaxis JS/MJS y build Pages de 29 módulos correctos. Seis capturas de las entradas/interiores con Mesa GLES 3.2 llvmpipe; todas las llamadas GL completadas sin errores. Se conservan 1.239 proxies y el hash de los 1.118 del valle original. RC22 superó Quality, Chromium y Pages en 46740993499. RC23 pendiente de CI remoto.
+- Pendiente: acabado artístico de mayor fidelidad, mobiliario más diverso, iluminación interior localizada y nuevas regiones. No se amplía superficie en RC23 (1,6236 km² brutos). El contenido actual es una investigación documental, no una cadena de puzles complejos ni una simulación funcional de equipos. FPS, memoria y mando físico pendientes.
 
 ## RC22 — La frontera norte (fase 24A)
 
@@ -145,7 +153,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 ## Exploración y supervivencia (v0.5.0)
 
 - Detén la motocicleta con Espacio, pulsa F para bajar. La moto permanece aparcada y aparece en el mapa. Vuelve a acercarte a menos de 2,6 m para montar. No consume combustible mientras caminas. W/S avanza/retrocede, A/D gira y Shift permite correr.
-- Hay tres interiores con puertas abiertas: una casa central de San Telmo, la tienda de Kilómetro 47 y el Refugio de la cresta. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay dos bidones, dos cajas de piezas y tres documentos únicos, sin regeneración.
+- Hay seis interiores con puertas abiertas: una casa central de San Telmo, la tienda de Kilómetro 47, el Refugio de la cresta, la estación de bombeo, la cantera y el apartadero. Los objetos son visibles a pie y desaparecen al recogerlos. Acércate a menos de 1,9 m y pulsa E. Hay tres bidones, tres cajas de piezas y seis documentos únicos, sin regeneración.
 - Pulsa I para consultar la mochila y el diario. Los bidones recuperan 35 puntos de combustible; las piezas, 45 de condición (máximo 100). Debes estar detenido en la moto o junto a ella. Los impactos reducen su condición y la aceleración, pero no provocan un bloqueo definitivo.
 - El guardado local conserva la posición de la moto, la exploración a pie, los recursos, el estado mecánico y los documentos. Las partidas anteriores conservan el progreso existente y empiezan con inventario vacío.
 - Los controles de mando y táctiles se ofrecen sin validación física; usa el botón visible o I/Esc para cerrar la mochila.
@@ -162,7 +170,7 @@ Hay botones táctiles de conducción para pantallas con puntero grueso. Para men
 
 - Seis capítulos: tres hitos originales y tres etapas nuevas en el pórtico, el observatorio y el refugio de la cresta. El mapa resalta el destino actual. En los nuevos hitos detén la moto (máximo 0,5 m/s), acércate a menos de 22 m y pulsa E/X. Los tres hitos originales conservan su tolerancia anterior.
 - Calibración del receptor: usa el registro del pórtico para elegir el canal correcto. Una elección errónea no bloquea la partida ni consume recursos. Puedes salir del panel, consultar el diario con I y volver a interactuar.
-- Cuatro misiones secundarias con progreso persistente: documentos, testigos, cartografía y ecos ambientales. Las dos primeras permiten desbloquear un tercer desenlace; no son necesarias para los otros dos. Las cuatro usan interacciones y coleccionables del mundo existente, no zonas nuevas.
+- Cinco misiones secundarias con progreso persistente: documentos originales, testigos, cartografía, ecos ambientales y la investigación documental de la frontera. Las dos primeras permiten desbloquear el tercer desenlace; no son necesarias para los otros dos. Los documentos nuevos no son requisito del final original.
 - Tres finales originales con epílogo, resultado persistente y cambio de color/intensidad en las luces de la Ciudadela. El final elegido no se puede sustituir en esa partida; para ver otro, inicia una nueva. Puedes seguir explorando tras el epílogo. No hay cinemáticas ni cambios de mapa específicos de cada final.
 - Menús de decisión con ratón, teclado (Tab/Enter, Esc) y control de mando estándar (cruceta arriba/abajo, A/B; pendiente de mando físico). Diario y mapa muestran avance. Las partidas v1 que completaron los tres hitos anteriores empiezan automáticamente en el capítulo IV; no se pierde el inventario ni el progreso anterior.
 - No se ha estimado ni medido la duración de la campaña. Esta versión no añade regiones ni amplía la superficie del mapa.
@@ -203,7 +211,7 @@ Con Node.js 18+ ejecuta `npm test` (sin `npm install`). No hay dependencias de n
 
 ## Estado y alcance
 
-Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, solo tres edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. No hay streaming ni LOD de mallas multinivel. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
+Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, seis edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. Hay LOD geométrico de actores y árboles; no hay streaming. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
 
 ## Mundo abierto — v0.4.0
 

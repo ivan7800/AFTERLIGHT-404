@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.23
+
+Base: main 9077c00. Validación local previa a CI remoto.
+
+## RC23 — El convoy que no llegó (fase 24B, contenido de la frontera)
+
+- La estación de bombeo, la cantera y el apartadero pasan de edificios cerrados a interiores accesibles a pie. Tres espacios con puertas abiertas, mobiliario, suelo y equipamiento ambiental específico: manómetros y conducción elevada, herramientas de cantera y panel ferroviario. Las estructuras reutilizan el sistema existente de colisiones interiores; no hay nuevos obstáculos exteriores ni cambios de coordenadas del valle.
+- Cinco coleccionables adicionales: tres documentos vinculados entre sí (registro de presión, parte del turno nocturno y manifiesto del vagón 47), un bidón y repuestos. Total: seis interiores, doce coleccionables (seis documentos, tres bidones y tres cajas de piezas) y cinco misiones secundarias. La nueva investigación «El convoy que no llegó» usa el diario y progreso persistente, sin imponer un orden de recogida.
+- Compatibilidad: se mantienen los tres documentos originales y dos testimonios como requisito del desenlace broadcast. Las nuevas pistas no invalidan finales ni partidas existentes. Se conserva el formato v1 y la campaña principal de seis capítulos; la nueva investigación no es un capítulo ni un final adicional.
+- QA local: 121/121 pruebas en una ejecución de npm test (63,24 s), incluidas las dos nuevas pruebas de compatibilidad del final original y equipamiento interior, la campaña continua y el recorrido norte. Sintaxis JS/MJS y build Pages de 29 módulos correctos. Seis capturas de las entradas/interiores con Mesa GLES 3.2 llvmpipe; todas las llamadas GL completadas sin errores. Se conservan 1.239 proxies y el hash de los 1.118 del valle original. RC22 superó Quality, Chromium y Pages en 46740993499. RC23 pendiente de CI remoto.
+- Pendiente: acabado artístico de mayor fidelidad, mobiliario más diverso, iluminación interior localizada y nuevas regiones. No se amplía superficie en RC23 (1,6236 km² brutos). El contenido actual es una investigación documental, no una cadena de puzles complejos ni una simulación funcional de equipos. FPS, memoria y mando físico pendientes.
+
+Reproducción: npm test; node --check; python tools/build-site.py; FRONTIER_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-frontier; python tools/replay-render.py /tmp/afterlight-frontier. Renderizado nativo software, no prueba de hardware físico ni de interfaz real. Smoke obligatorio antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.22
 
 Base: main c4fc945. Validación local previa a CI remoto.
