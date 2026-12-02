@@ -1,5 +1,6 @@
 // Authored, optional narrative beats. No cutscene lock or campaign gate.
 import {roadX,sites} from './world.js';
+import {rooms} from './rooms.js';
 const road=z=>({x:roadX(z),z});
 const at=id=>sites.find(p=>p.id===id);
 const progress=s=>s.stage+(s.campaign?.progress||0);
@@ -39,7 +40,34 @@ export const environmentScenes=Object.freeze([
  exhibit('chapel','La promesa del campanero','chapel',5,'El registro de la ermita tiene una última anotación: «No tocaré la campana por los muertos hasta saber quién responde».'),
  exhibit('relay','La voz de prueba','relay',5,'El inventario del repetidor conserva una instrucción: «Grabar primero el silencio. Si responde, cambiar de canal».')
 ]);
-const all=[...storyScenes,...witnessScenes,...environmentScenes];
+// Tapes occupy the clear rear-wall aisle of each explorable interior.
+const cassette=(id,title,chapter,text)=>{
+ const r=rooms.find(r=>r.id===id);
+ return Object.freeze({...beat('tape-'+id,title,{x:r.x,z:r.z+r.d/2-.55},chapter,text),room:id});
+};
+export const tapeScenes=Object.freeze([
+ cassette('village','Cinta 01 · Radio San Telmo',1,'Aquí Radio San Telmo. No podemos confirmar los informes de evacuación. Si oye una voz conocida después de medianoche, anote la hora. No responda hasta que podamos verificar su origen.'),
+ cassette('fuel','Cinta 02 · El último conductor',1,'Soy el encargado del Kilómetro 47. Acaba de pasar una motocicleta. El conductor me pidió combustible para mañana. En el registro figura que ya se lo entregué ayer.'),
+ cassette('shelter','Cinta 03 · Inventario de recuerdos',4,'Tomás, registro de la cresta. Hoy recuerdo una canción que nunca había oído. He escrito el título antes de encender el receptor. No quiero que la señal me enseñe a recordar.'),
+ cassette('pump','Cinta 04 · Presión residual',5,'Estación de bombeo, comprobación nocturna. Válvulas cerradas. Presión creciente. El ruido que llega por la tubería tiene pausas de respiración. Nadie debe abrir el circuito.'),
+ cassette('quarry','Cinta 05 · La muestra imposible',5,'Turno de cantera. La grabación de prueba contiene nuestra discusión de mañana. No hay un modo de borrar la voz sin borrar también el silencio que la precede.'),
+ cassette('rail','Cinta 06 · El vagón 47',5,'Jefe de estación. El convoy está vacío. Cuarenta y seis nombres en el manifiesto. Hay una cinta sobre el asiento restante. La voz pide que dejemos sitio para alguien que todavía no ha llegado.'),
+ cassette('chapel','Cinta 07 · La campana',5,'No he tocado la campana desde la evacuación. Esta mañana la grabadora recogió tres golpes. Después oí mi voz, dando las gracias a un desconocido que aún no he visto.'),
+ cassette('relay','Cinta 08 · Portadora cero',5,'Prueba final del repetidor. La portadora profunda no es una persona. Conservad las voces que puedan responder preguntas nuevas. Si el resto repite vuestro nombre, cortad ese canal.')
+]);
+export const broadcastScenes=Object.freeze([
+ beat('fm-evacuation','Boletín FM · Aviso de evacuación',road(300),1,'AFTERLIGHT FM. Aviso archivado: permanezcan en las carreteras señalizadas. No sigan emisiones que prometan llevarles directamente a sus hogares.'),
+ beat('fm-convoy','Boletín FM · El convoy',road(810),2,'AFTERLIGHT FM. Actualización: la carretera del norte sigue abierta. El convoy de evacuación no ha confirmado su llegada. No confundan luces de posición con señales de auxilio.'),
+ beat('fm-protocol','Boletín FM · Canal de escucha',road(1105),4,'AFTERLIGHT FM. Mensaje de mantenimiento: las voces archivadas y la portadora profunda son canales diferentes. El silencio entre ambas transmisiones también debe registrarse.'),
+ beat('fm-mountain','Boletín FM · Última emisión',road(1875),5,'AFTERLIGHT FM. Si recibe este mensaje al otro lado de la frontera, no regrese por nosotros. Continúe hasta el repetidor. Esta estación deja de emitir a partir de ahora.')
+]);
+const all=[...storyScenes,...witnessScenes,...environmentScenes,...tapeScenes,...broadcastScenes];
+export function nearTape(s){if(!s.onFoot||Math.abs(s.walkSpeed||0)>.55)return null;
+ return tapeScenes.find(b=>{const r=rooms.find(r=>r.id===b.room);return !s.story?.includes(b.id)&&reached(s,b)&&Math.abs(s.x-r.x)<r.w/2-.15&&Math.abs(s.z-r.z)<r.d/2-.15&&Math.hypot(s.x-b.x,s.z-b.z)<=2.7;})||null;}
+export function collectTape(s){const b=nearTape(s);return b?record(s,b):null;}
+export function tapeJournal(s){return tapeScenes.filter(b=>s.story?.includes(b.id));}
+export function tapeProgress(s){return {count:tapeJournal(s).length,total:tapeScenes.length};}
+export function discoverBroadcast(s,radioEnabled){if(!radioEnabled||s.onFoot||s.campaign?.ending)return null;const b=broadcastScenes.find(b=>!s.story?.includes(b.id)&&reached(s,b)&&Math.hypot(s.x-b.x,s.z-b.z)<=48);return b?record(s,b):null;}
 export function nearEnvironment(s){if(!s.onFoot||Math.abs(s.walkSpeed||0)>.55)return null;return environmentScenes.find(b=>!s.story?.includes(b.id)&&reached(s,b)&&Math.hypot(s.x-b.x,s.z-b.z)<=8)||null;}
 export function inspectEnvironment(s){const b=nearEnvironment(s);return b?record(s,b):null;}
 export function environmentProgress(s){return {count:environmentScenes.filter(b=>s.story?.includes(b.id)).length,total:environmentScenes.length};}

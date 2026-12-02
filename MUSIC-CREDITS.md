@@ -1,6 +1,6 @@
-# AFTERLIGHT FM — Ghost Frequencies
+# AFTERLIGHT FM — Ghost Frequencies / The Lost Tapes
 
-Recordings licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The original recordings are copied without transcoding; playback gain varies. Each artist and source is credited in the game's settings. Jason Shaw's music is integrated into the game, not distributed as a separate music collection. The five existing procedural score compositions are unchanged. Radio is off by default.
+All listed recordings are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Jason Shaw's music is integrated as part of this game, not sold as a standalone music collection. The 30 new sources are linked from the official [Audionautix licence](https://audionautix.com/creative-commons-music) and genre pages. Original MP3s are not transcoded; playback gain varies. The five existing procedural scores remain unchanged. Voice transcripts are original game writing; optional local device voices do not require a separate voice recording.
 
 - [Rockapalooza!](https://www.silvermansound.com/free-music/rockapalooza) — Shane Ivers (2019), CC BY 4.0.
 - [Give A Little](https://www.silvermansound.com/free-music/give-a-little) — Shane Ivers (2021), CC BY 4.0.
@@ -32,5 +32,35 @@ Recordings licensed under [Creative Commons Attribution 4.0](https://creativecom
 - [Progressive Rock](https://audionautix.com/free-music/rock) — Jason Shaw (Audionautix), CC BY 4.0.
 - [Radio Rock](https://audionautix.com/free-music/rock) — Jason Shaw (Audionautix), CC BY 4.0.
 - [Zombie Rock](https://audionautix.com/free-music/hard-rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Acoustic Rock](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Peppers Funk](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Bustin Loose](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Real Bad Girl](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Nickel Rock](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Think Tank](https://audionautix.com/free-music/Rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Heavy Action](https://audionautix.com/free-music/hard-rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Hi Fi Brutality](https://audionautix.com/free-music/hard-rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Modern Rock Boy](https://audionautix.com/free-music/hard-rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Rock Energy](https://audionautix.com/free-music/hard-rock) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Solo Acoustic Blues](https://audionautix.com/free-music/Blues) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Acoustic Guitar #1](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Acoustic Shuffle](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Cold Morning](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Cool Steel Breeze](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Autumn Sunset](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Solo Acoustic #3](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Solo Acoustic #5](https://audionautix.com/free-music/Acoustic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Standard Jazz Bars](https://audionautix.com/free-music/Jazz) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Okey Dokey Smokey](https://audionautix.com/free-music/Jazz) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Algorithm](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Azitmuth](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Blackfly](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Continuum](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Countermove](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Cycles](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Ion](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Lexicon](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Metaphor](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
+- [Threshold](https://ns1.audionautix.com/free-music/Electronic) — Jason Shaw (Audionautix), CC BY 4.0.
 
-The build retrieves the MP3s from the creator download links in src/radio-catalog.js, records SHA-256 hashes, tests native Chromium playback, and deploys the same artifact. No runtime third-party streaming. Local source-only serving does not include recordings until the fetch script succeeds. Initial bytes not yet independently retrieved in this environment. No claim of listening acceptance or guaranteed upstream availability.
+The build retrieves MP3s from source links in src/radio-catalog.js, records SHA-256 and tests native Chromium playback before deployment. RC50's original 30 recordings passed; 30 new files await retrieval and decoding. No runtime third-party streaming.

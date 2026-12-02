@@ -41,7 +41,7 @@ with TemporaryDirectory() as tmp:
                 return records;
             }""")
             print("Radio native decode/playback:", result, flush=True)
-            assert len(result)==30
+            assert len(result)==60
             b.close()
     finally:
         server.shutdown();server.server_close()

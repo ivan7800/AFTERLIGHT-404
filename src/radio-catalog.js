@@ -299,5 +299,305 @@ export const tracks = [
     "license": "CC BY 4.0",
     "source": "https://audionautix.com/free-music/hard-rock",
     "download": "https://audionautix.com/Music/ZombieRock.mp3"
+  },
+  {
+    "id": "acoustic-rock",
+    "title": "Acoustic Rock",
+    "station": "roadhouse",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/AcousticRock.mp3"
+  },
+  {
+    "id": "peppers-funk",
+    "title": "Peppers Funk",
+    "station": "roadhouse",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/PepperFunk.mp3"
+  },
+  {
+    "id": "bustin-loose",
+    "title": "Bustin Loose",
+    "station": "southern",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/BustinLoose.mp3"
+  },
+  {
+    "id": "real-bad-girl",
+    "title": "Real Bad Girl",
+    "station": "southern",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/RealBadGirl.mp3"
+  },
+  {
+    "id": "nickel-rock",
+    "title": "Nickel Rock",
+    "station": "purple",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/RockTune.mp3"
+  },
+  {
+    "id": "think-tank",
+    "title": "Think Tank",
+    "station": "purple",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Rock",
+    "download": "https://audionautix.com/Music/ThinkTank.mp3"
+  },
+  {
+    "id": "heavy-action",
+    "title": "Heavy Action",
+    "station": "desert",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/hard-rock",
+    "download": "https://audionautix.com/Music/HeavyAction.mp3"
+  },
+  {
+    "id": "hi-fi-brutality",
+    "title": "Hi Fi Brutality",
+    "station": "desert",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/hard-rock",
+    "download": "https://audionautix.com/Music/HiFiBrutality.mp3"
+  },
+  {
+    "id": "modern-rock-boy",
+    "title": "Modern Rock Boy",
+    "station": "desert",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/hard-rock",
+    "download": "https://audionautix.com/Music/ModernRockBoy.mp3"
+  },
+  {
+    "id": "rock-energy",
+    "title": "Rock Energy",
+    "station": "desert",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/hard-rock",
+    "download": "https://audionautix.com/Music/RockEnergy.mp3"
+  },
+  {
+    "id": "solo-acoustic-blues",
+    "title": "Solo Acoustic Blues",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Blues",
+    "download": "https://audionautix.com/Music/SoloAcousticBlues.mp3"
+  },
+  {
+    "id": "acoustic-guitar-1",
+    "title": "Acoustic Guitar #1",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/AcousticGuitar1.mp3"
+  },
+  {
+    "id": "acoustic-shuffle",
+    "title": "Acoustic Shuffle",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/AcousticShuffle.mp3"
+  },
+  {
+    "id": "cold-morning",
+    "title": "Cold Morning",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/ColdMorning.mp3"
+  },
+  {
+    "id": "cool-steel-breeze",
+    "title": "Cool Steel Breeze",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/CoolSteelBreeze.mp3"
+  },
+  {
+    "id": "autumn-sunset",
+    "title": "Autumn Sunset",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/AutumnSunset.mp3"
+  },
+  {
+    "id": "solo-acoustic-3",
+    "title": "Solo Acoustic #3",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/SoloAcoustic3.mp3"
+  },
+  {
+    "id": "solo-acoustic-5",
+    "title": "Solo Acoustic #5",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Acoustic",
+    "download": "https://audionautix.com/Music/SoloAcoustic5.mp3"
+  },
+  {
+    "id": "standard-jazz-bars",
+    "title": "Standard Jazz Bars",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Jazz",
+    "download": "https://audionautix.com/Music/StandardJazzBars.mp3"
+  },
+  {
+    "id": "okey-dokey-smokey",
+    "title": "Okey Dokey Smokey",
+    "station": "midnight",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://audionautix.com/free-music/Jazz",
+    "download": "https://audionautix.com/Music/OkeyDokeySmokey.mp3"
+  },
+  {
+    "id": "algorithm",
+    "title": "Algorithm",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Algorithm.mp3"
+  },
+  {
+    "id": "azimuth",
+    "title": "Azitmuth",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Azimuth.mp3"
+  },
+  {
+    "id": "blackfly",
+    "title": "Blackfly",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/BlackFly.mp3"
+  },
+  {
+    "id": "continuum",
+    "title": "Continuum",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Continuum.mp3"
+  },
+  {
+    "id": "countermove",
+    "title": "Countermove",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Countermove.mp3"
+  },
+  {
+    "id": "cycles",
+    "title": "Cycles",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Cycles.mp3"
+  },
+  {
+    "id": "ion",
+    "title": "Ion",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Ion.mp3"
+  },
+  {
+    "id": "lexicon",
+    "title": "Lexicon",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Lexicon.mp3"
+  },
+  {
+    "id": "metaphor",
+    "title": "Metaphor",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Metaphor.mp3"
+  },
+  {
+    "id": "threshold",
+    "title": "Threshold",
+    "station": "electric",
+    "artist": "Jason Shaw (Audionautix)",
+    "year": null,
+    "license": "CC BY 4.0",
+    "source": "https://ns1.audionautix.com/free-music/Electronic",
+    "download": "https://ns1.audionautix.com/Music/Threshold.mp3"
   }
 ];

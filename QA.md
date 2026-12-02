@@ -1,6 +1,12 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.52
+# QA — AFTERLIGHT-404 v1.0.0-rc.53
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC53 — The Lost Tapes (candidate)
+
+- 60 catalogued licensed recordings, six musical FM stations with ten tracks each and the existing original score station. Midnight Blues includes blues, acoustic guitar and jazz; Electric Dreams features electronic road rhythms rather than claiming authentic 1980s recordings. All 30 earlier recordings preserved. New links sourced from Audionautix official genre/download pages; retrieval and native playback pending CI.
+- Eight cassette discoveries in existing interiors (J / HUD / R3 on foot), four optional broadcast transcripts tied to progression and road locations, persistent journal and tape progress. Optional local Spanish device speech for bulletins and manual tape listening; no remote TTS, no guaranteed voice availability or human-recorded dialogue. Transcripts remain readable.
+- Keep existing physics, campaign, save format and original adaptive score. RC51–52 fixes retain strict spatial checks with floating tolerance and allow slower software WebGL initialization. Full QA and publication pending.
 
 ## RC51–52 — The Forgotten World / Things Beyond the Road (candidate)
 

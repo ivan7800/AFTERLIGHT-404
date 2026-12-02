@@ -11,7 +11,7 @@ source = (root / "src/radio-catalog.js").read_text(encoding="utf-8")
 tracks = json.loads(source.split("export const tracks = ", 1)[1].strip().removesuffix(";"))
 target = root / "radio-assets"
 target.mkdir(exist_ok=True)
-allowed = {"www.silvermansound.com", "www.scottbuckley.com.au", "audionautix.com"}
+allowed = {"www.silvermansound.com", "www.scottbuckley.com.au", "audionautix.com", "ns1.audionautix.com"}
 report = []
 for track in tracks:
     slug = track["id"]
