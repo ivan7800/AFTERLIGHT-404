@@ -1,3 +1,10 @@
+## RC54 — The Wanderer (candidate)
+
+- Foot flashlight on L / existing lamp button, short beam with no battery drain; real narrower camera projection for binoculars on Z / HUD, disabled by camera/mount/menu changes. Photos on P / HUD capture the actual rendered scene as JPEG thumbnails (480 px wide), up to 16 local browser entries, download/delete in inventory; no photos in JSON backup.
+- Field signal log on K / HUD records discovered nearby anomalies once, persistent via optional save tools field; this is a field record, not recorded audio. Camping beside the parked motorcycle in dry, safe outdoor conditions restores limited stamina/fatigue and advances time by 15 minutes. Existing shelter rest unchanged.
+- R3 on foot prioritizes tape, memory and new anomaly record, otherwise toggles optics; Y while using optics takes a photo. Other existing controls unchanged. Browser smoke now checks optics, light, actual JPEG decode and nonblank pixels, and album UI.
+- Full native UI and CI still required; no physical controller or visual acceptance claim. RC53 dependencies pending its own PR checks.
+
 ## RC53 — The Lost Tapes (candidate)
 
 - 60 catalogued licensed recordings, six musical FM stations with ten tracks each and the existing original score station. Midnight Blues includes blues, acoustic guitar and jazz; Electric Dreams features electronic road rhythms rather than claiming authentic 1980s recordings. All 30 earlier recordings preserved. New links sourced from Audionautix official genre/download pages; retrieval and native playback pending CI.

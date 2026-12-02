@@ -1,6 +1,13 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.53
+# QA — AFTERLIGHT-404 v1.0.0-rc.54
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC54 — The Wanderer (candidate)
+
+- Foot flashlight on L / existing lamp button, short beam with no battery drain; real narrower camera projection for binoculars on Z / HUD, disabled by camera/mount/menu changes. Photos on P / HUD capture the actual rendered scene as JPEG thumbnails (480 px wide), up to 16 local browser entries, download/delete in inventory; no photos in JSON backup.
+- Field signal log on K / HUD records discovered nearby anomalies once, persistent via optional save tools field; this is a field record, not recorded audio. Camping beside the parked motorcycle in dry, safe outdoor conditions restores limited stamina/fatigue and advances time by 15 minutes. Existing shelter rest unchanged.
+- R3 on foot prioritizes tape, memory and new anomaly record, otherwise toggles optics; Y while using optics takes a photo. Other existing controls unchanged. Browser smoke now checks optics, light, actual JPEG decode and nonblank pixels, and album UI.
+- Full native UI and CI still required; no physical controller or visual acceptance claim. RC53 dependencies pending its own PR checks.
 
 ## RC53 — The Lost Tapes (candidate)
 

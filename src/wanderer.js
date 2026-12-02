@@ -1,0 +1,14 @@
+import {anomalyAt,anomalies} from './anomalies.js';
+import {regionAt,nearestSite,bounds} from './world.js';
+import {shelterRoom,restoreSurvival} from './survival.js';
+export const newTools=()=>({flashlight:false,records:[]});
+export function restoreTools(raw,s){return {flashlight:raw?.flashlight===true,records:anomalies.filter(a=>Array.isArray(raw?.records)&&raw.records.includes(a.id)&&s.anomalies?.includes(a.id)).map(a=>a.id)};}
+export function toggleFlashlight(s){if(!s.onFoot)return false;s.tools??=newTools();s.tools.flashlight=!s.tools.flashlight;return true;}
+export function binocularFov(s,opts){return s.onFoot&&opts.binoculars&&!s.footCamera ? .24 : .55;}
+export function recordingTarget(s){if(!s.onFoot||Math.abs(s.walkSpeed||0)>.55)return null;const a=anomalyAt(s);return a&&a.distance<=30&&s.anomalies?.includes(a.id)?a:null;}
+export function recordSignal(s){const a=recordingTarget(s);if(!a)return {ok:false,text:'Acércate a una anomalía descubierta y detente.'};s.tools??=newTools();if(s.tools.records.includes(a.id))return {ok:false,text:'Señal ya registrada.'};s.tools.records.push(a.id);return {ok:true,text:'Señal registrada: '+a.text.split(':')[0]};}
+export function signalJournal(s){return anomalies.filter(a=>s.tools?.records.includes(a.id));}
+export function campReason(s,weather){if(!s.onFoot||!s.parked||Math.hypot(s.x-s.parked.x,s.z-s.parked.z)>3)return 'Baja y permanece junto a la moto.';if(Math.abs(s.walkSpeed||0)>.15)return 'Detente antes de acampar.';if(shelterRoom(s))return 'Usa el descanso del refugio.';if(weather.rain>.35)return 'Demasiada lluvia: busca un refugio.';if(anomalyAt(s)?.strength>.25)return 'La señal impide descansar aquí.';const v=s.survival;if(v.stamina>=100&&v.fatigue<=0)return 'Ya estás descansado.';return '';}
+export function camp(s,weather){const why=campReason(s,weather);if(why)return {ok:false,text:why};const v=restoreSurvival(s.survival);v.stamina=Math.min(100,v.stamina+55);v.fatigue=Math.max(0,v.fatigue-28);v.wetness=Math.max(0,v.wetness-5);s.survival=restoreSurvival(v);s.elapsed+=90;return {ok:true,text:'Descanso de 15 minutos junto a la moto. Recuperas resistencia y reduces fatiga.'};}
+export function restoreAlbum(raw){if(!Array.isArray(raw))return [];return raw.filter(p=>p&&typeof p.image==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.image)&&p.image.length<=110000&&typeof p.title==='string'&&p.title.length<=100&&Number.isFinite(p.elapsed)&&p.elapsed>=0&&Number.isFinite(p.x)&&Number.isFinite(p.z)&&p.x>=bounds.minX&&p.x<=bounds.maxX&&p.z>=bounds.minZ&&p.z<=bounds.maxZ).slice(0,16).map(p=>({title:p.title,x:p.x,z:p.z,elapsed:p.elapsed,image:p.image}));}
+export function addPhoto(album,s,image){const photo={title:nearestSite(s,65)?.name||regionAt(s.z),x:Math.round(s.x),z:Math.round(s.z),elapsed:Math.round(s.elapsed),image};const valid=restoreAlbum([photo]);return valid.length?[...valid,...restoreAlbum(album)].slice(0,16):null;}
