@@ -1,3 +1,4 @@
+import {wildlifeProfiles,animalThreat,animalRoutine,escapeVector} from './wildlife.js';
 import {npcPerception,taskGesture,repeatDialogue} from './perception.js';
 import {nextWaypoint,npcRoutine} from './navigation.js';
 import {sites,accessStart,bounds,roadX} from './world.js';
@@ -11,20 +12,20 @@ export function climate(elapsed,dayCycle=true){const t=Math.max(0,Number.isFinit
 const route=(id,kind,name,points,text='')=>({id,kind,name,points,text});
 const at=(id,dx,dz)=>{const p=sites.find(p=>p.id===id);const sign=Math.sign(p.x-accessStart(p));return [p.x+sign*dx,p.z+dz];};
 export const actors=[route('deer','deer','Ciervo',[ [roadX(150)-12,150],[roadX(166)-12,166],[roadX(185)-12,185] ]),route('fox','fox','Zorro',[[roadX(325)+11,325],[roadX(340)+11,340],[roadX(355)+11,355]]),route('deer-north','deer','Ciervo del norte',[[roadX(880)-11,880],[roadX(895)-11,895],[roadX(910)-11,910]]),route('ines','npc','Inés',[at('fuel',-8,3),at('fuel',-12,6),at('fuel',-8,9)],'Inés: La lluvia borra las huellas, pero no la señal. En el observatorio alguien sigue escuchando.'),route('tomas','npc','Tomás',[at('shelter',-8,-4),at('shelter',-12,-7),at('shelter',-8,-10)],'Tomás: La Ciudadela no es un faro. Cada noche emite la misma secuencia, como si esperara una respuesta.')];
-export const newLife=()=>actors.map(a=>({id:a.id,x:a.points[0][0],z:a.points[0][1],yaw:Math.atan2(a.points[1][0]-a.points[0][0],a.points[1][1]-a.points[0][1]),target:1,direction:1,phase:0,moving:false,mode:'idle',gait:0,panic:0,gesture:0,task:0,attention:0,breath:0,blocked:0,look:0}));
+export const newLife=()=>actors.map(a=>({id:a.id,x:a.points[0][0],z:a.points[0][1],yaw:Math.atan2(a.points[1][0]-a.points[0][0],a.points[1][1]-a.points[0][1]),target:1,direction:1,phase:0,moving:false,mode:'idle',gait:0,panic:0,gesture:0,task:0,feeding:0,attention:0,breath:0,blocked:0,look:0}));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function advance(a,def){if(a.target===def.points.length-1)a.direction=-1;else if(a.target===0)a.direction=1;a.target+=a.direction;}
 const turnToward=(from,to,max)=>from+clamp(Math.atan2(Math.sin(to-from),Math.cos(to-from)),-max,max);
 export function updateLife(s,dt,obs=[]){
  if(!Array.isArray(s.life))s.life=newLife();if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);const c=climate(s.elapsed);
  for(const a of s.life){const def=actors.find(d=>d.id===a.id);if(!def)continue;const d=distance(s,a),isNpc=def.kind==='npc',kind=isNpc?'human':def.kind;
-  const trigger=Math.abs(s.speed)>6?27:13;
-  a.panic=!isNpc&&d<trigger?2.5:Math.max(0,(a.panic||0)-dt);
+  const animal=isNpc?null:wildlifeProfiles[kind],threat=!isNpc&&animalThreat(kind,a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls));
+  a.panic=threat?animal.panic:Math.max(0,(a.panic||0)-dt);if(threat){a.threatX=s.x;a.threatZ=s.z;}
   const fright=!isNpc&&a.panic>0;
-  const routine=isNpc?npcRoutine(a.id,c):null;
+  const routine=isNpc?npcRoutine(a.id,c):animalRoutine(kind,c,s.elapsed,a.id);
   const sense=isNpc?npcPerception(a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)):null;
   a.attention=isNpc?(sense.talk||sense.seen||sense.heard?1.2:Math.max(0,(a.attention||0)-dt)):0;
-  a.mode=fright?'flee':sense?.talk?'talk':isNpc&&a.attention>0&&d<22?'alert':isNpc?routine.mode:'patrol';
+  a.mode=fright?'flee':sense?.talk?'talk':isNpc&&a.attention>0&&d<22?'alert':routine.mode;
   a.breath=Math.sin((s.elapsed||0)*2+a.x*.12);a.gesture=blend(a.gesture||0,a.mode==='talk'?1:0,1-Math.exp(-dt*5));
   let dx=0,dz=0,targetSpeed=0,npcTravelling=false;
   if(a.mode==='talk'||a.mode==='alert'){if(sense.talk||sense.seen||sense.heard)a.yaw=turnToward(a.yaw,sense.heading,dt*2.7);}
@@ -32,20 +33,22 @@ export function updateLife(s,dt,obs=[]){
    let p=def.points[routine.anchor??a.target];if(routine.anchor===null&&Math.hypot(p[0]-a.x,p[1]-a.z)<.5){advance(a,def);p=def.points[a.target];}
    if(Math.hypot(p[0]-a.x,p[1]-a.z)>.35){npcTravelling=true;const blocked=(x,z)=>footBlocked(x,z,obs,s.parked,s.roomControls)||Math.hypot(x-s.x,z-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(x-o.x,z-o.z)<.65);const waypoint=nextWaypoint(a,p,blocked,dt);if(waypoint){dx=waypoint[0]-a.x;dz=waypoint[1]-a.z;targetSpeed=routine.speed;}}
    else if(a.mode==='watch')a.yaw=turnToward(a.yaw,Math.atan2(roadX(a.z)-a.x,0),dt*.45);
-  }else if(a.mode!=='rest'){
-   if(fright){dx=a.x-s.x;dz=a.z-s.z;if(Math.hypot(dx,dz)<.01)dx=1;targetSpeed=def.kind==='deer'?5.4:4.2;}
-   else{let p=def.points[a.target];if(Math.hypot(p[0]-a.x,p[1]-a.z)<.5){advance(a,def);p=def.points[a.target];}dx=p[0]-a.x;dz=p[1]-a.z;targetSpeed=isNpc?.85:def.kind==='deer'?1.25:1.55;}
+  }else{
+   const blocked=(x,z)=>footBlocked(x,z,obs,s.parked,s.roomControls)||Math.hypot(x-s.x,z-s.z)<1.4&&(!fright||Math.hypot(x-s.x,z-s.z)<=d)||s.life.some(o=>o!==a&&Math.hypot(x-o.x,z-o.z)<.65);
+   if(fright){const escape=escapeVector(a,{x:a.threatX??s.x,z:a.threatZ??s.z},blocked);if(escape){[dx,dz]=escape;targetSpeed=animal.run;}}
+   else{let p=def.points[routine.anchor??a.target];if(routine.anchor===null&&Math.hypot(p[0]-a.x,p[1]-a.z)<.5){advance(a,def);p=def.points[a.target];}
+    if(Math.hypot(p[0]-a.x,p[1]-a.z)>.35){dx=p[0]-a.x;dz=p[1]-a.z;targetSpeed=routine.speed;}}
   }
   const len=Math.hypot(dx,dz),heading=Math.atan2(dx,dz),velocity=blend(a.gait||0,targetSpeed,1-Math.exp(-dt*(fright?6:3.5)));let moved=0;
   if(targetSpeed&&len>.001){for(const offset of isNpc?[0]:[0,.45,-.45,.95,-.95,1.55,-1.55,2.1,-2.1]){
    const angle=heading+offset,turned=turnToward(a.yaw,angle,dt*(fright?5:3.2));const error=Math.abs(Math.atan2(Math.sin(angle-turned),Math.cos(angle-turned)));const step=Math.min(len,velocity*dt)*Math.max(0,Math.cos(error));
    if(step<.0001)continue;const nx=a.x+Math.sin(turned)*step,nz=a.z+Math.cos(turned)*step;
-   if(nx<bounds.minX+1||nx>bounds.maxX-1||nz<bounds.minZ+1||nz>bounds.maxZ-1||footBlocked(nx,nz,obs,s.parked,s.roomControls)||Math.hypot(nx-s.x,nz-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(nx-o.x,nz-o.z)<.65))continue;
+   if(nx<bounds.minX+1||nx>bounds.maxX-1||nz<bounds.minZ+1||nz>bounds.maxZ-1||footBlocked(nx,nz,obs,s.parked,s.roomControls)||Math.hypot(nx-s.x,nz-s.z)<1.4&&(!fright||Math.hypot(nx-s.x,nz-s.z)<=d)||s.life.some(o=>o!==a&&Math.hypot(nx-o.x,nz-o.z)<.65))continue;
    a.x=nx;a.z=nz;a.yaw=turned;moved=step;break;
   }if(!moved)a.yaw=turnToward(a.yaw,heading,dt*(fright?5:3.2));}
-  a.moving=moved>0;a.gait=blend(a.gait||0,moved/dt,1-Math.exp(-dt*8));a.task=blend(a.task||0,isNpc?taskGesture(a):0,1-Math.exp(-dt*5));
+  a.moving=moved>0;a.gait=blend(a.gait||0,moved/dt,1-Math.exp(-dt*8));a.task=blend(a.task||0,isNpc?taskGesture(a):0,1-Math.exp(-dt*5));a.feeding=blend(a.feeding||0,!isNpc&&a.mode==='forage'&&!targetSpeed?1:0,1-Math.exp(-dt*3));
   if(moved){const stride=strideFor(kind,Math.max(a.gait,.1));a.phase=(a.phase+moved*Math.PI*.6/Math.max(.05,stride))%(Math.PI*2);a.blocked=0;}
-  else{a.blocked=isNpc&&!npcTravelling?0:(a.blocked||0)+dt;if(!isNpc&&targetSpeed&&!fright&&a.blocked>1.8){advance(a,def);a.blocked=0;}}
+  else{a.blocked=isNpc&&!npcTravelling?0:(a.blocked||0)+dt;if(!isNpc&&targetSpeed&&!fright&&routine.anchor===null&&a.blocked>1.8){advance(a,def);a.blocked=0;}}
  }
 }
 export function nearbyPerson(s,obs=[]){if(!s.onFoot)return null;const c=climate(s.elapsed);return (s.life||[]).map(a=>({a,def:actors.find(d=>d.id===a.id)})).find(({a,def})=>def?.kind==='npc'&&distance(s,a)<3.2&&npcPerception(a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)).talk)||null;}
