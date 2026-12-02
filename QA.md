@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.38
+
+Base: main c01f8b8. Validación local parcial sobre artefacto publicado de RC37 y regresiones verificadas por hash.
+
+## RC38 — Encargos y decisiones de suministros (fase 30A)
+
+- Dos encargos opcionales con diálogo de elección y consecuencias persistentes: «Una radio para los que quedan» (Inés) y «La última noche de guardia» (Tomás). Se desbloquean después del encuentro, documento y testimonio personal correspondientes. Compartir suministros consume una caja de piezas o un bidón respectivamente y recupera hasta 40 puntos de combustible o 55 puntos de estado de la moto. Se requiere llevar el recurso y tener la motocicleta aparcada a menos de 20 m, con margen para la recompensa. Conservar los suministros cierra el encargo sin recompensa; volver sin elegir permite reconsiderarlo.
+- Conversación explícita independiente de la interacción general (T, cruceta arriba o botón contextual visible cerca de un NPC). Reutiliza el menú de decisiones accesible por teclado, mando y ratón/táctil. Mantiene prioridad de E/X para la campaña y evita que una conversación pendiente bloquee el desenlace del refugio. La elección revalida cercanía, visibilidad, estado de campaña y recursos.
+- Diario con estado de ambos encargos, textos diferenciados tras aceptar o rechazar y conservación del resultado en el campo opcional favors del esquema v1. Se validan identificadores, testimonios y evidencia de recursos; las recompensas no se vuelven a aplicar al cargar. Los encargos sin resolver se cierran al terminar la campaña. Se conservan las seis misiones secundarias originales, ambas rutas y los tres finales; los dos encargos se contabilizan aparte. La reparación del receptor y el generador es narrativa, no una simulación eléctrica o un cambio visual del edificio.
+- QA local: 64/64 pruebas (6,37 s), ocho nuevas (siete de lógica y una de interfaz con dobles DOM/WebGL/almacenamiento) y 56 regresiones cuyos archivos se verificaron por hash contra main. Se utilizó el runtime exacto del artefacto Pages RC37 (15589370092); los tres módulos editados/nuevos y el HTML con el nuevo botón coincidieron con los probados. La primera prueba de interfaz situaba la moto en la carretera principal, a más de 20 m de Inés; se corrigió el emplazamiento de prueba a una posición de aparcamiento cercana y segura y se repitió. Pruebas de consumo, recompensa única, rechazo, cancelación, oclusión, guardado, restauración y final no bloqueado correctas. Sintaxis JS y build de 39 módulos correctos. No se ejecutó localmente toda la suite ni se probó con mando físico.
+- RC37 superó Quality, Chromium y Pages en 46849499077. RC38 pendiente de suite completa (187 pruebas previstas), smoke Chromium y Pages. Pendiente: encargos encadenados con objetivos de campo, consecuencias físicas/visuales, nuevos personajes, diálogos más ricos, supervivencia, anomalías y pruebas manuales.
+
+Reproducción: node --test tests/{favors,favor-ui,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.37
 
 Base: main ebed2e6. Validación local parcial previa a CI remoto.
