@@ -66,6 +66,15 @@ export function roomDetails(m,r,y,furniture){
  // Wall-mounted notice board and shelves, no new floor blockers.
  m.box(x,y+1.35,back-.045,1.5,.9,.09,timber);m.box(x,y+1.44,back-.105,1.28,.72,.025,c('b5a58b',41));
  for(let j=0;j<4;j++)m.box(x+(j-1.5)*.24,y+1.60+(j%2)*.24,back-.127,.19,.18,.02,c(['e3d3ad','c6baa0','d9c49a','a8a58d'][j],41));
+ // Environmental storytelling on the existing notice board: no new floor geometry.
+ // Paper colours and marks differ by room function; not new readable clues.
+ const paperColors={village:['ded0ac','a49b88'],fuel:['c8b58c','a59478'],shelter:['c6c1a8','8e988c'],pump:['a3b6b5','c3c0a3'],quarry:['bda783','958a72'],rail:['c5b194','8f9690'],chapel:['c4b8a0','aa9989'],relay:['b7c8c9','8fa1a6']};
+ const papers=paperColors[id]||paperColors.village;
+ for(let j=0;j<4;j++){
+  const xx=x+(j-1.5)*.24,yy=y+1.60+(j%2)*.24;
+  m.box(xx,yy+.135,back-.141,.145,.018,.009,c(papers[j%2],41));
+  for(let k=0;k<3;k++)m.box(xx-.015,yy+.035+k*.027,back-.143,.095-(k%2)*.025,.008,.007,shade);
+ }
  // Northern interiors have distinct functional equipment, fixed against the rear wall.
  if(id==='pump'){
   m.box(x,y+2.02,back-.28,2.4,.62,.20,steel);
