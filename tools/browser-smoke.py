@@ -185,7 +185,9 @@ with TemporaryDirectory() as tmp:
             assert not [f for f in failed if not f.endswith('favicon.ico')], failed
             evidence = Path(os.environ.get("AFTERLIGHT_QA_OUTPUT", str(root / "qa-visual")))
             evidence.mkdir(parents=True, exist_ok=True)
-            page.screenshot(path=str(evidence / "gameplay-smoke.png"), timeout=30000)
+            page.locator("#pauseBtn").click()
+            wait_until(page, "window.__afterlight.mode === 'pause'")
+            page.screenshot(path=str(evidence / "gameplay-smoke.png"), timeout=90000)
             browser.close()
             print('Browser smoke: Pages subpath, WebGL2, menu, movement, mount, native footstep audio and three stereo panners, persistence, map, inventory, recovery, backup OK')
     finally:
