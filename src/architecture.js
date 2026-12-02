@@ -94,10 +94,12 @@ export function roomDetails(m,r,y,furniture){
   }
  }
  // A wall-mounted compact cassette in each interior, within the clear aisle.
+ if(['village','fuel','shelter','pump','quarry','rail','chapel','relay'].includes(id)){
  m.box(x,y+1.12,back-.10,.29,.19,.075,steel);
  m.box(x,y+1.145,back-.153,.255,.145,.028,c('3d4442',44));
  m.box(x,y+1.225,back-.171,.205,.048,.009,c('c5a77c',41));
  for(const side of [-1,1])m.box(x+side*.065,y+1.17,back-.172,.052,.045,.009,c('9a9d8c',43));
+ }
  // Northern interiors have distinct functional equipment, fixed against the rear wall.
  if(id==='pump'){
   m.box(x,y+2.02,back-.28,2.4,.62,.20,steel);

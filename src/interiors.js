@@ -8,7 +8,11 @@ const profiles=Object.freeze({
  quarry:{floor:['777366','8b8371','726e62','9a8b74'],material:40,body:'655e50',top:'a4977c',tint:[1,.80,.52]},
  rail:{floor:['655e52','796f60','817564','6e6556'],material:44,body:'566962',top:'8c9a89',tint:[.78,1,.85]},
  chapel:{floor:['999384','b0a697','817d70','a29b8c'],material:40,body:'765f49',top:'a29073',tint:[1,.73,.45]},
- relay:{floor:['4f5c60','69757a','606d71','81898a'],material:40,body:'49585c',top:'819298',tint:[.66,.86,1]}
+ relay:{floor:['4f5c60','69757a','606d71','81898a'],material:40,body:'49585c',top:'819298',tint:[.66,.86,1]},
+ sunken:{floor:['4f6260','65776e','526c69','78817a'],material:40,body:'586866',top:'90978b',tint:[.68,.88,.84]},
+ tunnel:{floor:['554c44','6b6156','66584a','817261'],material:40,body:'555b58',top:'8c7761',tint:[1,.73,.47]},
+ zero:{floor:['404d56','596773','505e67','6c7880'],material:40,body:'485866',top:'7f9a9c',tint:[.62,.82,1]},
+ horizon:{floor:['625d68','77717a','5d5763','88808a'],material:40,body:'5a505d',top:'a99c9e',tint:[.88,.75,.98]}
 });
 export const interiorProfile=id=>profiles[id]||profiles.village;
 export const fixtureHeight=r=>Math.min(r.h-.28,2.95);
@@ -38,6 +42,7 @@ export function furnishInterior(m,r,y,furniture){
   else if(r.id==='quarry'){for(let j=0;j<3;j++){const zz=f.z+(j-1)*.24;m.tube([f.x-.24,top+.04,zz],[f.x+.24,top+.04,zz],.035,.035,metal,8);m.box(f.x+.18,top,zz,.13,.09,.13,wood);}}
   else if(r.id==='chapel'){m.box(f.x,top,f.z,.52,.085,.48,wood);m.box(f.x,top+.085,f.z,.38,.055,.34,c('b4a58c',41));for(let j=0;j<2;j++)m.box(f.x+(j-.5)*.24,top+.14,f.z,.035,.23,.035,c('dfc69a',44));}
   else if(r.id==='relay'){m.box(f.x,top,f.z,.49,.30,.48,metal);m.box(f.x,top+.30,f.z,.40,.06,.36,dark);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.12,top+.36,f.z,.06,.035,.09,c('afbdab',43));}
+  else if(['sunken','tunnel','zero','horizon'].includes(r.id)){m.box(f.x,top,f.z,.48,.20,.42,metal);m.box(f.x,top+.20,f.z,.38,.04,.32,dark);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.12,top+.245,f.z,.07,.045,.09,c(j===1?'cdb17a':'749190',43));}
   else if(r.id==='rail'){m.box(f.x,top,f.z,.48,.25,.42,dark);m.box(f.x,top+.25,f.z,.36,.045,.33,metal);for(let j=0;j<3;j++)m.box(f.x+(j-1)*.10,top+.30,f.z,.06,.035,.11,c('aeb29c',43));}
  }
 }

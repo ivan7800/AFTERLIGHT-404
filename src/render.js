@@ -8,7 +8,7 @@ import {indexWorld} from './world-index.js';
 import {selectActorLOD,packActorLOD} from './actor-lod.js';
 import {refineActor} from './actor-detail.js';
 import {expeditionDetails} from './bike-model.js';
-import {lake} from './terrain.js';
+import {lake,basin} from './terrain.js';
 import {bindSkeleton,skinMatrices,skinMesh} from './skinning.js';
 import {WORLD_GLSL,uploadWorldDetail,WORLD_DETAIL_UNIT} from './world-material.js';
 import {BIKE_GLSL,uploadBikeDetail} from './bike-material.js';
@@ -58,6 +58,8 @@ vec3 regionalGrade(vec3 c){
  tint=mix(tint,vec3(.96,.99,1.075),smoothstep(785.,905.,regionZ));
  tint=mix(tint,vec3(.96,1.035,.96),smoothstep(1170.,1290.,regionZ));
  tint=mix(tint,vec3(.96,1.015,1.10),smoothstep(1790.,1910.,regionZ));
+ tint=mix(tint,vec3(.87,1.04,1.01),smoothstep(2400.,2520.,regionZ));
+ tint=mix(tint,vec3(.98,.90,1.12),smoothstep(2790.,2910.,regionZ));
  return clamp(c*tint,0.,1.);
 }
 `;
@@ -229,7 +231,7 @@ function world(){seed=31283;const m=new Mesh(),obs=[],lodRanges=[];
 m.material=1;const offsets=terrainOffsets(),visualY=(x,z)=>meshSurfaceHeight(x,z,height,roadX,roadSlope,offsets);
 // Cache two adjacent rows: identical vertices, normals and colours, fewer height evaluations.
 const terrainRow=z=>{const centre=roadX(z),scale=Math.sqrt(1+roadSlope(z)**2);return offsets.map(o=>{const x=centre+o*scale;return {p:V(x,height(x,z),z),n:normal(x,z),c:groundColor(x,z)};});};
-let row=terrainRow(-220);for(let z=-220;z<2630;z+=5){const next=terrainRow(z+5);for(let i=0;i<offsets.length-1;i++){const a=row[i],b=row[i+1],c=next[i+1],d=next[i];m.triColors(a.p,b.p,c.p,[a.c,b.c,c.c],[a.n,b.n,c.n]);m.triColors(a.p,c.p,d.p,[a.c,c.c,d.c],[a.n,c.n,d.n]);}row=next;}m.material=2;
+let row=terrainRow(-220);for(let z=-220;z<bounds.maxZ+230;z+=5){const next=terrainRow(z+5);for(let i=0;i<offsets.length-1;i++){const a=row[i],b=row[i+1],c=next[i+1],d=next[i];m.triColors(a.p,b.p,c.p,[a.c,b.c,c.c],[a.n,b.n,c.n]);m.triColors(a.p,c.p,d.p,[a.c,c.c,d.c],[a.n,c.n,d.n]);}row=next;}m.material=2;
 // Secondary roads share the exact same height field and surface classifier as the bike.
 const northRoadRandom=visualRandom(42047),alpineRoadRandom=visualRandom(82407);
 for(const r of routes){m.material=r.id==='main'?2:19;const roadP=(z,o,l)=>{let x=routeX(r,z)+o*Math.hypot(1,routeSlope(r,z));return V(x,height(x,z)+l,z);};const lift=r.id==='main'?.14:.24;
@@ -247,7 +249,7 @@ for(let layer=0;layer<3;layer++)for(let x=-1456;x<1456;x+=28)for(let j=0;j<10;j+
 }
 m.material=0;
 // lake occupies terrain depression
-m.material=7; m.quad(V(lake.minX,lake.y,lake.minZ),V(lake.maxX,lake.y,lake.minZ),V(lake.maxX,lake.y,lake.maxZ),V(lake.minX,lake.y,lake.maxZ),rgb('426a8a'));m.material=3;
+m.material=7;for(const w of [lake,basin])m.quad(V(w.minX,w.y,w.minZ),V(w.maxX,w.y,w.minZ),V(w.maxX,w.y,w.maxZ),V(w.minX,w.y,w.maxZ),rgb('426a8a'));m.material=3;
 for(let i=0;i<1190;i++){let z=-135+rand()*1350,x=(rand()-.5)*810,d=distRoad(x,z),y=height(x,z);if(d<10||accessDistance(x,z)<4||y<2||d<22&&z<315||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<18)||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46))continue;y=visualY(x,z)-.06;let h=5+rand()*12,r=h*(.17+rand()*.07),start=m.a.length;sculptPine(m,x,y,z,h,r,i,false);lod(start,x,z,'near');const farStart=m.a.length;sculptPine(m,x,y,z,h,r,i,true);
  lod(farStart,x,z,'far');obs.push({x,z,r:.45});}
 const detailStart=m.a.length;m.material=18;
@@ -357,6 +359,15 @@ for(const p of sites){let {x,z,kind}=p,side=Math.sign(x-routeX(routes.find(r=>r.
   for(const dy of [0,2]){m.box(xx+1,top-5+dy,qz,2,.8,.25,tag(rgb('b8c0bb'),43));}
   obs.push({x:xx,z:qz,r:3.1});
  }
+ if(kind.startsWith('archive-')){
+  const room=rooms.find(r=>r.id===p.id);house(room.x,room.z,room.w,room.d,room.h,kind==='archive-city'?rgb('81918a'):kind==='archive-tunnel'?rgb('8a7f6d'):kind==='archive-zero'?rgb('637783'):rgb('746979'));
+  const xx=px+side*13,zz=z+12;
+  if(kind==='archive-city'){for(let i=0;i<3;i++){const qx=xx+side*i*5,qz=zz+i*5,qy=solid(qx,qz,3.5,4,2.4+i*.3,stone);m.box(qx,qy+2.4+i*.3,qz,4,.2,4.5,roof);}}
+  if(kind==='archive-tunnel'){let yy=solid(xx,zz,8,10,5.7,stone);m.box(xx,yy+.15,zz-5.06,5.5,3.7,.16,tag(rgb('20292b'),43));m.tube(V(xx-3,yy+4.0,zz-5.17),V(xx+3,yy+4.0,zz-5.17),.16,.16,steel,10);for(const d of [-2,2])m.box(xx+d,yy+4.5,zz-5.18,.25,.25,.12,tag(rgb(d<0?'a94e46':'86b5a2'),9));}
+  if(kind==='archive-zero'){let yy=solid(xx,zz,5,5,4,steel);m.tube(V(xx,yy+4,zz),V(xx,yy+18,zz),.18,.10,steel,10);for(let j=0;j<3;j++)m.tube(V(xx-4+j,yy+13+j*1.5,zz),V(xx+4-j,yy+13+j*1.5,zz),.06,.06,steel,8);}
+  if(kind==='archive-horizon'){let yy=solid(xx,zz,5,6,6,steel);m.box(xx,yy+6,zz,7,.35,7,roof);for(let k=0;k<8;k++){let a=k*Math.PI/4,b=(k+1)*Math.PI/4;m.tube(V(xx+3*Math.cos(a),yy+9,zz+3*Math.sin(a)),V(xx+3*Math.cos(b),yy+9,zz+3*Math.sin(b)),.14,.14,steel,8);}m.tube(V(xx,yy+6,zz),V(xx,yy+9,zz),.19,.12,steel,10);}
+ }
+ if(kind==='memorial'){for(let i=0;i<6;i++){const xx=px+side*(4+(i%3)*3),zz=z+8+Math.floor(i/3)*4;solid(xx,zz,.8,.55,1.25,stone);}}
  if(kind==='shelter'){house(px,z+7,8,7,4,wood);let xx=px+side*7,zz=z-6;let yy=height(xx,zz);m.tube(V(xx,yy,zz),V(xx,yy+.55,zz),1.1,1.1,roof,12);m.tube(V(xx,yy+.55,zz),V(xx,yy+.9,zz),.42,.22,amber,10);obs.push({x:xx,z:zz,r:1.1});}
 }
 for(let i=0;i<14;i++){let x=190+(rand()-.5)*80,z=690+(rand()-.5)*72,y=height(x,z),w=12+rand()*12,d=12+rand()*8,h=12+rand()*21;if(distRoad(x,z)<Math.hypot(w,d)/2+7||sites.some(p=>Math.hypot(p.x-x,p.z-z)<40))continue;let bottom=foundation(x,z,w,d);m.box(x,bottom,z,w,y+h-bottom,d,tag(rgb('696a77'),41));industrialFacade(m,{x,z,w,d,y,h});m.box(x,y+5,z-d/2-.1,5,1.2,.2,tag(rgb('e6b56c'),13));obs.push({x,z,r:Math.hypot(w,d)/2});}
@@ -377,6 +388,8 @@ for(const [cx,cz] of [[-220,1930],[230,1980],[-250,2100],[315,2260],[-180,2350]]
  if(distRoad(x,z)<13||accessDistance(x,z)<5||sites.some(p=>Math.hypot(p.x-x,p.z-z)<55))continue;
  const y=visualY(x,z);sculptRock(m,x,y,z,r,true);if(r>.8)obs.push({x,z,r:r*.75});
 }
+// Authored submerged ruins, outside the road corridors, with their actual obstacles.
+for(const [x,z,w,d,h] of [[-361,2578,8,8,8],[-347,2601,11,7,10],[-373,2619,7,10,9]]){if(distRoad(x,z)>24&&accessDistance(x,z)>12){const y=basin.y-4;m.box(x,y,z,w,h,d,tag(rgb('768680'),40));m.box(x,y+h,z,w+.45,.22,d+.45,tag(rgb('626f6a'),43));obs.push({x,z,r:Math.hypot(w,d)/2});}}
 return {m,obs,detailStart,detailEnd,lodRanges};}
 export function cockpit(){
  const m=new Mesh(),metal=tag(rgb('8594a2'),16),dark=tag(rgb('232830'),6),rubber=tag(rgb('141a20'),6),chrome=tag(rgb('c2cbd0'),4),glove=tag(rgb('41494c'),14),seam=tag(rgb('333a3c'),14),coat=tag(rgb('9a672b'),14),cuff=tag(rgb('d2a353'),14),paint=tag(rgb('263f51'),15),ink=tag(rgb('e5e2ce'),9);
