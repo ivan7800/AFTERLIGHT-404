@@ -1,6 +1,13 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.47
+# QA — AFTERLIGHT-404 v1.0.0-rc.48
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC48 — Validación visual regional y animación de reposo (candidata)
+
+- RC46: Quality, Chromium y Pages superados en 46940868693. RC47: 232/232 pruebas, sintaxis y Chromium superados en la PR 46946595977; fusionada en main f94e44b. Despliegue de RC47 aún pendiente de verificar.
+- Animación sutil de cabeza en reposo de los personajes humanos; desactivada con reducción de movimiento. Comprobación aislada de 800 poses de los cinco tipos de rig con matrices finitas. Dos nuevas pruebas Node pendientes de CI.
+- Nuevo visual-acceptance.py obligatorio en el workflow de navegador: cinco regiones, tres perfiles gráficos, 15 poses de cockpit, verificación de píxeles no uniformes y errores GL, tres tiempos de dibujo sincronizado por pose, estadísticas de geometría y capturas PNG. Se archiva el informe JSON y captura de gameplay de browser-smoke. Los tiempos de SwiftShader no equivalen a FPS en hardware físico. Nuevas comprobaciones todavía no ejecutadas; pendiente CI.
+- Se preservan física, controles, mapa, campaña, guardados y banda sonora. No se certifica 1.0 ni aceptación estética sin revisar las capturas y probar hardware real.
 
 ## RC47 — Refinamiento de cockpit, atmósfera e interiores (candidata)
 
