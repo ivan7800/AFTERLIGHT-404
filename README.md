@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.48 · Candidata de publicación**
+**v1.0.0-rc.49 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC49 — Pulido tras inspección visual (candidata)
+
+- RC48 superó 234/234 tests y 15/15 vistas WebGL regionales/perfiles; artefacto 15642534603 de Actions 46951081250. RC47 desplegada en 46951894095. RC48 integrada en main 99e1dc0; su despliegue aún no confirmado.
+- Inspección de las cinco vistas de calidad alta y captura de gameplay: guantes demasiado claros y frontera con escasa vegetación. Se oscurece el cuero y se añaden cuatro grupos de matorral bajo, con RNG independiente y máximo de 3.600 triángulos visuales adicionales, lejos de vías y accesos. Se mantienen los proxies y la simulación.
+- Cockpit comprobado aisladamente: 63.056 triángulos, coordenadas finitas, mismo número de triángulos que RC48.
+- El informe RC48 contiene tiempos de envío/sincronización demasiado pequeños para inferir FPS. La prueba RC49 incluye lectura síncrona de un píxel por muestra; mide latencia dibujo-lectura, no FPS físicos. Pendiente ejecución del CI y revisión de nuevas capturas.
+- No se certifica aceptación artística, escucha humana, rendimiento en GPU física, partida manual completa ni versión 1.0.
 
 ## RC48 — Validación visual regional y animación de reposo (candidata)
 

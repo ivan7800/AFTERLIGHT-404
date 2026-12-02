@@ -53,10 +53,14 @@ with TemporaryDirectory() as tmp:
                         Object.assign(s,{x:roadX(z),z,yaw:roadAngle(z),elapsed:0});
                         const opts={quality,motion:true,dayCycle:true};
                         renderer.draw(s,opts);gl.finish();
-                        const samples=[];
+                        // Chromium may return from gl.finish before the compositor/readback
+                        // has completed all work. Include an explicit pixel readback per sample.
+                        // This measures draw-to-readback latency, not gameplay FPS.
+                        const samples=[], probe=new Uint8Array(4);
                         for(let i=0;i<3;i++){
                             const start=performance.now();
-                            renderer.draw(s,opts);gl.finish();
+                            renderer.draw(s,opts);
+                            gl.readPixels(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1,gl.RGBA,gl.UNSIGNED_BYTE,probe);
                             samples.push(performance.now()-start);
                         }
                         const sorted=[...samples].sort((a,b)=>a-b),ms=sorted[1],stats=renderer.stats;
@@ -76,11 +80,11 @@ with TemporaryDirectory() as tmp:
                     (output / f"{name}-{profile}.png").write_bytes(b64decode(png.split(",", 1)[1]))
                     result.update(region=name, quality=profile)
                     results.append(result)
-                    print("Visual QA:", name, profile, f'{result["ms"]:.1f} ms synchronized draw',
+                    print("Visual QA:", name, profile, f'{result["ms"]:.1f} ms draw-to-readback',
                           stats["worldVertices"], "world indices;", result["colors"], "sampled colors", flush=True)
             assert not errors, errors
             report = {"environment": metadata, "cases": results,
-                      "method": "One warm-up and three synchronized WebGL draws (median reported) per static pose; CPU+software GPU cost, not gameplay FPS or physical hardware acceptance."}
+                      "method": "One warm-up and three WebGL draws with synchronous one-pixel readback (median reported) per static pose; Draw-to-readback latency includes browser/driver overhead; not gameplay FPS or physical hardware acceptance."}
             (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             browser.close()
             print("Visual QA: 15/15 static regional/profile cases OK", flush=True)
