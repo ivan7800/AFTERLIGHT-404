@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 26D: RC31 visible helmeted protagonist, optional pedestrian chase camera with conservative obstacle clearance and mount camera dip; 52 local tests and three native GLES captures passed; 148 total tests expected in CI. RC30 deployed successfully. Confirm RC31 CI. Next: phase 27A, navigation and intelligent NPC routines. Full body mount animation, camera 3D raycast, higher-fidelity art and audio, local shadows, hardware performance and streaming remain open.
+Phase 27A: RC32 bounded local A* navigation, persistent encounter compatibility and differentiated NPC routines; 44 local tests and 4,800 real-map collision simulation steps passed. RC31 deployed successfully. Confirm RC32 CI (154 tests expected). Next: phase 27B perception, contextual reactions and task animations, then phase 28 fauna/ecosystem. Global navigation, indoor routines, art/audio fidelity, hardware performance and streaming remain open.

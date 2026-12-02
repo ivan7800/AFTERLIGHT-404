@@ -1,3 +1,4 @@
+import {nextWaypoint,npcRoutine} from './navigation.js';
 import {sites,accessStart,bounds,roadX} from './world.js';
 import {strideFor} from './rig.js';
 import {footBlocked} from './explore.js';
@@ -19,16 +20,21 @@ export function updateLife(s,dt,obs=[]){
   const trigger=Math.abs(s.speed)>6?27:13;
   a.panic=!isNpc&&d<trigger?2.5:Math.max(0,(a.panic||0)-dt);
   const fright=!isNpc&&a.panic>0;const old=a.mode;
-  a.mode=fright?'flee':isNpc&&d<(old==='talk'?4.5:3.8)?'talk':isNpc&&c.night>.7?'rest':'patrol';
+  const routine=isNpc?npcRoutine(a.id,c):null;
+  a.mode=fright?'flee':isNpc&&s.onFoot&&d<(old==='talk'?4.5:3.8)?'talk':isNpc?routine.mode:'patrol';
   a.breath=Math.sin((s.elapsed||0)*2+a.x*.12);a.gesture=blend(a.gesture||0,a.mode==='talk'?1:0,1-Math.exp(-dt*5));
-  let dx=0,dz=0,targetSpeed=0;
+  let dx=0,dz=0,targetSpeed=0,npcTravelling=false;
   if(a.mode==='talk'){a.yaw=turnToward(a.yaw,Math.atan2(s.x-a.x,s.z-a.z),dt*2.7);}
-  else if(a.mode!=='rest'){
+  else if(isNpc){
+   let p=def.points[routine.anchor??a.target];if(routine.anchor===null&&Math.hypot(p[0]-a.x,p[1]-a.z)<.5){advance(a,def);p=def.points[a.target];}
+   if(Math.hypot(p[0]-a.x,p[1]-a.z)>.35){npcTravelling=true;const blocked=(x,z)=>footBlocked(x,z,obs,s.parked,s.roomControls)||Math.hypot(x-s.x,z-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(x-o.x,z-o.z)<.65);const waypoint=nextWaypoint(a,p,blocked,dt);if(waypoint){dx=waypoint[0]-a.x;dz=waypoint[1]-a.z;targetSpeed=routine.speed;}}
+   else if(a.mode==='watch')a.yaw=turnToward(a.yaw,Math.atan2(roadX(a.z)-a.x,0),dt*.45);
+  }else if(a.mode!=='rest'){
    if(fright){dx=a.x-s.x;dz=a.z-s.z;if(Math.hypot(dx,dz)<.01)dx=1;targetSpeed=def.kind==='deer'?5.4:4.2;}
    else{let p=def.points[a.target];if(Math.hypot(p[0]-a.x,p[1]-a.z)<.5){advance(a,def);p=def.points[a.target];}dx=p[0]-a.x;dz=p[1]-a.z;targetSpeed=isNpc?.85:def.kind==='deer'?1.25:1.55;}
   }
   const len=Math.hypot(dx,dz),heading=Math.atan2(dx,dz),velocity=blend(a.gait||0,targetSpeed,1-Math.exp(-dt*(fright?6:3.5)));let moved=0;
-  if(targetSpeed&&len>.001){for(const offset of [0,.45,-.45,.95,-.95,1.55,-1.55,2.1,-2.1]){
+  if(targetSpeed&&len>.001){for(const offset of isNpc?[0]:[0,.45,-.45,.95,-.95,1.55,-1.55,2.1,-2.1]){
    const angle=heading+offset,turned=turnToward(a.yaw,angle,dt*(fright?5:3.2));const error=Math.abs(Math.atan2(Math.sin(angle-turned),Math.cos(angle-turned)));const step=Math.min(len,velocity*dt)*Math.max(0,Math.cos(error));
    if(step<.0001)continue;const nx=a.x+Math.sin(turned)*step,nz=a.z+Math.cos(turned)*step;
    if(nx<bounds.minX+1||nx>bounds.maxX-1||nz<bounds.minZ+1||nz>bounds.maxZ-1||footBlocked(nx,nz,obs,s.parked,s.roomControls)||Math.hypot(nx-s.x,nz-s.z)<1.4||s.life.some(o=>o!==a&&Math.hypot(nx-o.x,nz-o.z)<.65))continue;
@@ -36,7 +42,7 @@ export function updateLife(s,dt,obs=[]){
   }if(!moved)a.yaw=turnToward(a.yaw,heading,dt*(fright?5:3.2));}
   a.moving=moved>0;a.gait=blend(a.gait||0,moved/dt,1-Math.exp(-dt*8));
   if(moved){const stride=strideFor(kind,Math.max(a.gait,.1));a.phase=(a.phase+moved*Math.PI*.6/Math.max(.05,stride))%(Math.PI*2);a.blocked=0;}
-  else{a.blocked=(a.blocked||0)+dt;if(targetSpeed&&!fright&&a.blocked>1.8){advance(a,def);a.blocked=0;}}
+  else{a.blocked=isNpc&&!npcTravelling?0:(a.blocked||0)+dt;if(!isNpc&&targetSpeed&&!fright&&a.blocked>1.8){advance(a,def);a.blocked=0;}}
  }
 }
 export function nearbyPerson(s){if(!s.onFoot)return null;return (s.life||[]).map(a=>({a,def:actors.find(d=>d.id===a.id)})).find(({a,def})=>def?.kind==='npc'&&distance(s,a)<3.2)||null;}

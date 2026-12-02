@@ -1,8 +1,17 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.31 · Candidata de publicación**
+**v1.0.0-rc.32 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC32 — Navegación local y rutinas de supervivientes (fase 27A)
+
+- Inés y Tomás usan planificación determinista A* local de ocho direcciones sobre una cuadrícula de 0,75 m, con línea directa cuando es viable, comprobación de segmentos cada 0,20 m y simplificación de rutas. Búsqueda limitada a destinos a 32 m y 1.600 nodos expandidos; rutas transitorias en caché, reintento tras bloqueo y ausencia de teletransporte. Se comprueban obstáculos estáticos, puertas, moto aparcada, jugador y otros actores.
+- Los NPC conservan el destino cuando no existe ruta; esperan y vuelven a intentar, en lugar de avanzar arbitrariamente el índice de patrulla. Inés patrulla la estación, vuelve al punto exterior de resguardo con lluvia y descansa por la noche. Tomás patrulla el refugio, usa otro punto con lluvia y vigila la carretera de noche. Las posiciones se mantienen en los tres puntos originales de cada personaje; no se simula entrada en un refugio cubierto.
+- Conversación únicamente con el jugador a pie, con histéresis de proximidad. Al alejarse, el NPC reanuda su rutina. Se conservan textos, encuentros persistentes, campaña, esquema de guardado y fauna. Los planes se recalculan tras cargar; no se guardan las posiciones individuales de los NPC.
+- QA local: 44/44 pruebas seleccionadas, seis nuevas y 38 regresiones de vida, simulación, exploración, puertas y protagonista. Comprobación adicional con los 1.340 proxies reales generados por el renderizador mediante doble WebGL: 4.800 iteraciones de 0,05 s en cuatro estados meteorológicos/horarios fijos, 24.000 comprobaciones de posición de los cinco actores sin colisión. Ambos NPC patrullan más de 41 m por minuto simulado en el tramo despejado inicial; descansan o vigilan en sus puntos durante la noche, y vuelven a patrullar de día. Diagnóstico reproducible en tools/check-npc-world.mjs. Sintaxis JS y build de 35 módulos correctos.
+- RC31 superó Quality, Chromium y Pages en 46834459968. RC32 pendiente de la suite completa en GitHub (154 pruebas previstas) y smoke Chromium; no se afirma validación manual ni FPS. No se modifica la geometría ni los recursos existentes.
+- Pendiente: percepción con línea de visión, rutinas interiores reales, diálogos contextuales, animaciones de tareas, navegación global y fauna avanzada. La búsqueda local no garantiza encontrar todas las rutas del mapa.
 
 ## RC31 — Protagonista visible y cámara exterior a pie (fase 26D)
 
@@ -283,7 +292,7 @@ Con Node.js 18+ ejecuta `npm test` (sin `npm install`). No hay dependencias de n
 
 ## Estado y alcance
 
-Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, ocho edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación avanzada, suspensión multicuerpo real ni simulación de hambre o sed. Los actores usan rutas y evasión local; los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. Hay LOD geométrico de actores y árboles; no hay streaming. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
+Campaña breve jugable con lógica completa y tres desenlaces, todavía no certificada en navegador ni con calidad AAA. Las mallas son estilizadas/procedurales, no modelos Blender de alta fidelidad. El lago no dispone de física acuática, ocho edificios tienen interiores básicos, los espejos comparten una cámara trasera y en modo Rendimiento usan una aproximación del cielo. No existe reflejo óptico individual. No hay combate, navegación global, suspensión multicuerpo real ni simulación de hambre o sed. Los NPC usan planificación A* local y rutinas meteorológicas; la fauna conserva rutas y evasión local. Los dos NPC tienen una conversación cada uno. Las ventanas interiores son decorativas y las lámparas no proyectan luces dinámicas. La geometría estática se carga de una vez en un VBO, pero se dibuja por sectores visibles; la vegetación baja tiene recorte por distancia. Hay LOD geométrico de actores y árboles; no hay streaming. No se ha medido FPS. Consulta `QA.md` antes de declarar la versión lista para producción.
 
 ## Mundo abierto — v0.4.0
 
