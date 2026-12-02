@@ -1,3 +1,19 @@
+# AFTERLIGHT-404 — RC52 acceptance (candidate)
+
+## Verified previous release
+RC50: main 84e0af4f0979516591e624ab585c2cdbd04a5371. GitHub run 46966752955 completed Quality, Chromium and Pages deployment: 238/238 tests, 30/30 native MP3 playback checks, 15/15 regional render comparisons. No claim of physical listening or GPU acceptance.
+
+## RC51–52 changes
+- Fifteen optional authored site records, inspectable on foot using H, HUD or R3; save compatibility via existing story IDs and journal.
+- Fifteen marker plaques and distinct rear-wall exhibits in eight interiors; no new collision footprints.
+- Seven new sky shader phenomena (12 total) and seven corresponding frequency profiles, no new wildlife threat behavior or campaign gates. Visual effects are stylized sky illusions.
+- Isolated execution of actual world/story/anomaly functions verified all 15 inspections, one-time records and restoration, all 12 anomalies, unique tints and exact attenuation at 60/81 m. JS function-body syntax checked for edited runtime files (not a full Node suite).
+- New automated tests cover environmental inspection and anomaly behavior. Existing UI regression extended with journal/save check. Native visual acceptance now renders 7 additional enabled/disabled comparisons with pixel differences and screenshots.
+- Full Node suite and actual Chromium, screenshots and Pages deployment pending CI. No claim that proposed RC53–56, new map areas, additional songs or chapters XI–XIV exist.
+- Existing physics, routes, saves, 10-chapter campaign, 3 endings, 30-track radio and original soundtrack preserved.
+
+## Prior report
+
 # AFTERLIGHT-404 — RC50 Ghost Frequencies acceptance report (candidate)
 
 - RC48 Pages: successful run 46954622994. RC49 PR #5: Quality and Chromium successful in 46954945485; merged as e41126fd0c6864c4a3409451cbeb083fb3648487. RC49 Pages push not yet independently verified.

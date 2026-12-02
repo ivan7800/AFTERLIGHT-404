@@ -21,6 +21,16 @@ test('decision UI: resume, wrong channel, correct channel, journal, ending and p
  $('importFile').files=[{size:5,text:async()=> 'oops'}];await $('importFile').onchange();assert.match($('backupStatus').textContent,/JSON/);assert.equal(JSON.parse(storage.get(key)).state.fuel,44);
  // Expanded route is a genuine selectable branch, with consistent HUD, map and journal.
  const expedition=newState();expedition.stage=3;expedition.campaign.progress=2;Object.assign(expedition,place('shelter'));storage.set(key,JSON.stringify({version:1,state:expedition}));$('resume').click();$('touchAction').click();assert.equal(window.__afterlight.mode,'decision');assert.equal($('decisionOptions').childNodes.length,4);assert.match($('decisionOptions').childNodes[3].textContent,/Investigar más allá/);$('decisionOptions').childNodes[3].click();assert.equal(window.__afterlight.mode,'play');assert.equal(window.__afterlight.state.campaign.frontier,0);frame(performance.now());assert.match($('distance').textContent,/7\/10/);$('mapBtn').click();assert.match($('mapProgress').textContent,/6\/10 capítulos/);$('mapBack').click();$('inventoryBtn').click();assert.ok($('journal').childNodes.some(e=>e.textContent.includes('no cerrar todavía')));$('inventoryBack').click();$('pauseBtn').click();$('exitBtn').click();assert.equal(JSON.parse(storage.get(key)).state.campaign.frontier,0);
+ // Optional environmental inspection uses the same journal and save pipeline.
+ const visitor=newState();visitor.stage=1;Object.assign(visitor,place('violet'));visitor.onFoot=true;visitor.parked={x:newState().x,z:newState().z,yaw:0};storage.set(key,JSON.stringify({version:1,state:visitor}));
+ // Use the known safe initial motorcycle spawn; the visitor is at the authored site marker.
+ $('resume').click();assert.equal(window.__afterlight.mode,'play');frame(performance.now());
+ assert.equal($('environmentBtn').hidden,false);$('environmentBtn').click();
+ assert.ok(window.__afterlight.state.story.includes('env-violet'));frame(performance.now());
+ assert.equal($('environmentBtn').hidden,true);
+ $('inventoryBtn').click();assert.equal($('environmentProgress').textContent,'Memorias del valle: 1/15');assert.ok($('journal').childNodes.some(e=>e.textContent.includes('El mapa del regreso')));
+ $('inventoryBack').click();$('pauseBtn').click();$('exitBtn').click();
+ assert.ok(JSON.parse(storage.get(key)).state.story.includes('env-violet'));
  // A valid but blocked position must not resume after cancellation.
  const bad=newState();bad.onFoot=true;bad.parked={x:bad.x,z:bad.z,yaw:bad.yaw};storage.set(key,JSON.stringify({version:1,state:bad}));$('resume').click();assert.equal(window.__afterlight.mode,'recovery');$('recoveryCancel').click();assert.equal(window.__afterlight.mode,'menu');assert.equal(JSON.parse(storage.get(key)).state.onFoot,true);
  }

@@ -14,7 +14,7 @@ export const anomalies=Object.freeze([
  phenomenon('dead-frequency',575,12,5,[.39,.93,.79],'La emisora muerta: bandas luminosas repiten una frecuencia sin ninguna antena visible.',3),
  phenomenon('procession',755,-14,6,[.64,.55,.92],'La procesión: cinco columnas estrechas y oscuras se recortan contra una luz violeta, como una fila que no avanza.',3),
  phenomenon('folded-sky',1130,16,7,[.84,.54,.73],'La carretera repetida: tres arcos iguales ocupan el mismo horizonte. La perspectiva no cambia como debería.',4),
- phenomenon('upward-rain',1360,-13,8,[.46,.78,.92],'La lluvia inversa: trazos de luz suben dentro de una cortina suspendida, incluso cuando no llueve.',5),
+ phenomenon('upward-rain',1360,-13,8,[.46,.78,.92],'La lluvia inversa: trazos de luz parecen suspendidos boca arriba en una cortina inmóvil, incluso cuando no llueve.',5),
  phenomenon('black-horizon',2020,13,9,[.75,.71,.58],'El horizonte negro: una franja oscura corta el cielo y borra por un instante el color de la montaña.',5)
 ]);
 const eligible=(s,a)=>s.stage+(s.campaign?.progress||0)>=a.chapter;
