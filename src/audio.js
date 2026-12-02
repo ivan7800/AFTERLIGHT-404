@@ -8,7 +8,7 @@ import {clamp,surfaceAt} from './sim.js';
 export function audioTargets(s,volume,playing){
  const v=s.onFoot?s.walkSpeed:Math.abs(s.speed),vol=playing?clamp(volume/100,0,1):0;
  const weather=climate(s.elapsed),covered=acousticRoom(s)? .28:1;const rough=surfaceAt(s.x,s.z).rough,load=s.throttle||0;
- return {fundamental:Math.max(15,s.rpm/60),motor:vol*(!s.onFoot&&s.rpm>100?.045+load*.065:0),cutoff:160+s.rpm*.13+load*280,wind:vol*(clamp(v/25,0,1)**1.5*.16+weather.wind*.025)*covered,windCutoff:(350+v*65)*(covered<1?.55:1),road:s.onFoot?0:vol*clamp(v/12,0,1)*rough*.9,roadCutoff:170+v*22,impact:vol*s.impact*.14,rain:vol*weather.rain*.095*covered};
+ return {fundamental:Math.max(15,s.rpm/60),motor:vol*(!s.onFoot&&s.rpm>100?.045+load*.065:0),cutoff:160+s.rpm*.13+load*280,wind:vol*(clamp(v/25,0,1)**1.5*.16+weather.wind*.025)*covered,windCutoff:(350+v*65)*(covered<1?.55:1),road:s.onFoot?0:vol*clamp(v/12,0,1)*rough*.9,roadCutoff:170+v*22,impact:vol*s.impact*.14,rain:vol*weather.rain*.095*covered,rainCutoff:covered<1?650:1100};
 }
 export function createAudio(){
  const ctx=new AudioContext(), master=ctx.createGain();master.gain.value=.65;master.connect(ctx.destination);
@@ -29,5 +29,5 @@ export function createAudio(){
  function cue(kind,volume){if(ctx.state!=='running'||!(volume>0)||ctx.currentTime-lastCue<.09)return;lastCue=ctx.currentTime;effects.gain.setValueAtTime(clamp(volume/100,0,1),ctx.currentTime);pulse(interactionProfile(kind),volume);}
  return {resume:()=>ctx.resume(),reset:()=>tracker.reset(),cue,update(s,volume,playing,musicVolume=0){const active=playing&&volume>0&&ctx.state==='running';effects.gain.setValueAtTime(active?clamp(volume/100,0,1):0,ctx.currentTime);
  if(tracker.update(s,active)){const room=rooms.find(r=>Math.abs(s.x-r.x)<r.w/2-.13&&Math.abs(s.z-r.z)<r.d/2-.13),material=room?(['village','shelter','rail'].includes(room.id)?'wood':'stone'):null;pulse(footstepProfile(surfaceAt(s.x,s.z).grip,material,climate(s.elapsed).rain,s.walkSpeed),volume);}
-const a=audioTargets(s,volume,playing),t=ctx.currentTime;spatial.update(spatialTargets(s,volume,active),t);music.update(musicTargets(s,musicVolume,playing&&ctx.state==='running'),t);const set=(p,v,tau=.08)=>p.setTargetAtTime(v,t,tau);set(osc.frequency,a.fundamental);set(harm.frequency,a.fundamental*2);set(low.frequency,a.cutoff);set(motor.gain,a.motor);set(wind.gain,a.wind);set(windFilter.frequency,a.windCutoff);set(road.gain,a.road);set(roadFilter.frequency,a.roadCutoff);set(impact.gain,a.impact,.04);set(rain.gain,a.rain);}};
+const a=audioTargets(s,volume,playing),t=ctx.currentTime;spatial.update(spatialTargets(s,volume,active),t);music.update(musicTargets(s,musicVolume,playing&&ctx.state==='running'),t);const set=(p,v,tau=.08)=>p.setTargetAtTime(v,t,tau);set(osc.frequency,a.fundamental);set(harm.frequency,a.fundamental*2);set(low.frequency,a.cutoff);set(motor.gain,a.motor);set(wind.gain,a.wind);set(windFilter.frequency,a.windCutoff);set(road.gain,a.road);set(roadFilter.frequency,a.roadCutoff);set(impact.gain,a.impact,.04);set(rain.gain,a.rain);set(rainFilter.frequency,a.rainCutoff,.20);}};
 }

@@ -34,7 +34,7 @@ vec3 shadeSurface(vec3 n,vec3 v,vec3 l,vec3 base,float metallic,float rough,floa
  if(!cockpit&&lampOn>.5){vec3 delta=pos-lampOrigin;float dist=length(delta);vec3 ld=normalize(delta);float beam=smoothstep(.88,.985,dot(ld,lampDir))*max(0.,1.-dist/65.);c+=base*(1.-metallic*.7)*vec3(1.,.85,.61)*beam*beam*max(0.,dot(n,-ld))*(.4+night*1.6);}
  c+=emission;
  c=linearSrgb(c/(1.+.16*c));
- if(!cockpit){float fog=1.-exp(-length(pos-eye)*(.00115+fogAmount*.005+rain*.0015));vec3 fc=mix(vec3(.54,.51,.66),vec3(.24,.33,.52),dusk);fc=mix(fc,vec3(.055,.085,.16),night);c=mix(c,fc,clamp(fog,0.,.96));}
+ // Atmosphere is applied once by render.js after material composition.
  return clamp(c,0.,1.);
 }
 vec3 shadePBR(vec3 n,vec3 v,vec3 l,vec2 uv){

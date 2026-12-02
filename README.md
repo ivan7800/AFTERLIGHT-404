@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.46 · Candidata de publicación**
+**v1.0.0-rc.47 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC47 — Refinamiento de cockpit, atmósfera e interiores (candidata)
+
+- Materiales de cuero y tejido diferenciados, microtextura de poros, refuerzos de muñeca, pliegues, correa y fijaciones del depósito. Cockpit de 63.056 triángulos, dentro de una envolvente acotada; sin cambios de pivotes ni de física.
+- Corrección de niebla duplicada en shadeSurface: composición atmosférica única en render.js, también en materiales PBR exteriores.
+- Detalles de paneles de avisos en los ocho interiores; no son nuevas pistas legibles ni modifican colisiones. Halo estacionario con borde antialias y eco secundario; sin nuevas modulaciones temporales. Lluvia con filtro interpolado al entrar/salir de refugios; no cambia el grafo musical.
+- QA local: 38/38 pruebas seleccionadas (34 regresiones de 9 archivos de main y 4 nuevas), sobre runtime RC45 publicado reconstruido con los cambios RC46/47. Los cinco módulos modificados de esta fase y las pruebas contrastados por hash. Tres programas GLES compilados y enlazados en Mesa llvmpipe; sintaxis JS del runtime correcta. Se ejercitan los tres finales en ambas rutas y el acceso a pie a interiores de la frontera mediante simulación con doble WebGL; no es una partida manual ni prueba de GPU real.
+- Chromium local sigue bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR. No hay FPS medidos ni aceptación visual. CI completo y despliegue pendientes. No se declara 1.0 estable; faltan acabado artístico, animaciones, evaluación de audio, recorrido integral y rendimiento.
 
 ## RC46 — Atmósfera, vegetación y detalle visual (candidata, no estable)
 
