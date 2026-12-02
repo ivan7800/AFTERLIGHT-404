@@ -163,6 +163,51 @@ const matmul=(a,b)=>{let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;
 function view(eye,f,r,u){return new Float32Array([r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,eye),-dot(u,eye),dot(f,eye),1]);}
 function proj(aspect){let t=1/Math.tan(.55),n=.045,f=1800;return new Float32Array([t/aspect,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]);}
 function groundColor(x,z){const d=distRoad(x,z);let v=.5+.3*Math.sin(x*.09+z*.06)+.2*Math.cos(z*.17-x*.03);let col=blend(rgb('405b49'),rgb('818259'),clamp(v,0,1));if(d<8)col=blend(rgb('817059'),col,clamp((d-5)/3,0,1));if(d>11&&d<75&&z<310&&z>-110&&Math.sin(z*.035+x*.07)>.05)col=blend(col,rgb('75619b'),.52);const alpine=clamp((z-1850)/135,0,1),rock=blend(rgb('656c6e'),rgb('bdc1bb'),clamp(v,0,1));col=blend(col,rock,alpine*clamp((d-6)/20,0,1));return col;}
+// Deterministic silhouettes: no calls to the world RNG and no collision changes.
+export function sculptPine(m,x,y,z,h,r,variant,far=false){
+ const key=variant+x*.017+z*.013,style=Math.abs(Math.floor(variant))%3;
+ const phase=key*2.399,leanX=Math.cos(phase)*r*.15,leanZ=Math.sin(phase)*r*.15;
+ const center=t=>V(x+leanX*t*t,y+h*t,z+leanZ*t*t);
+ const bark=tag(rgb('5c453a'),46);
+ m.tube(center(0),center(.84),.19,.055,bark,far?5:8);
+ if(!far)for(let k=0;k<2;k++){
+  const t=.23+k*.23,a=phase+k*2.4,p=center(t),len=r*(.66-k*.12);
+  m.tube(p,add(p,V(Math.cos(a)*len,h*.055,Math.sin(a)*len)),.073,.018,bark,5);
+ }
+ const n=far?6:8;
+ for(let j=0;j<5;j++){
+  const t=.15+j*.15,base=center(t),top=center(Math.min(1,t+.32));
+  const rr=r*(1-j*.16)*(style===1?.83:1);
+  const c=blend(rgb(z>=1230?'24443d':'193e35'),rgb(z>=1230?'52695a':'59764c'),.22+.35*(.5+.5*Math.sin(key+j*2.7)));
+  const rim=k=>{
+   const a=phase+j*.91+k*2*Math.PI/n;
+   const wave=.78+.15*Math.sin(a*3+key)+.07*Math.cos(a*5-j);
+   return add(base,V(Math.cos(a)*rr*wave,h*.025*Math.sin(a*3+j),Math.sin(a)*rr*wave));
+  };
+  for(let k=0;k<n;k++){
+   const p=rim(k),q=rim((k+1)%n),shade=.82+.17*Math.sin(k*1.7+j+key);
+   if(far){m.tri(p,q,top,mul(c,shade));m.tri(p,base,q,mul(c,.66));}
+   else{
+    const mid=add(center(t+.115),V((p[0]+q[0]-2*base[0])*.28,0,(p[2]+q[2]-2*base[2])*.28));
+    m.tri(p,q,mid,mul(c,shade*.83));m.tri(p,mid,top,mul(c,shade));m.tri(mid,q,top,mul(c,1.08));
+    if(j<4)m.tri(p,base,q,mul(c,.65));
+   }
+  }
+ }
+}
+export function sculptRock(m,x,y,z,r,alpine=false){
+ const n=8,seed=x*.037+z*.029,col=alpine?rgb('999f9c'):rgb('747078');
+ const point=(k,t,scale)=>{
+  const a=k*2*Math.PI/n+seed,ir=.82+.18*Math.sin(a*3+seed);
+  return V(x+Math.cos(a)*r*scale*ir,y+r*t,z+Math.sin(a)*r*scale*ir*.78);
+ };
+ const top=V(x+r*.08*Math.sin(seed),y+r*(alpine?.98:.78),z+r*.09*Math.cos(seed));
+ for(let k=0;k<n;k++){
+  const a=point(k,-.15,.62),b=point(k+1,-.15,.62),c=point(k+1,.30,1),d=point(k,.30,1),e=point(k,.62,.56),f=point(k+1,.62,.56);
+  const shade=.77+.24*(.5+.5*Math.sin(k*2.3+seed));
+  m.quad(a,b,c,d,tag(mul(col,shade*.83),47));m.quad(d,c,f,e,tag(mul(col,shade),47));m.tri(e,f,top,tag(mul(col,shade*1.12),47));
+ }
+}
 function world(){seed=31283;const m=new Mesh(),obs=[],lodRanges=[];
  const lod=(start,x,z,level)=>{if(m.a.length>start)lodRanges.push({start,end:m.a.length,x,z,level});};
  m.minor=(x,z,draw)=>{const start=m.a.length;draw();lod(start,x,z,'near');};const normal=(x,z)=>norm(V(height(x-1,z)-height(x+1,z),2,height(x,z-1)-height(x,z+1)));// A road-aligned terrain grid keeps the visible road on the same height field.
@@ -188,13 +233,7 @@ for(let layer=0;layer<3;layer++)for(let x=-1456;x<1456;x+=28)for(let j=0;j<10;j+
 m.material=0;
 // lake occupies terrain depression
 m.material=7; m.quad(V(lake.minX,lake.y,lake.minZ),V(lake.maxX,lake.y,lake.minZ),V(lake.maxX,lake.y,lake.maxZ),V(lake.minX,lake.y,lake.maxZ),rgb('426a8a'));m.material=3;
-for(let i=0;i<1190;i++){let z=-135+rand()*1350,x=(rand()-.5)*810,d=distRoad(x,z),y=height(x,z);if(d<10||accessDistance(x,z)<4||y<2||d<22&&z<315||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<18)||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46))continue;y=visualY(x,z)-.06;let h=5+rand()*12,r=h*(.17+rand()*.07),start=m.a.length;m.tube(V(x,y,z),V(x,y+h*.76,z),.19,.07,tag(rgb('5c453a'),46),8);for(let k=0;k<2;k++){const a=i*2.399+k*2.4,by=y+h*(.19+k*.26),len=r*(.53-k*.065);m.tube(V(x,by,z),V(x+Math.cos(a)*len,by+h*.07,z+Math.sin(a)*len),.077,.018,tag(rgb('614a37'),46),5);}for(let j=0;j<5;j++){let sy=y+h*(.12+j*.145),rr=r*(1-j*.16),c=blend(rgb('183d38'),rgb('537657'),(.5+.5*Math.sin(i*12.7+j*3.1))*.65);let rot=(i*2.399+j*.83)%6.283;for(let k=0;k<8;k++){let a=rot+k*Math.PI/4,b=rot+(k+1)*Math.PI/4;let wave=.82+.18*Math.sin(k*2.7+j);let p=V(x+Math.cos(a)*rr*wave,sy+h*.07*Math.sin(k*3.1),z+Math.sin(a)*rr*wave),q=V(x+Math.cos(b)*rr*(.82+.18*Math.sin((k+1)*2.7+j)),sy+h*.07*Math.sin((k+1)*3.1),z+Math.sin(b)*rr*(.82+.18*Math.sin((k+1)*2.7+j)));let tip=V(x,sy+h*.43,z),mid=V(x+(p[0]+q[0]-2*x)*.28,sy+h*.13,z+(p[2]+q[2]-2*z)*.28);m.tri(p,q,mid,mul(c,.68+.13*(k%3)));m.tri(p,mid,tip,c);m.tri(mid,q,tip,mul(c,1.08));
- if(j<4){let a0=add(p,V((p[0]-x)*.10,-h*.035,(p[2]-z)*.10)),b0=add(q,V((q[0]-x)*.09,-h*.025,(q[2]-z)*.09));m.tri(a0,b0,mid,mul(c,.72));}
- }}lod(start,x,z,'near');
- // A distant pine retains the trunk and all five canopy tiers without branch microgeometry.
- const farStart=m.a.length;m.tube(V(x,y,z),V(x,y+h*.76,z),.19,.07,tag(rgb('5c453a'),46),5);
- for(let j=0;j<5;j++){const sy=y+h*(.12+j*.145),rr=r*(1-j*.16),c=blend(rgb('183d38'),rgb('537657'),(.5+.5*Math.sin(i*12.7+j*3.1))*.65),rot=(i*2.399+j*.83)%6.283;
- for(let k=0;k<6;k++){const a=rot+k*Math.PI/3,b=rot+(k+1)*Math.PI/3,p=V(x+Math.cos(a)*rr*.91,sy,z+Math.sin(a)*rr*.91),q=V(x+Math.cos(b)*rr*.91,sy,z+Math.sin(b)*rr*.91);m.tri(p,q,V(x,sy+h*.43,z),c);m.tri(p,V(x,sy+h*.06,z),q,mul(c,.72));}}
+for(let i=0;i<1190;i++){let z=-135+rand()*1350,x=(rand()-.5)*810,d=distRoad(x,z),y=height(x,z);if(d<10||accessDistance(x,z)<4||y<2||d<22&&z<315||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<18)||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46))continue;y=visualY(x,z)-.06;let h=5+rand()*12,r=h*(.17+rand()*.07),start=m.a.length;sculptPine(m,x,y,z,h,r,i,false);lod(start,x,z,'near');const farStart=m.a.length;sculptPine(m,x,y,z,h,r,i,true);
  lod(farStart,x,z,'far');obs.push({x,z,r:.45});}
 const detailStart=m.a.length;m.material=18;
 // lavender rows near first route; individual low-poly stems and clustered blossoms
@@ -216,7 +255,7 @@ for(let z=-120;z<305;z+=.85)for(const side of [-1,1])for(let row=0;row<5;row++){
  if(row>0&&vr()>.25){let tip=V(x+dx*h*.55,y+h+.22,zz+dz*h*.55),p=V(x+dx*h*.45,y+h*.68,zz+dz*h*.45),q=V(x+dx*h*.49,y+h+.05,zz+dz*h*.49),purple=blend(rgb('655097'),rgb('b88ad6'),vr());m.tri(add(q,V(-dz*.08,0,dx*.08)),add(q,V(dz*.08,0,-dx*.08)),tip,purple);m.tri(add(p,V(-dx*.06,0,-dz*.06)),add(p,V(dx*.06,0,dz*.06)),tip,purple);}}
 }
 const detailEnd=m.a.length;
-m.material=0;for(let i=0;i<250;i++){let z=-125+rand()*1350,x=roadX(z)+(rand()<.5?-1:1)*(7+rand()*90),y=height(x,z);if(y<2||accessDistance(x,z)<4||distRoad(x,z)<9||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46)||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;y=visualY(x,z);let r=.25+rand()*1.7;m.ellipsoid(V(x,y+r*.25,z),V(r,r*.6,r*.8),tag(rgb('747078'),47),8,4);if(r>.8)obs.push({x,z,r:r*.75});}
+m.material=0;for(let i=0;i<250;i++){let z=-125+rand()*1350,x=roadX(z)+(rand()<.5?-1:1)*(7+rand()*90),y=height(x,z);if(y<2||accessDistance(x,z)<4||distRoad(x,z)<9||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46)||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;y=visualY(x,z);let r=.25+rand()*1.7;sculptRock(m,x,y,z,r);if(r>.8)obs.push({x,z,r:r*.75});}
 function foundation(x,z,w,d){let bottom=height(x,z);for(let dx of [-w/2,0,w/2])for(let dz of [-d/2,0,d/2])bottom=Math.min(bottom,height(x+dx,z+dz));return bottom-1;}
 function house(x,z,w,d,h,col){const y=height(x,z),bottom=foundation(x,z,w,d),room=rooms.find(r=>Math.abs(r.x-x)<.01&&Math.abs(r.z-z)<.01);const style=room?.id||'village';const body=tag(col,style==='shelter'?44:41),foundationCol=tag(rgb('817968'),40);
  if(room){const interior=interiorProfile(style);m.box(x,y-.22,z,w,.24,d,foundationCol);for(let i=0;i<Math.floor(w/.55);i++){let xx=x-w/2+.275+i*.55;m.box(xx,y+.023,z,.535,.025,d-.25,tag(rgb(interior.floor[i%4]),interior.material));}for(const wall of roomWalls(room)){m.box(wall.x,bottom,wall.z,wall.w,y+h-bottom,wall.d,body);}m.box(x,y+2.35,z-d/2,1.8,h-2.35,.25,body);m.box(x,y+h-.08,z,w-.25,.07,d-.25,tag(rgb('514b45'),44));const furniture=roomFurniture(room);for(const f of furniture){m.box(f.x,y+.02,f.z,f.w,f.h,f.d,tag(rgb(interior.body),interior.material===40?43:44));m.box(f.x,y+f.h+.02,f.z,f.w+.04,.12,f.d+.04,tag(rgb(interior.top),interior.material===40?43:44));}roomDetails(m,room,y,furniture);furnishInterior(m,room,y,furniture);m.box(x,y+2.63,z-d/2-.19,1.4,.16,.05,tag(rgb('e3af67'),9));obs.push({x,z,r:Math.hypot(w,d)/2+.2,room:room.id});}
@@ -281,11 +320,7 @@ for(const [cx,cz] of [[-280,1340],[225,1400],[-310,1540],[200,1660],[-250,1770]]
  const x=cx+(groveRandom()-.5)*100,z=cz+(groveRandom()-.5)*90,h=6+groveRandom()*8,r=h*.22;
  if(distRoad(x,z)<13||accessDistance(x,z)<5||sites.some(p=>Math.hypot(p.x-x,p.z-z)<55))continue;
  const y=visualY(x,z)-.06,start=m.a.length;
- m.tube(V(x,y,z),V(x,y+h*.76,z),.19,.07,tag(rgb('5c453a'),46),8);
- for(let j=0;j<5;j++){const sy=y+h*(.12+j*.145),rr=r*(1-j*.16);m.tube(V(x,sy,z),V(x,sy+h*.43,z),rr,.02,rgb(j%2?'345448':'3e6251'),8);}
- lod(start,x,z,'near');const farStart=m.a.length;
- m.tube(V(x,y,z),V(x,y+h*.76,z),.19,.07,tag(rgb('5c453a'),46),5);
- for(let j=0;j<5;j++){const sy=y+h*(.12+j*.145),rr=r*(1-j*.16);m.tube(V(x,sy,z),V(x,sy+h*.43,z),rr,.02,rgb(j%2?'345448':'3e6251'),5);}
+ sculptPine(m,x,y,z,h,r,i,false);lod(start,x,z,'near');const farStart=m.a.length;sculptPine(m,x,y,z,h,r,i,true);
  lod(farStart,x,z,'far');obs.push({x,z,r:.45});
 }
 // Alpine scree clusters are authored by location, with their own deterministic stream.
@@ -293,7 +328,7 @@ m.material=0;const screeRandom=visualRandom(84047);
 for(const [cx,cz] of [[-220,1930],[230,1980],[-250,2100],[315,2260],[-180,2350]])for(let i=0;i<20;i++){
  const x=cx+(screeRandom()-.5)*95,z=cz+(screeRandom()-.5)*80,r=.5+screeRandom()*2.2;
  if(distRoad(x,z)<13||accessDistance(x,z)<5||sites.some(p=>Math.hypot(p.x-x,p.z-z)<55))continue;
- const y=visualY(x,z);m.ellipsoid(V(x,y+r*.25,z),V(r,r*.8,r*.73),tag(rgb(i%3?'a7aaa3':'777e7d'),47),9,5);if(r>.8)obs.push({x,z,r:r*.75});
+ const y=visualY(x,z);sculptRock(m,x,y,z,r,true);if(r>.8)obs.push({x,z,r:r*.75});
 }
 return {m,obs,detailStart,detailEnd,lodRanges};}
 export function cockpit(){
