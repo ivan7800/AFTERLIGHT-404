@@ -21,7 +21,7 @@ test('Ines navigates around a blocking proxy rather than skipping her destinatio
  assert.ok(arrived,JSON.stringify({start,goal,x:a.x,z:a.z,target:a.target}));
 });
 test('conversation interrupts and resumes routine, encounter persists without transient path',()=>{
- const s=newState(),a=s.life.find(a=>a.id==='ines');s.life=[a];Object.assign(s,{onFoot:true,x:a.x-2,z:a.z,parked:{x:a.x-15,z:a.z,yaw:0}});updateLife(s,.05);assert.equal(a.mode,'talk');assert.ok(interact(s).ok);assert.ok(s.met.includes('ines'));const target=a.target;s.x-=20;for(let i=0;i<20;i++)updateLife(s,.05);assert.equal(a.mode,'patrol');assert.equal(a.target,target);assert.deepEqual(validateSave({version:1,state:s}).met,['ines']);
+ const s=newState(),a=s.life.find(a=>a.id==='ines');s.life=[a];Object.assign(s,{onFoot:true,x:a.x-2,z:a.z,parked:{x:a.x-15,z:a.z,yaw:0}});updateLife(s,.05);assert.equal(a.mode,'talk');assert.ok(interact(s).ok);assert.ok(s.met.includes('ines'));const target=a.target;s.x-=30;for(let i=0;i<30;i++)updateLife(s,.05);assert.equal(a.mode,'patrol');assert.equal(a.target,target);assert.deepEqual(validateSave({version:1,state:s}).met,['ines']);
 });
 test('blocked NPC waits, keeps her destination and resumes when the obstacle clears',()=>{
  const s=newState(),a=s.life.find(a=>a.id==='ines'),goal=actors.find(a=>a.id==='ines').points[1];s.life=[a];const obs=[{x:goal[0],z:goal[1],r:1.2}],start=[a.x,a.z];

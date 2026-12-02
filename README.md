@@ -1,8 +1,17 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.32 · Candidata de publicación**
+**v1.0.0-rc.33 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC33 — Percepción y conversación contextual (fase 27B)
+
+- Inés y Tomás disponen de percepción local con campo visual, alcance diferenciado, reducción por lluvia, niebla y noche, y comprobación de visibilidad mediante segmentos sobre colisiones peatonales. La detección sonora se aproxima mediante velocidad y RPM de la moto y velocidad de marcha. No se simula propagación acústica ni visibilidad tridimensional.
+- Estado temporal de alerta y orientación hacia el jugador cuando lo detectan; conversación solo a pie y sin obstáculos interpuestos. El HUD y la interacción emplean las mismas colisiones del mundo. Se conserva la navegación A* de RC32 y el destino al retomar la rutina.
+- Gestos esqueléticos de brazos para vigilancia, resguardo, descanso y alerta, suavizados y subordinados a locomoción y conversación. Se preserva el primer diálogo original, con nuevas respuestas posteriores según meteorología, repetidor y desenlace. Encuentros y campaña compatibles con el esquema de guardado v1.
+- QA local: 57/57 pruebas seleccionadas de percepción, navegación, rig, vida, campaña, simulación y exploración; seis pruebas nuevas. La prueba de rig que bloqueó RC32 (153/154 pruebas en Quality, Chromium correcto, despliegue omitido en 46836356824) ahora sitúa al jugador a pie durante la conversación. La prueba de reanudación considera el nuevo estado de alerta. Se recuperó la prueba de campaña exacta de main antes de repetir la selección. Los ocho blobs modificados/nuevos coinciden con los probados.
+- Diagnóstico del mapa: 4.800 iteraciones de 0,05 s en cuatro estados meteorológicos/horarios fijos mediante tools/check-npc-world.mjs y doble WebGL; 24.000 comprobaciones de posiciones de cinco actores sobre los 1.340 proxies reales sin colisión. Ambos NPC conservan su patrulla, descanso y vigilancia. Sintaxis JS, build de 36 módulos y tres shaders GLES en Mesa llvmpipe correctos. No se realizaron nuevas capturas ni pruebas manuales de animación.
+- RC31 publicado correctamente. RC33 pendiente de suite completa de CI (160 pruebas esperadas), smoke Chromium y Pages. No se relajan las condiciones de publicación. Pendiente: percepción 3D, navegación global e interior, posiciones de NPC persistentes, fauna más variada, fidelidad artística, audio y pruebas físicas de rendimiento.
 
 ## RC32 — Navegación local y rutinas de supervivientes (fase 27A)
 
