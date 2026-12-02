@@ -4,7 +4,7 @@ from threading import Thread
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os, subprocess, sys, time
+import os, subprocess, sys, time, re
 from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 
@@ -60,9 +60,17 @@ with TemporaryDirectory() as tmp:
                 return result;
               };
             """)
-            errors, failed = [], []
+            errors, failed, cancelled_media = [], [], []
+            def request_failed(req):
+                # Switching the audio element's src cancels an outstanding native MP3 request.
+                # Ignore only intentional local media aborts, never HTTP errors or other resources.
+                local_mp3 = re.fullmatch(rf'http://127\.0\.0\.1:{server.server_port}/AFTERLIGHT-404/src/radio-assets/[a-z0-9-]+\.mp3', req.url)
+                if local_mp3 and req.resource_type == 'media' and req.failure == 'net::ERR_ABORTED':
+                    cancelled_media.append(req.url)
+                else:
+                    failed.append(f'{req.url}: {req.failure}')
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.on('requestfailed', lambda req: failed.append(f'{req.url}: {req.failure}'))
+            page.on('requestfailed', request_failed)
             page.on('response', lambda res: failed.append(f'{res.status}: {res.url}') if res.status >=400 and not res.url.endswith('favicon.ico') else None)
             page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' and 'favicon.ico' not in msg.text and '404 (File not found)' not in msg.text else None)
             page.goto(f'http://127.0.0.1:{server.server_port}/AFTERLIGHT-404/', timeout=45000)
@@ -150,6 +158,7 @@ with TemporaryDirectory() as tmp:
             page.locator('#recoveryConfirm').click()
             wait_until(page, "window.__afterlight.mode === 'play' && window.__afterlight.state.z === -35")
             assert page.evaluate("document.querySelector('#scene').getContext('webgl2').getError()") == 0
+            print(f'Expected native MP3 request cancellations: {len(cancelled_media)}', flush=True)
             assert not errors, errors
             assert not [f for f in failed if not f.endswith('favicon.ico')], failed
             evidence = Path(os.environ.get("AFTERLIGHT_QA_OUTPUT", str(root / "qa-visual")))
