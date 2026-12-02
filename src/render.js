@@ -272,6 +272,21 @@ for(const [center,span,palette] of [
   m.blade(V(x-dz*w,y-.05,zz+dx*w),V(x+dz*w,y-.05,zz-dx*w),V(x+dx*h*.45,y+h,zz+dz*h*.45),col);
  }
 }
+// Northern low scrub pockets: visual-only, outside travel and site access corridors.
+const northScrub=visualRandom(49031);
+for(const [center,span] of [[1510,90],[1630,100],[1690,95],[1800,80]]){
+ for(let i=0;i<180;i++){
+  const zz=center+(northScrub()-.5)*span,side=northScrub()<.5?-1:1;
+  const offset=11+northScrub()*28,x=roadX(zz)+side*offset*Math.hypot(1,roadSlope(zz));
+  if(distRoad(x,zz)<10||accessDistance(x,zz)<7||height(x,zz)<2||sites.some(p=>Math.hypot(p.x-x,p.z-zz)<55)||landmarks.some(p=>Math.hypot(p.x-x,p.z-zz)<22))continue;
+  const y=visualY(x,zz),h=.23+northScrub()*.44,r=.16+northScrub()*.27;
+  const col=blend(rgb('354b37'),rgb('778365'),northScrub()*.65);
+  for(let k=0;k<5;k++){
+   const a=k*2.399+northScrub()*.4,dx=Math.cos(a),dz=Math.sin(a);
+   m.blade(V(x-dz*r*.22,y-.04,zz+dx*r*.22),V(x+dz*r*.22,y-.04,zz-dx*r*.22),V(x+dx*r,y+h*(.62+northScrub()*.38),zz+dz*r),col);
+  }
+ }
+}
 const detailEnd=m.a.length;
 m.material=0;for(let i=0;i<250;i++){let z=-125+rand()*1350,x=roadX(z)+(rand()<.5?-1:1)*(7+rand()*90),y=height(x,z);if(y<2||accessDistance(x,z)<4||distRoad(x,z)<9||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46)||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;y=visualY(x,z);let r=.25+rand()*1.7;sculptRock(m,x,y,z,r);if(r>.8)obs.push({x,z,r:r*.75});}
 function foundation(x,z,w,d){let bottom=height(x,z);for(let dx of [-w/2,0,w/2])for(let dz of [-d/2,0,d/2])bottom=Math.min(bottom,height(x+dx,z+dz));return bottom-1;}
@@ -350,7 +365,7 @@ for(const [cx,cz] of [[-220,1930],[230,1980],[-250,2100],[315,2260],[-180,2350]]
 }
 return {m,obs,detailStart,detailEnd,lodRanges};}
 export function cockpit(){
- const m=new Mesh(),metal=tag(rgb('8594a2'),16),dark=tag(rgb('232830'),6),rubber=tag(rgb('141a20'),6),chrome=tag(rgb('c2cbd0'),4),glove=tag(rgb('b9b2a1'),14),seam=tag(rgb('797b73'),14),coat=tag(rgb('9a672b'),14),cuff=tag(rgb('d2a353'),14),paint=tag(rgb('263f51'),15),ink=tag(rgb('e5e2ce'),9);
+ const m=new Mesh(),metal=tag(rgb('8594a2'),16),dark=tag(rgb('232830'),6),rubber=tag(rgb('141a20'),6),chrome=tag(rgb('c2cbd0'),4),glove=tag(rgb('41494c'),14),seam=tag(rgb('333a3c'),14),coat=tag(rgb('9a672b'),14),cuff=tag(rgb('d2a353'),14),paint=tag(rgb('263f51'),15),ink=tag(rgb('e5e2ce'),9);
  // Sculpted fuel tank, centre stripe, cap and steering head.
  m.ellipsoid(V(0,-.87,-1.34),V(.40,.40,.73),paint,48,28);
  m.ellipsoid(V(0,-.52,-1.52),V(.105,.024,.12),dark,32,12);m.ellipsoid(V(0,-.498,-1.52),V(.085,.012,.097),metal,32,12);m.box(0,-.487,-1.52,.045,.009,.018,dark);
@@ -393,19 +408,19 @@ export function cockpit(){
   // Opposable thumb follows the inside of the grip; stitched wrist and dorsal panels.
   const thumb=[P(.69,-.30,-.99),P(.625,-.31,-1.025),P(.609,-.338,-1.075),P(.64,-.346,-1.111)];sweep(m,thumb,[.039,.035,.030,.021],glove,20);m.ellipsoid(thumb.at(-1),V(.021,.025,.021),glove,16,10);
   curvedTube(m,[P(.70,-.218,-1.013),P(.75,-.206,-1.025),P(.80,-.23,-1.001)],.003,seam);
-  m.ellipsoid(P(.762,-.212,-1.044),V(.069,.010,.042),tag(rgb('8f9388'),14),28,12);
+  m.ellipsoid(P(.762,-.212,-1.044),V(.069,.010,.042),tag(rgb('535d5f'),14),28,12);
   for(let j=0;j<6;j++){const x=.704+j*.021;m.tube(P(x,-.201,-1.046),P(x+.010,-.201,-1.051),.0025,.0025,ink,6);}
   // Shallow protective knuckle pads and wrist stitching; no change to hand pivots.
   for(let j=0;j<4;j++){
    const x=.655+j*.054;
-   m.ellipsoid(P(x,-.190,-1.092),V(.019,.007,.022),tag(rgb('676b64'),14),12,8);
+   m.ellipsoid(P(x,-.190,-1.092),V(.019,.007,.022),tag(rgb('30383a'),14),12,8);
   }
   for(let j=0;j<5;j++){
    const x=.815+j*.013;
    m.tube(P(x,-.299,-.943),P(x+.006,-.301,-.932),.0017,.0017,seam,5);
   }
   // Leather reinforcement at the wrist, a low-profile strap and textile creases.
-  m.ellipsoid(P(.805,-.285,-.978),V(.047,.014,.028),tag(rgb('78796e'),14),16,10);
+  m.ellipsoid(P(.805,-.285,-.978),V(.047,.014,.028),tag(rgb('41494b'),14),16,10);
   for(let k=0;k<3;k++){
    const x=.855+k*.035,yy=-.300-k*.019,zz=-.907+k*.049;
    m.tube(P(x-.020,yy,zz),P(x+.022,yy-.008,zz+.010),.004,.003,tag(rgb('825c31'),14),8);
