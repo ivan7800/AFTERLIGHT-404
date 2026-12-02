@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.43
+
+Base: main 9e75cfc. Validación local parcial sobre la copia RC42.
+
+## RC43 — Niebla inmóvil y velo de la cordillera (fase 32B)
+
+- Dos fenómenos nuevos de emplazamiento fijo, desde el capítulo VI: niebla verdosa en el ramal de la cantera (z=1600, 10 m de desplazamiento lateral de roadX) y velo vertical de luz pálida en la cordillera (z=2240, mismo desplazamiento). Cinco anomalías en total, con tres estilos de shader: halo, bruma localizada y velo luminoso. Se mantienen los radios, el registro persistente y la desactivación en epílogo de RC42.
+- La bruma usa una aproximación cromática dependiente de la distancia de los fragmentos y la proximidad a la anomalía, junto con un banco en el cielo. El velo es una forma angular luminosa en el shader del cielo, anclada a una dirección calculada desde un punto elevado del mundo. No son niebla volumétrica real ni fuentes de luz físicas. Sin parpadeos, cambios de cámara ni nuevas alteraciones de controles.
+- Los animales cercanos a las dos nuevas anomalías pueden huir de su centro (18 m para la bruma, 24 m para el velo) cuando el fenómeno está activo cerca del jugador. Se reutilizan la memoria de amenaza, las rutas de escape y las colisiones existentes; la amenaza directa del jugador tiene prioridad. No se altera el comportamiento de los NPC ni de los tres halos anteriores. No se añade ninguna condición a los finales.
+- QA local: 63/63 pruebas en selección de regresión, tres nuevas pruebas de estilo, progresión, persistencia y reacción de fauna. Dos ensayos de 400 pasos de 0,05 s con nueve actores y colisiones del mapa generado (7.200 comprobaciones de posiciones, sin penetraciones detectadas). Se ha comprobado la reacción del zorro de la cantera y el ciervo de la cordillera. Los seis archivos funcionales nuevos/modificados coinciden por hash con los probados. Sintaxis JS, build de 43 módulos y tres shaders GLES en Mesa llvmpipe correctos. Cuatro capturas nativas comparativas sin errores GL; se añade un modo PHENOMENA_ONLY al trazador actual. No se ha ejecutado localmente toda la suite ni una partida manual.
+- RC42 superó Quality inicialmente, pero Chromium agotó el tiempo de espera del audio de pasos. La repetición de los trabajos fallidos en 46867570611 superó Quality, Chromium y Pages sin cambiar el código ni relajar las pruebas. No se conoce la causa exacta del primer timeout. RC43 pendiente de suite completa (215 pruebas previstas), Chromium y Pages.
+- Pendiente: sonido espacial y banda sonora, niebla volumétrica y luz física, apariciones más elaboradas, pulido artístico, equilibrio de campaña y rendimiento en hardware real.
+
+Reproducción: node --test tests/{anomalies,anomaly-ecosystem,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py; PHENOMENA_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-phenomena; python tools/replay-render.py /tmp/afterlight-phenomena. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.42
 
 Base: main 32d31ff. Validación local parcial sobre artefacto Pages RC41 y regresiones verificadas por hash.

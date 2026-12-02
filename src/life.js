@@ -1,3 +1,4 @@
+import {anomalyAt,anomalyThreat} from './anomalies.js';
 import {witnessStory} from './story.js';
 import {wildlifeProfiles,animalThreat,animalRoutine,escapeVector} from './wildlife.js';
 import {npcPerception,taskGesture,repeatDialogue} from './perception.js';
@@ -20,10 +21,10 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function advance(a,def){if(a.target===def.points.length-1)a.direction=-1;else if(a.target===0)a.direction=1;a.target+=a.direction;}
 const turnToward=(from,to,max)=>from+clamp(Math.atan2(Math.sin(to-from),Math.cos(to-from)),-max,max);
 export function updateLife(s,dt,obs=[]){
- if(!Array.isArray(s.life))s.life=newLife();if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);const c=climate(s.elapsed);
+ if(!Array.isArray(s.life))s.life=newLife();if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);const c=climate(s.elapsed),activeAnomaly=anomalyAt(s);
  for(const a of s.life){const def=actors.find(d=>d.id===a.id);if(!def)continue;const d=distance(s,a),isNpc=def.kind==='npc',kind=isNpc?'human':def.kind;
-  const animal=isNpc?null:wildlifeProfiles[kind],threat=!isNpc&&animalThreat(kind,a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls));
-  a.panic=threat?animal.panic:Math.max(0,(a.panic||0)-dt);if(threat){a.threatX=s.x;a.threatZ=s.z;}
+  const animal=isNpc?null:wildlifeProfiles[kind],playerThreat=!isNpc&&animalThreat(kind,a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)),threat=playerThreat?s:!isNpc?anomalyThreat(a,activeAnomaly):null;
+  a.panic=threat?animal.panic:Math.max(0,(a.panic||0)-dt);if(threat){a.threatX=threat.x;a.threatZ=threat.z;}
   const fright=!isNpc&&a.panic>0;
   const routine=isNpc?npcRoutine(a.id,c):animalRoutine(kind,c,s.elapsed,a.id);
   const sense=isNpc?npcPerception(a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)):null;
