@@ -13,5 +13,8 @@ export const rooms=[
  room('sunken',14,13,9,7,4.2,[['note',1.8,1.3,'Registro de llamadas','Las voces archivadas repiten lo que saben. Para distinguirlas, pregunta algo que no puedan recordar: MAÑANA.']]),
  room('tunnel',14,17,9,17,4.0,[['note',1.8,6.6,'Libro de circulación','La vía segura se identifica por una señal fija. La luz que parpadea imita las señales del convoy. Selecciona la señal FIJA.']]),
  room('zero',14,13,10,8,4.5,[['note',1.8,1.3,'Protocolo de frecuencia cero','La portadora de la montaña es el eco. El canal humano no está numerado: selecciona SILENCIO y espera una respuesta nueva.']]),
- room('horizon',14,13,9,7,4.2,[['note',1.8,1.3,'Testamento del horizonte','No destruyas el archivo solo porque imita a los muertos. Las pruebas reunidas permiten separar los recuerdos de la entidad y confiar el canal a testigos vivos.']])
+ room('horizon',14,13,9,7,4.2,[['note',1.8,1.3,'Testamento del horizonte','No destruyas el archivo solo porque imita a los muertos. Las pruebas reunidas permiten separar los recuerdos de la entidad y confiar el canal a testigos vivos.']]),
+ room('dam',14,13,10,8,4,[['note',0,2,'Parte de las compuertas','El nivel del agua no varió durante el apagón. Aun así, los instrumentos registraron una segunda corriente bajo las calles.']]),
+ room('motel',11,0,10,9,6,[['note',0,2,'Registro del motel','Habitación 12: una llave devuelta por alguien que nunca se alojó aquí. Dejaron instrucciones para no abrir si llama su propia voz.']]),
+ room('camp-north',14,7,8,7,4,[['note',0,2,'Diario de la expedición','Queda suficiente combustible para regresar. Mara y Vera recomiendan contrastar los registros con los testigos antes de transmitirlos.']])
 ];

@@ -11,7 +11,9 @@ export const routes=Object.freeze([
  branch('highland','Camino de la cantera',1260,1810,-185),
  branch('alpine','Travesía de las Agujas',1890,2390,185),
  branch('flood','Circuito del embalse',2440,2830,-135),
- branch('black','Ruta del horizonte',2870,3270,140)
+ branch('black','Ruta del horizonte',2870,3270,140),
+ branch('dam-east','Camino de los canales',2490,2690,112),
+ branch('plateau-west','Senda de los testigos',2875,3075,-112)
 ]);
 export function routeX(r,z){const t=Math.max(0,Math.min(1,(z-r.start)/(r.end-r.start)));return roadX(z)+r.offset*Math.sin(Math.PI*t)**2;}
 export function routeSlope(r,z){const t=(z-r.start)/(r.end-r.start);return roadSlope(z)+(t>0&&t<1?r.offset*Math.PI*Math.sin(2*Math.PI*t)/(r.end-r.start):0);}
