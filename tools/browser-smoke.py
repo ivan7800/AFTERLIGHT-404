@@ -28,10 +28,25 @@ with TemporaryDirectory() as tmp:
             # Count successful native one-shot starts, not just JS cue requests.
             page.add_init_script("""
               window.__afterlightAudioEvents = 0;
+              window.__afterlightFootsteps = 0;
+              window.__afterlightStereoPanners = 0;
+              window.__afterlightAudioContexts = [];
+              const nativeResume = AudioContext.prototype.resume;
+              AudioContext.prototype.resume = function (...args) {
+                if (!window.__afterlightAudioContexts.includes(this)) window.__afterlightAudioContexts.push(this);
+                return nativeResume.apply(this, args);
+              };
+              const nativePan = AudioContext.prototype.createStereoPanner;
+              AudioContext.prototype.createStereoPanner = function (...args) {
+                const node = nativePan.apply(this, args);
+                window.__afterlightStereoPanners++;
+                return node;
+              };
               const nativeStart = AudioBufferSourceNode.prototype.start;
               AudioBufferSourceNode.prototype.start = function (...args) {
                 const result = nativeStart.apply(this, args);
                 if (args.length === 3 && args[2] > 0 && args[2] < .25) window.__afterlightAudioEvents++;
+                if (args.length === 3 && [.075,.105,.115,.13,.145].some(d => Math.abs(args[2]-d)<1e-6)) window.__afterlightFootsteps++;
                 return result;
               };
             """)
@@ -71,10 +86,15 @@ with TemporaryDirectory() as tmp:
             wait_until(page, 'window.__afterlight.state.footCamera === true')
             page.keyboard.press('c')
             wait_until(page, 'window.__afterlight.state.footCamera === false')
-            before_steps = page.evaluate('window.__afterlightAudioEvents')
+            wait_until(page, "window.__afterlightStereoPanners === 3 && window.__afterlightAudioContexts.some(c=>c.state==='running')", timeout=30000)
+            before_steps = page.evaluate('window.__afterlightFootsteps')
+            origin = page.evaluate("({x:window.__afterlight.state.x,z:window.__afterlight.state.z})")
             page.keyboard.down('w')
             try:
-                wait_until(page, f'window.__afterlightAudioEvents > {before_steps}', timeout=30000)
+                wait_until(page, f'window.__afterlightFootsteps > {before_steps} && Math.hypot(window.__afterlight.state.x-({origin["x"]}),window.__afterlight.state.z-({origin["z"]})) > .70', timeout=90000)
+            except TimeoutError:
+                print("Footstep diagnostics:",page.evaluate("""() => { const s=window.__afterlight.state; return {mode:window.__afterlight.mode,x:s.x,z:s.z,elapsed:s.elapsed,walkSpeed:s.walkSpeed,walkPhase:s.walkPhase,footsteps:window.__afterlightFootsteps,events:window.__afterlightAudioEvents,contexts:window.__afterlightAudioContexts.map(c=>c.state),panners:window.__afterlightStereoPanners}; }"""),flush=True)
+                raise
             finally:
                 page.keyboard.up('w')
             page.locator('#mountBtn').click()
@@ -96,7 +116,7 @@ with TemporaryDirectory() as tmp:
             assert not errors, errors
             assert not [f for f in failed if not f.endswith('favicon.ico')], failed
             browser.close()
-            print('Browser smoke: Pages subpath, WebGL2, menu, movement, mount, native footstep audio, persistence, map, inventory, recovery, backup OK')
+            print('Browser smoke: Pages subpath, WebGL2, menu, movement, mount, native footstep audio and three stereo panners, persistence, map, inventory, recovery, backup OK')
     finally:
         server.shutdown()
         server.server_close()

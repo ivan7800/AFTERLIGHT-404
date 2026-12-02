@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.44
+
+Base remota: main 36d74ce. Validación local parcial sobre RC42 con módulos de simulación RC43 verificados por hash.
+
+## RC44 — Sonido ambiental posicional (fase 33A)
+
+- Cuatro focos sonoros ambientales fijos (lago, estación de bombeo, apartadero y repetidor), ruido de movimiento de la fauna según especie y velocidad, e interferencia de radio diferenciada por estilo de anomalía. Tres canales persistentes seleccionan la fuente ambiental y animal dominante y la anomalía activa; volumen dependiente de distancia, orientación estéreo relativa al jugador y transiciones suavizadas. Se reutiliza el generador de ruido original; sin descargas, muestras externas, voces grabadas ni banda sonora todavía.
+- Los interiores atenúan lluvia y viento y filtran el viento; la interferencia y otras fuentes tienen menor intensidad bajo techo. Pausa, silencio y ausencia de fuentes ponen a cero los objetivos de mezcla. Salida mono alternativa si el navegador no ofrece StereoPannerNode. No es aún audio binaural HRTF, reverberación geométrica ni oclusión por rayos.
+- QA local: 65/65 pruebas (cuatro nuevas, 56 regresiones originales y cinco de audio-feedback, verificadas contra los hashes de main). Validación de orientación, atenuación, fuentes y especies, condiciones de campaña, interiores, pausa, silencio, tres canales y alternativa mono; también pasos, montaje, colisiones y motor. Se partió del artefacto publicado RC42 y se reconstruyeron anomalies.js y life.js de RC43 con hashes exactos; el renderizador local sigue siendo RC42, por lo que las comprobaciones gráficas RC43/44 corresponden a CI, no a esta selección. Sintaxis JS y build estático de 44 módulos superados en esa copia. Los tres archivos de audio/pruebas publicados coinciden con los hashes locales.
+- RC43 superó Quality en 46869299295, pero volvió a fallar el smoke de Chromium por tiempo de espera del audio de pasos; Pages quedó bloqueado. RC44 mantiene el despliegue condicionado a Quality y Chromium. Se refuerza el smoke: cuenta sonidos de pasos nativos por duración específica (no cualquier efecto), exige desplazamiento real y tres panners nativos, comprueba AudioContext en ejecución, amplía el margen de pasos a 90 s bajo SwiftShader y registra diagnósticos al fallar. Chromium local bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR; no se ha confirmado la causa del fallo previo ni que estos cambios lo resuelvan. Suite completa prevista: 219 pruebas.
+- Pendiente: escuchar y equilibrar la mezcla en navegador/hardware real, banda sonora original adaptativa, acústica 3D avanzada, voces, pulido visual y campaña completa.
+
+Reproducción: node --test tests/{spatial-audio,audio,audio-feedback,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.43
 
 Base: main 9e75cfc. Validación local parcial sobre la copia RC42.
