@@ -83,9 +83,10 @@ ${PBR_GLSL}
 ${BIKE_GLSL}
 ${WORLD_GLSL}
 ${REGIONAL_GLSL}
+vec3 applyAtmosphere(vec3 surface){if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);surface=mix(surface,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));surface=mix(surface,anomalyTint*(.45+.35*(1.-night)),haze);}else surface=mix(surface,surface*.55+anomalyTint*.45,field*.58);}return surface;}
 void main(){vec3 n=normalize(normal),v=normalize(eye-pos),l=normalize(sun);if(dot(n,v)<0.)n=-n;
-if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
-if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
+if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(cockpit?surface:regionalGrade(applyAtmosphere(surface)),1.);return;}
+if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(cockpit?surface:regionalGrade(applyAtmosphere(surface)),1.);return;}
 float diff=max(0.,dot(n,l)),top=max(0.,n.y),spec=max(0.,dot(n,normalize(l+v)));vec3 base=color;
 float coarse=noise(pos.xz*.72),fine=mix(noise(pos.xz*11.),.5,smoothstep(.04,.20,length(fwidth(pos.xz))));float rough=.45;
 if(material==1){
@@ -102,11 +103,11 @@ if(material==1){
  row=mix(row,.52,smoothstep(.22,.9,length(fwidth(pos.xz))));
  base=mix(base,mix(vec3(.29,.34,.23),vec3(.49,.34,.66),row),field*(.48+.19*patches)*(1.-rock));rough=.85;
 }
-if(material==2){float z=pos.z;float center=56.*sin(z/155.)+25.*sin(z/67.)+12.*sin(z/33.);float slope=56./155.*cos(z/155.)+25./67.*cos(z/67.)+12./33.*cos(z/33.);float off=abs(pos.x-center)/sqrt(1.+slope*slope);float track=1.-smoothstep(.20,.80,abs(off-1.7)+.13*(coarse-.5));float rut=noise(vec2(pos.x*3.,pos.z*.24));base*=.75+.24*coarse+.20*fine+.10*rut-.25*track;rough=.92;}
+if(material==2){float z=pos.z;float center=56.*sin(z/155.)+25.*sin(z/67.)+12.*sin(z/33.);float slope=56./155.*cos(z/155.)+25./67.*cos(z/67.)+12./33.*cos(z/33.);float off=abs(pos.x-center)/sqrt(1.+slope*slope);float track=1.-smoothstep(.20,.80,abs(off-1.7)+.13*(coarse-.5));float rut=noise(vec2(pos.x*3.,pos.z*.24));float erosion=smoothstep(.48,.78,noise(vec2(pos.x*1.7,z*.31)));float verge=smoothstep(3.1,4.7,off);base*=.75+.24*coarse+.20*fine+.10*rut-.25*track-.10*erosion;base=mix(base,base*vec3(.86,.91,.76),verge*.55);rough=.92;}
 if(material==3){base*=.77+.30*noise(pos.xz*2.+pos.y*.8)+.13*coarse;rough=.85;}
 if(material==17){float stratum=noise(vec2(pos.x*.025+pos.y*.065,pos.z*.04));base*=.73+.40*stratum+.10*coarse;rough=.95;}
 if(material==18){base*=.89+.15*noise(pos.xz*3.+pos.y);rough=.92;}
-if(material==19){base*=.83+.18*coarse+.16*fine;rough=.91;}
+if(material==19){float gravel=smoothstep(.50,.80,noise(pos.xz*4.2));float erosion=noise(pos.xz*.19);base*=.79+.18*coarse+.16*fine+.10*gravel-.09*erosion;rough=.91;}
 if(material==46){base*=.82+.27*noise(vec2(pos.x*8.+pos.z*8.,pos.y*.8));rough=.87;}
 if(material==47){base*=.78+.38*noise(pos.xz*1.8+pos.y*.7);rough=.93;}
 // Architectural surface shaders: world-aligned masonry, plaster, roof tiles, metal and timber.
@@ -149,7 +150,7 @@ if(cockpit)c=max(c,base*.22);
 
 // Gentle filmic shoulder, preserving dark detail without a separate postprocess.
 c=max(c,vec3(0.));c=c/(1.+.16*c);c=pow(c,vec3(.94));
-vec3 finalColor=mix(c,natural,naturalMix);if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);finalColor=mix(finalColor,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));finalColor=mix(finalColor,anomalyTint*(.45+.35*(1.-night)),haze);}else finalColor=mix(finalColor,finalColor*.55+anomalyTint*.45,field*.58);}outColor=vec4(cockpit||material==5?clamp(finalColor,0.,1.):regionalGrade(finalColor),1.);}`;
+vec3 finalColor=mix(c,natural,naturalMix);finalColor=applyAtmosphere(finalColor);outColor=vec4(cockpit||material==5?clamp(finalColor,0.,1.):regionalGrade(finalColor),1.);}`;
 export const SHADOWF=`#version 300 es
 precision highp float;out vec4 outColor;void main(){outColor=vec4(0.);}`;
 export const SKYV=`#version 300 es
@@ -253,6 +254,23 @@ for(let z=-120;z<305;z+=.85)for(const side of [-1,1])for(let row=0;row<5;row++){
  let h=.24+vr()*.32,w=.10+vr()*.10,col=blend(rgb('3c5939'),rgb('8d9a64'),vr()*.8);
  for(let k=0;k<3;k++){let a=vr()*6.283,dx=Math.sin(a),dz=Math.cos(a);m.tri(V(x-dz*w,y-.07,zz+dx*w),V(x+dz*w,y-.07,zz-dx*w),V(x+dx*h*.45,y+h,zz+dz*h*.45),col);
  if(row>0&&vr()>.25){let tip=V(x+dx*h*.55,y+h+.22,zz+dz*h*.55),p=V(x+dx*h*.45,y+h*.68,zz+dz*h*.45),q=V(x+dx*h*.49,y+h+.05,zz+dz*h*.49),purple=blend(rgb('655097'),rgb('b88ad6'),vr());m.tri(add(q,V(-dz*.08,0,dx*.08)),add(q,V(dz*.08,0,-dx*.08)),tip,purple);m.tri(add(p,V(-dx*.06,0,-dz*.06)),add(p,V(dx*.06,0,dz*.06)),tip,purple);}}
+}
+// Authored regional verge pockets: independent random stream, no new collision proxies.
+const regionalVergeRandom=visualRandom(35047);
+for(const [center,span,palette] of [
+ [410,62,['526b47','9caa78']],[735,70,['52654a','a3a17a']],
+ [1005,85,['465b40','7a8a65']],[1420,85,['3e5440','7e8864']],
+ [1735,65,['485b44','899171']],[2080,65,['6b7772','afb4aa']]
+])for(let i=0;i<180;i++){
+ const zz=center+(regionalVergeRandom()-.5)*span,side=regionalVergeRandom()<.5?-1:1;
+ const off=9+regionalVergeRandom()*12,x=roadX(zz)+side*off*Math.hypot(1,roadSlope(zz));
+ if(distRoad(x,zz)<8||accessDistance(x,zz)<5||height(x,zz)<2||sites.some(p=>Math.hypot(p.x-x,p.z-zz)<40)||landmarks.some(p=>Math.hypot(p.x-x,p.z-zz)<18))continue;
+ const y=visualY(x,zz),h=(.14+regionalVergeRandom()*.26)*(zz>1850?.66:1),w=.07+regionalVergeRandom()*.05;
+ const col=blend(rgb(palette[0]),rgb(palette[1]),regionalVergeRandom()*.8);
+ for(let k=0;k<3;k++){
+  const angle=regionalVergeRandom()*Math.PI*2,dx=Math.sin(angle),dz=Math.cos(angle);
+  m.blade(V(x-dz*w,y-.05,zz+dx*w),V(x+dz*w,y-.05,zz-dx*w),V(x+dx*h*.45,y+h,zz+dz*h*.45),col);
+ }
 }
 const detailEnd=m.a.length;
 m.material=0;for(let i=0;i<250;i++){let z=-125+rand()*1350,x=roadX(z)+(rand()<.5?-1:1)*(7+rand()*90),y=height(x,z);if(y<2||accessDistance(x,z)<4||distRoad(x,z)<9||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46)||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;y=visualY(x,z);let r=.25+rand()*1.7;sculptRock(m,x,y,z,r);if(r>.8)obs.push({x,z,r:r*.75});}
@@ -371,6 +389,15 @@ export function cockpit(){
   curvedTube(m,[P(.70,-.218,-1.013),P(.75,-.206,-1.025),P(.80,-.23,-1.001)],.003,seam);
   m.ellipsoid(P(.762,-.212,-1.044),V(.069,.010,.042),tag(rgb('8f9388'),14),28,12);
   for(let j=0;j<6;j++){const x=.704+j*.021;m.tube(P(x,-.201,-1.046),P(x+.010,-.201,-1.051),.0025,.0025,ink,6);}
+  // Shallow protective knuckle pads and wrist stitching; no change to hand pivots.
+  for(let j=0;j<4;j++){
+   const x=.655+j*.054;
+   m.ellipsoid(P(x,-.190,-1.092),V(.019,.007,.022),tag(rgb('676b64'),14),12,8);
+  }
+  for(let j=0;j<5;j++){
+   const x=.815+j*.013;
+   m.tube(P(x,-.299,-.943),P(x+.006,-.301,-.932),.0017,.0017,seam,5);
+  }
   m.box(side*.85,-.294,-.941,.058,.013,.035,dark);
   for(let i=handStart+9;i<m.a.length;i+=10)m.a[i]+=20;
  }

@@ -1,6 +1,15 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.45
+# QA — AFTERLIGHT-404 v1.0.0-rc.46
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC46 — Atmósfera, vegetación y detalle visual (candidata, no estable)
+
+- Niebla direccional y dependiente de la elevación visual, iluminación de nubes según lluvia, reflejos coherentes con el cielo nocturno y tratamiento cromático de las cinco regiones con transiciones suaves.
+- Materiales PBR exteriores y mundo comparten la función atmosférica; se mantiene el tratamiento independiente del cockpit y el espejo.
+- Pinos deterministas con perfiles irregulares, modelos cercanos y lejanos, rocas facetadas y seis grupos de vegetación baja en arcenes regionales. Se conservan las posiciones y los proxies de colisión, así como el RNG del mapa.
+- Desgaste visual de caminos de tierra y grava, protecciones de nudillos y costuras adicionales de guantes.
+- Validación local parcial sobre el artefacto Pages RC45: render.js y las cuatro pruebas nuevas coinciden por hash con la rama. 4/4 pruebas nuevas, sintaxis de todos los módulos de runtime y compilación/enlace de tres programas GLES en Mesa llvmpipe superados. No se ha ejecutado la suite completa localmente; Chromium local bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR. No hay nuevas capturas ni FPS medidos.
+- RC45: ejecución 46876222039, quality, browser y deploy correctos. RC46 requiere CI, comprobación del despliegue y aceptación visual/manual; no es una versión 1.0 estable.
 
 ## RC45 — Banda sonora original adaptativa (fase 33B)
 
