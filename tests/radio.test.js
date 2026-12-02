@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tracks} from '../src/radio-catalog.js';
 import {stations,radioSettings,pickTrack,radioLevel,createRadio} from '../src/radio.js';
-test('radio catalogue has four nonempty stations, attribution and safe unique asset IDs',()=>{
- assert.equal(tracks.length,30);assert.equal(new Set(tracks.map(t=>t.id)).size,tracks.length);
+test('radio catalogue has six nonempty stations, attribution and safe unique asset IDs',()=>{
+ assert.equal(tracks.length,60);assert.equal(new Set(tracks.map(t=>t.id)).size,tracks.length);
  for(const t of tracks){assert.match(t.id,/^[a-z0-9-]+$/);assert.equal(t.license,'CC BY 4.0');assert.ok(t.artist&&t.source.startsWith('https://')&&t.download.endsWith('.mp3'));}
- for(const s of stations.filter(s=>s.id!=='signal'))assert.equal(tracks.filter(t=>t.station===s.id).length,s.id==='desert'?6:8);
+ for(const s of stations.filter(s=>s.id!=='signal'))assert.equal(tracks.filter(t=>t.station===s.id).length,10);
 });
 test('shuffle excludes last track, soundtrack station has no MP3 and preference migration is bounded',()=>{
  for(const s of stations.filter(s=>s.id!=='signal')){const a=pickTrack(s.id,null,()=>0);assert.notEqual(pickTrack(s.id,a.id,()=>0).id,a.id);}

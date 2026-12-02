@@ -1,3 +1,16 @@
+## RC53 — The Lost Tapes (candidate)
+
+- 60 catalogued licensed recordings, six musical FM stations with ten tracks each and the existing original score station. Midnight Blues includes blues, acoustic guitar and jazz; Electric Dreams features electronic road rhythms rather than claiming authentic 1980s recordings. All 30 earlier recordings preserved. New links sourced from Audionautix official genre/download pages; retrieval and native playback pending CI.
+- Eight cassette discoveries in existing interiors (J / HUD / R3 on foot), four optional broadcast transcripts tied to progression and road locations, persistent journal and tape progress. Optional local Spanish device speech for bulletins and manual tape listening; no remote TTS, no guaranteed voice availability or human-recorded dialogue. Transcripts remain readable.
+- Keep existing physics, campaign, save format and original adaptive score. RC51–52 fixes retain strict spatial checks with floating tolerance and allow slower software WebGL initialization. Full QA and publication pending.
+
+## RC51–52 — The Forgotten World / Things Beyond the Road (candidate)
+
+- 15 authored optional site inspections, one per existing location. H / HUD / R3 on foot, stationary within 8 m, chapter gated, one-time journal entry and save persistence through existing story IDs. Existing campaign, endings and radio story beats unchanged.
+- Distinct wall exhibits in eight interiors and inspection plates on 15 existing marker posts; no new floor obstacles or collision footprints.
+- Seven new localized sky phenomena (styles 3–9), for twelve total, with individually tuned spatial sound. New effects are stylized sky shader illusions, not physical vehicles, NPCs or reversed precipitation. Existing wildlife threat behavior preserved; no new campaign gates.
+- Existing 30-track radio and all physics, routes, saves and controls preserved. New tests and native graphical acceptance pending CI. RC53–56, new map areas and extended campaign not yet implemented.
+
 ## RC50 — AFTERLIGHT FM: Ghost Frequencies (candidate)
 
 - Optional four recorded-music stations plus original adaptive soundtrack station; 30 catalogued CC BY 4.0 recordings by Shane Ivers, Scott Buckley and Jason Shaw (8/8/8/6 by station). Preferences, volume, non-repeating selection, keyboard B/V/N, right-stick gamepad station cycle, pause/dismount/story silence and anomaly signal attenuation and bounded radio static; end-of-track fade-out and next-track fade-in. Original score unchanged; external radio is muted by default.

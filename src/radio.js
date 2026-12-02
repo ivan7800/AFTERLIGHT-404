@@ -3,7 +3,9 @@ export const stations=Object.freeze([
  {id:'roadhouse',label:'87.9 · Roadhouse',style:'Blues y rock & roll'},
  {id:'southern',label:'92.4 · Southern Highway',style:'Blues sureño y folk rock'},
  {id:'purple',label:'96.6 · Purple Haze',style:'Psicodelia, garage y guitarras atmosféricas'},
+ {id:'midnight',label:'99.1 · Midnight Blues',style:'Blues, guitarra acústica y jazz nocturno'},
  {id:'desert',label:'101.3 · Desert Riders',style:'Rock oscuro y hard rock'},
+ {id:'electric',label:'103.5 · Electric Dreams',style:'Electrónica y ritmos de carretera'},
  {id:'signal',label:'104.7 · The Last Signal',style:'Banda sonora original adaptativa'}
 ]);
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));

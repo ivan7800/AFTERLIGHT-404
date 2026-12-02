@@ -75,6 +75,29 @@ export function roomDetails(m,r,y,furniture){
   m.box(xx,yy+.135,back-.141,.145,.018,.009,c(papers[j%2],41));
   for(let k=0;k<3;k++)m.box(xx-.015,yy+.035+k*.027,back-.143,.095-(k%2)*.025,.008,.007,shade);
  }
+ // Small, room-specific exhibits fixed to the back wall above the floor.
+ // These are decoration, not collectible mission items or collision bodies.
+ const exhibit={village:['a08a69','c7bca2'],fuel:['ab704b','7e9290'],shelter:['87745f','d6b88a'],pump:['617d80','b6a679'],quarry:['77746b','b8a797'],rail:['765c45','9ca1a1'],chapel:['8f8571','d0c3a5'],relay:['536c79','b7c8c9']}[id];
+ if(exhibit){
+  for(const sign of [-1,1]){
+   const xx=x+sign*w*.16, yy=y+2.28;
+   m.box(xx,yy,back-.11,.47,.32,.075,timber);
+   m.box(xx,yy+.035,back-.157,.39,.25,.018,c(exhibit[sign>0?1:0],41));
+   for(let j=0;j<3;j++)m.box(xx,yy+.065+j*.058,back-.17,.29-j*.04,.012,.008,shade);
+  }
+  if(id==='village'||id==='shelter'||id==='chapel'){
+   m.box(x,y+2.38,back-.14,.22,.21,.03,c('a58d63',44));
+   m.box(x,y+2.415,back-.16,.15,.14,.012,c('4d5b5e',45));
+  }else{
+   m.box(x,y+2.38,back-.14,.28,.18,.035,steel);
+   for(let j=0;j<3;j++)m.box(x-.08+j*.08,y+2.42,back-.17,.035,.035,.012,c(j===1?'be9b61':'547371',43));
+  }
+ }
+ // A wall-mounted compact cassette in each interior, within the clear aisle.
+ m.box(x,y+1.12,back-.10,.29,.19,.075,steel);
+ m.box(x,y+1.145,back-.153,.255,.145,.028,c('3d4442',44));
+ m.box(x,y+1.225,back-.171,.205,.048,.009,c('c5a77c',41));
+ for(const side of [-1,1])m.box(x+side*.065,y+1.17,back-.172,.052,.045,.009,c('9a9d8c',43));
  // Northern interiors have distinct functional equipment, fixed against the rear wall.
  if(id==='pump'){
   m.box(x,y+2.02,back-.28,2.4,.62,.20,steel);
