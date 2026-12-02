@@ -1,3 +1,35 @@
+# AFTERLIGHT-404 — FINAL-QA-REPORT (RC48, parcial)
+
+## Evidencias confirmadas
+
+- RC46: main 869e738b943ff87de6871bd621df2c5aafad1590; quality, browser y deploy correctos en [46940868693](https://github.com/ivan7800/AFTERLIGHT-404/actions/runs/46940868693).
+- RC47: PR #3, head 86ba64054d02517ace38e14735dab41b30093ca2; [46946595977](https://github.com/ivan7800/AFTERLIGHT-404/actions/runs/46946595977), 232/232 tests, 0 fallos (73,136 s de suite), sintaxis correcta, smoke Chromium real correcto. Deploy omitido en PR por diseño. Fusionada en main f94e44b7405b07ec10b47ba22dca5a5bfff2ce82. El push de fusión todavía no devolvía ejecución de CI al consultar.
+- RC48: modificación de rig f6970a03af9c6fef3174bf3be59198c7cc92be58; comprobación aislada en V8 de 800 poses finitas (5 actores, 2 perfiles de accesibilidad y 80 estados); no equivale a npm test completo. Dos nuevos tests de rig añadidos.
+
+## Comprobaciones pendientes y automatización añadida
+
+| Área | Estado |
+|---|---|
+| Calidad completa RC47 | Superada, 232/232 |
+| Chromium RC47 | Superada |
+| Pages RC46 | Desplegada según CI |
+| Pages RC47 | Pendiente comprobación del push |
+| 15 vistas regionales / perfiles RC48 | Prueba implementada; pendiente ejecución |
+| Métricas RC48 | 3 muestras sincronizadas por vista; pendiente ejecución |
+| Capturas PNG y reporte JSON | Artefacto afterlight-visual-qa previsto; pendiente ejecución |
+| Animación RC48 | 800 poses finitas en comprobación aislada; tests nuevos pendientes |
+| Aceptación artística y audio escuchado | Pendiente revisión humana |
+| FPS en GPU física, mando y partida continua completa | Pendiente hardware y partida manual |
+| 1.0 estable | No certificada |
+
+## Método visual
+
+El workflow browser-smoke ejecuta primero la prueba de juego existente, después un harness nativo con Chromium y WebGL2 real por software (SwiftShader), sobre el build estático servido bajo /AFTERLIGHT-404/. Captura cinco regiones en calidad baja/media/alta, comprueba error GL, variedad de píxeles y lotes visibles. Guarda tres duraciones de dibujo sincronizado y mediana; no mide FPS reales ni representa una GPU física. Añade captura de gameplay del smoke y archiva los PNG y report.json. El timeout del trabajo aumenta a 15 minutos para incluir estas comprobaciones; no se elimina ningún control anterior. Pages sigue condicionado a quality y browser.
+
+No se han modificado física, motor de renderizado, guardado, controles, mapa, campaña ni música original. La mejora de rig no añade estado persistente. El acceso git directo local sigue bloqueado por DNS; no se afirma haber ejecutado localmente la suite nueva ni haber revisado capturas aún no generadas.
+
+## Informe anterior (RC47)
+
 # AFTERLIGHT-404 — FINAL-QA-REPORT (RC47, parcial)
 
 Base main: 869e738b943ff87de6871bd621df2c5aafad1590.
