@@ -1,3 +1,10 @@
+## RC48 — Validación visual regional y animación de reposo (candidata)
+
+- RC46: Quality, Chromium y Pages superados en 46940868693. RC47: 232/232 pruebas, sintaxis y Chromium superados en la PR 46946595977; fusionada en main f94e44b. Despliegue de RC47 aún pendiente de verificar.
+- Animación sutil de cabeza en reposo de los personajes humanos; desactivada con reducción de movimiento. Comprobación aislada de 800 poses de los cinco tipos de rig con matrices finitas. Dos nuevas pruebas Node pendientes de CI.
+- Nuevo visual-acceptance.py obligatorio en el workflow de navegador: cinco regiones, tres perfiles gráficos, 15 poses de cockpit, verificación de píxeles no uniformes y errores GL, tres tiempos de dibujo sincronizado por pose, estadísticas de geometría y capturas PNG. Se archiva el informe JSON y captura de gameplay de browser-smoke. Los tiempos de SwiftShader no equivalen a FPS en hardware físico. Nuevas comprobaciones todavía no ejecutadas; pendiente CI.
+- Se preservan física, controles, mapa, campaña, guardados y banda sonora. No se certifica 1.0 ni aceptación estética sin revisar las capturas y probar hardware real.
+
 ## RC47 — Refinamiento de cockpit, atmósfera e interiores (candidata)
 
 - Materiales de cuero y tejido diferenciados, microtextura de poros, refuerzos de muñeca, pliegues, correa y fijaciones del depósito. Cockpit de 63.056 triángulos, dentro de una envolvente acotada; sin cambios de pivotes ni de física.
