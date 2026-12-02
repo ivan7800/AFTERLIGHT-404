@@ -1,3 +1,7 @@
+# AFTERLIGHT-404 — RC54 candidate
+
+RC52 corrected CI 46971572178 succeeded. RC53 Quality passed at 46972268993; browser and 60-track playback still pending at last check. RC54 stacked on RC53, not merged. Actual code adds flashlight, binocular FOV, JPEG album, field signal logs and camp, without changing collision or driving simulation. Four new tests and native browser photo and optics checks added; not yet executed in CI. Album local to browser, limited to 16; field records are not audio recordings. No stable 1.0 claim.
+
 # AFTERLIGHT-404 — RC52 acceptance (candidate)
 
 ## Verified previous release

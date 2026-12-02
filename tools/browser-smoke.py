@@ -127,6 +127,28 @@ with TemporaryDirectory() as tmp:
             print("Integrated radio UI: start, skip, tune and pause OK", flush=True)
             page.locator('#mountBtn').click()
             wait_until(page, 'window.__afterlight.state.onFoot')
+            page.keyboard.press('l')
+            assert page.evaluate('window.__afterlight.state.tools.flashlight')
+            page.keyboard.press('z')
+            assert page.evaluate('window.__afterlight.wanderer.binoculars')
+            page.keyboard.press('p')
+            wait_until(page, 'window.__afterlight.wanderer.photos === 1')
+            photo = page.evaluate("""async () => {
+                const entry=JSON.parse(localStorage.getItem('afterlight-404.album.v1'))[0];
+                const img=new Image();img.src=entry.image;await img.decode();
+                const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+                const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+                const pixels=ctx.getImageData(0,0,c.width,c.height).data,colors=new Set();
+                for(let i=0;i<pixels.length;i+=124)colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
+                return {width:img.width,colors:colors.size};
+            }""")
+            assert photo['width']==480 and photo['colors']>16, photo
+            page.locator('#inventoryBtn').click()
+            assert '1/16' in page.locator('#photoProgress').text_content()
+            assert page.locator('#photoList img').count()==1
+            page.locator('#inventoryBack').click()
+            assert not page.evaluate('window.__afterlight.wanderer.binoculars')
+            print("Wanderer UI: flashlight, binoculars and rendered JPEG album OK", flush=True)
             page.keyboard.press('c')
             wait_until(page, 'window.__afterlight.state.footCamera === true')
             page.keyboard.press('c')
