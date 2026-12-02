@@ -53,14 +53,18 @@ with TemporaryDirectory() as tmp:
                         Object.assign(s,{x:roadX(z),z,yaw:roadAngle(z),elapsed:0});
                         const opts={quality,motion:true,dayCycle:true};
                         renderer.draw(s,opts);gl.finish();
-                        const start=performance.now();
-                        renderer.draw(s,opts);gl.finish();
-                        const ms=performance.now()-start,stats=renderer.stats;
+                        const samples=[];
+                        for(let i=0;i<3;i++){
+                            const start=performance.now();
+                            renderer.draw(s,opts);gl.finish();
+                            samples.push(performance.now()-start);
+                        }
+                        const sorted=[...samples].sort((a,b)=>a-b),ms=sorted[1],stats=renderer.stats;
                         const pixels=new Uint8Array(canvas.width*canvas.height*4);
                         gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
                         const colors=new Set();
                         for(let i=0;i<pixels.length;i+=4*31) colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
-                        return {ms,stats,width:canvas.width,height:canvas.height,
+                        return {ms,samples,stats,width:canvas.width,height:canvas.height,
                             colors:colors.size,error:gl.getError(),png:canvas.toDataURL('image/png')};
                     }""", {"z": z, "quality": quality})
                     png = result.pop("png")
@@ -76,7 +80,7 @@ with TemporaryDirectory() as tmp:
                           stats["worldVertices"], "world indices;", result["colors"], "sampled colors", flush=True)
             assert not errors, errors
             report = {"environment": metadata, "cases": results,
-                      "method": "One warm-up and one synchronized WebGL draw per static pose; CPU+software GPU cost, not gameplay FPS or physical hardware acceptance."}
+                      "method": "One warm-up and three synchronized WebGL draws (median reported) per static pose; CPU+software GPU cost, not gameplay FPS or physical hardware acceptance."}
             (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             browser.close()
             print("Visual QA: 15/15 static regional/profile cases OK", flush=True)
