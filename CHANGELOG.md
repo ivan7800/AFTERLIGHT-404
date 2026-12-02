@@ -1,7 +1,7 @@
 ## RC50 — AFTERLIGHT FM: Ghost Frequencies (candidate)
 
-- Optional four recorded-music stations plus original adaptive soundtrack station; 11 individually documented CC BY 4.0 recordings by Shane Ivers and Scott Buckley. Preferences, volume, non-repeating selection, keyboard B/V/N, right-stick gamepad station cycle, pause/dismount/story silence and anomaly signal attenuation. Original score unchanged; external radio is muted by default.
-- Build-time download and digest manifest, native Chromium media decoding/playback gate and artifact reuse for Pages, no runtime third-party URLs. Source-only checkout requires `python tools/fetch-radio.py` before serving recordings. See MUSIC-CREDITS.md. Source links verified; actual MP3 retrieval and CI pending, no claim of audio quality or 30 tracks.
+- Optional four recorded-music stations plus original adaptive soundtrack station; 30 catalogued CC BY 4.0 recordings by Shane Ivers, Scott Buckley and Jason Shaw (8/8/8/6 by station). Preferences, volume, non-repeating selection, keyboard B/V/N, right-stick gamepad station cycle, pause/dismount/story silence and anomaly signal attenuation and bounded radio static; end-of-track fade-out and next-track fade-in. Original score unchanged; external radio is muted by default.
+- Build-time download and digest manifest, native Chromium media decoding/playback gate and artifact reuse for Pages, no runtime third-party URLs. Source-only checkout requires `python tools/fetch-radio.py` before serving recordings. See MUSIC-CREDITS.md. Source links verified; actual MP3 retrieval and CI pending, no claim of audio listening quality or successful file retrieval yet.
 
 ## RC49 — Pulido tras inspección visual (candidata)
 

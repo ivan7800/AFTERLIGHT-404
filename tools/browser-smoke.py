@@ -102,6 +102,21 @@ with TemporaryDirectory() as tmp:
             page.locator('#resume').click(timeout=60000)
             wait_until(page, "window.__afterlight.mode === 'play'")
             wait_until(page, "window.__afterlightOscillators >= 7 && window.__afterlightAudioContexts.some(c=>c.state==='running')", timeout=30000)
+            # Real radio UI in the full game, with licensed local files and no external connection.
+            page.locator('#radioBtn').click()
+            wait_until(page, "window.__afterlight.radio.playing && window.__afterlight.radio.time > .1", timeout=60000)
+            previous = page.evaluate("window.__afterlight.radio.track")
+            page.keyboard.press('n')
+            wait_until(page, "window.__afterlight.radio.playing", timeout=60000)
+            assert page.evaluate("window.__afterlight.radio.track") != previous
+            page.keyboard.press('v')
+            assert page.evaluate("window.__afterlight.radio.station") == 'southern'
+            page.locator('#pauseBtn').click()
+            assert not page.evaluate("window.__afterlight.radio.playing")
+            page.locator('#continueBtn').click()
+            page.locator('#radioBtn').click()
+            assert not page.evaluate("window.__afterlight.radio.enabled")
+            print("Integrated radio UI: start, skip, tune and pause OK", flush=True)
             page.locator('#mountBtn').click()
             wait_until(page, 'window.__afterlight.state.onFoot')
             page.keyboard.press('c')

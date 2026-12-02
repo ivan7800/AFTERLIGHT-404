@@ -11,7 +11,7 @@ source = (root / "src/radio-catalog.js").read_text(encoding="utf-8")
 tracks = json.loads(source.split("export const tracks = ", 1)[1].strip().removesuffix(";"))
 target = root / "radio-assets"
 target.mkdir(exist_ok=True)
-allowed = {"www.silvermansound.com", "www.scottbuckley.com.au"}
+allowed = {"www.silvermansound.com", "www.scottbuckley.com.au", "audionautix.com"}
 report = []
 for track in tracks:
     slug = track["id"]
@@ -22,7 +22,7 @@ for track in tracks:
     dest = target / (slug + ".mp3")
     for attempt in range(3):
         try:
-            with urlopen(Request(url, headers={"User-Agent": "Afterlight404/1.0 (licensed music build)"}), timeout=30) as response:
+            with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Afterlight404/1.0; licensed music build)", "Accept": "audio/mpeg,application/octet-stream;q=0.9,*/*;q=0.1"}), timeout=30) as response:
                 assert urlparse(response.geturl()).scheme == "https"
                 data = response.read(25_000_001)
             assert 20_000 <= len(data) <= 25_000_000, "invalid asset size"
