@@ -1,3 +1,10 @@
+## RC51–52 — The Forgotten World / Things Beyond the Road (candidate)
+
+- 15 authored optional site inspections, one per existing location. H / HUD / R3 on foot, stationary within 8 m, chapter gated, one-time journal entry and save persistence through existing story IDs. Existing campaign, endings and radio story beats unchanged.
+- Distinct wall exhibits in eight interiors and inspection plates on 15 existing marker posts; no new floor obstacles or collision footprints.
+- Seven new localized sky phenomena (styles 3–9), for twelve total, with individually tuned spatial sound. New effects are stylized sky shader illusions, not physical vehicles, NPCs or reversed precipitation. Existing wildlife threat behavior preserved; no new campaign gates.
+- Existing 30-track radio and all physics, routes, saves and controls preserved. New tests and native graphical acceptance pending CI. RC53–56, new map areas and extended campaign not yet implemented.
+
 ## RC50 — AFTERLIGHT FM: Ghost Frequencies (candidate)
 
 - Optional four recorded-music stations plus original adaptive soundtrack station; 30 catalogued CC BY 4.0 recordings by Shane Ivers, Scott Buckley and Jason Shaw (8/8/8/6 by station). Preferences, volume, non-repeating selection, keyboard B/V/N, right-stick gamepad station cycle, pause/dismount/story silence and anomaly signal attenuation and bounded radio static; end-of-track fade-out and next-track fade-in. Original score unchanged; external radio is muted by default.
