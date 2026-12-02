@@ -1,3 +1,13 @@
+# AFTERLIGHT-404 — FINAL-QA-REPORT (RC49 candidate)
+
+RC48: PR #4, 234/234 tests, browser and 15/15 native WebGL views passed, no GL errors. Artifact 15642534603 (15 regional views and one gameplay image), run 46951081250. RC47 push 46951894095 deployed successfully. RC48 merged as 99e1dc0d40df4843c606ac718728790d015f8577; deployment pending verification.
+
+Five high-profile views and gameplay capture inspected. Strengths: sky, visible road, coherent cockpit. Remaining visual defects: overly pale gloves, sparse northern verge. RC49 changes glove palette and adds four bounded low scrub pockets (at most 3600 extra triangles, no collision changes). Isolated cockpit geometry check: 63056 triangles, finite positions and attributes. JavaScript function-body syntax check passed. No new browser result yet.
+
+Timing correction: old RC48 draw times 0.2–2.1 ms cannot be interpreted as physical FPS. New harness includes synchronous pixel readback per draw, measuring draw-to-readback latency only. Physical GPU performance, audio listening, full manual campaign and artistic acceptance remain pending. Do not tag 1.0 until accepted.
+
+## Prior report
+
 # AFTERLIGHT-404 — FINAL-QA-REPORT (RC48, parcial)
 
 ## Evidencias confirmadas
