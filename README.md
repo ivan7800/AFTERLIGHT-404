@@ -1,8 +1,16 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.38 · Candidata de publicación**
+**v1.0.0-rc.39 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC39 — El circuito de los ausentes (fase 30B)
+
+- Una investigación de campo opcional de tres etapas disponible tras calibrar el observatorio: inspeccionar el cuadro de presión de la estación de bombeo, comprobar el circuito de la cantera y decidir el destino del circuito de iluminación del apartadero. Requiere recuperar los documentos correspondientes y acercarse a pie a cada punto interior en orden. Se añade un marcador propio al mapa, un objetivo en el diario y un botón contextual (G o cruceta abajo). No sustituye la interacción principal ni modifica la progresión de campaña.
+- Dos resoluciones definitivas: aislar el circuito apaga permanentemente la iluminación interior del apartadero, inutiliza su interruptor y recupera hasta 30 puntos del estado de la motocicleta; conservar la iluminación mantiene operativo su interruptor, enciende la luz y recupera hasta 25 puntos de combustible. La elección exige la moto aparcada a menos de 30 m. Se permite cancelar y volver posteriormente. Recompensa única, limitada al 100 %. La extracción de componentes y la reserva son narrativas, no objetos nuevos ni una red eléctrica simulada.
+- Persistencia mediante el campo opcional fieldMission del esquema v1. Se valida el progreso contra la evidencia documental y se restablece el apagado del apartadero si la decisión fue aislar. No se repiten recompensas al cargar. Se conservan las puertas, el repetidor, los tres finales y los dos encargos de RC38. La investigación es adicional a las seis misiones secundarias previas; se registra aparte en el diario. No se abre ninguna misión de campo nueva tras finalizar la campaña.
+- QA local: 64/64 pruebas (6,71 s), ocho nuevas (siete de lógica, persistencia, iluminación y acceso, una de interfaz con dobles DOM/WebGL/almacenamiento) y 56 regresiones cuyos archivos se comprobaron por hash contra main. Runtime exacto del artefacto Pages RC38 (15593258633). La prueba de acceso usa el renderizador real con doble WebGL, planificación local y controles step() para caminar desde las entradas hasta las tres posiciones de inspección; se reposiciona entre edificios y se suministran las evidencias en el fixture, no es una partida continua. Se comprueba interiorLight y el estado del interruptor, no se realizaron capturas nuevas. La interfaz valida marcador, cancelación, botón, teclado y guardado. Sintaxis JS y build de 40 módulos correctos.
+- RC38 superó Quality, Chromium y Pages en 46860134989. RC39 pendiente de CI completo (195 pruebas previstas), smoke Chromium y Pages. Pendiente: más misiones de campo, nuevos modelos/objetos de interacción, consecuencias ambientales de mayor alcance, nuevos personajes, validación manual y rendimiento físico.
 
 ## RC38 — Encargos y decisiones de suministros (fase 30A)
 
@@ -260,6 +268,7 @@ En Linux: `./start-linux.sh` (o `sh start-linux.sh`). En cualquier sistema con P
 | Cambiar cámara (también a pie) | C | Y |
 | Interactuar | E | X |
 | Hablar / encargos cerca de un NPC | T | Cruceta arriba |
+| Investigación de campo (botón contextual) | G | Cruceta abajo |
 | Mapa | M | Ratón / teclado |
 | Pausa | Esc | Start |
 | Bajar / subir a la motocicleta | F | LB |

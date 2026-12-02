@@ -1,0 +1,22 @@
+// A field investigation independent of the main campaign and personal favors.
+import {rooms,resources} from './explore.js';
+import {sites} from './world.js';
+export const fieldTitle='El circuito de los ausentes';
+const stages=[
+ {room:'pump',note:'pump-1',action:'Inspeccionar el cuadro de presión',text:'El cuadro confirma que las bombas están detenidas. Un cable de servicio continúa hacia la cantera. Anotas la lectura y el número de circuito.'},
+ {room:'quarry',note:'quarry-1',action:'Comprobar el circuito de la cantera',text:'El circuito de la cantera no alimentaba las máquinas. La anotación del turno confirma que termina en la iluminación del apartadero. Allí podrás decidir qué hacer.'},
+ {room:'rail',note:'rail-0',action:'Examinar el circuito del apartadero'}
+];
+const active=s=>s.stage===3&&s.campaign.progress>=2&&!s.campaign.ending&&!s.fieldMission?.resolution;
+const stepOf=s=>Number.isInteger(s.fieldMission?.step)?Math.max(0,Math.min(3,s.fieldMission.step)):0;
+const hasNote=(s,n)=>s.collected.includes(n);
+const resolutions={isolate:'Has aislado el circuito del apartadero y recuperado material para reparar la moto. La luz queda desconectada.',preserve:'Has conservado la iluminación del apartadero para futuros viajeros y utilizado parte de la reserva de combustible.'};
+export const newFieldMission=()=>({step:0,resolution:null});
+export function fieldTarget(s){if(!active(s))return null;const i=stepOf(s),st=stages[i];if(!st)return null;const r=rooms.find(r=>r.id===st.room),site=sites.find(p=>p.id===st.room);return {...st,step:i,name:site.name,x:r.x,z:r.z+r.d/2-1.15};}
+export function nearField(s){const p=fieldTarget(s);if(!p||!s.onFoot)return null;const r=rooms.find(r=>r.id===p.room);return Math.abs(s.x-r.x)<r.w/2-.28&&Math.abs(s.z-r.z)<r.d/2-.28&&Math.hypot(s.x-p.x,s.z-p.z)<1.55?p:null;}
+export function fieldAction(s){const p=nearField(s);if(!p)return {ok:false,text:'Consulta el objetivo de campo en el diario y acércate a pie.'};if(!hasNote(s,p.note))return {ok:false,text:'Recupera primero el documento de este edificio.'};if(p.step===2)return {ok:true,decision:'field:rail',text:'El circuito del apartadero admite dos destinos.'};s.fieldMission={step:p.step+1,resolution:null};return {ok:true,text:p.text};}
+function setRailDark(s,dark){s.roomControls??={};const old=s.roomControls.rail||{};s.roomControls.rail={...old,closed:old.closed===true,dark};}
+export function fieldDialog(s,kind){const p=nearField(s);if(kind!=='field:rail'||p?.step!==2||!hasNote(s,p.note))return null;const far=!s.parked||Math.hypot(s.x-s.parked.x,s.z-s.parked.z)>30;const why=far?'Aparca la motocicleta a menos de 30 m. ':'';return {title:fieldTitle,text:'La alimentación del apartadero todavía funciona. Puedes recuperar sus componentes para reparar la moto o conservar la luz y aprovechar una reserva de combustible. La elección es definitiva.',options:[{id:'isolate',title:'Aislar el circuito',detail:why+'Apaga permanentemente la luz del apartadero; recupera hasta 30 puntos de estado de la moto.',disabled:far},{id:'preserve',title:'Conservar la iluminación',detail:why+'Deja la luz operativa; recupera hasta 25 puntos de combustible.',disabled:far}]};}
+export function chooseField(s,kind,id){const d=fieldDialog(s,kind),o=d?.options.find(o=>o.id===id);if(!o||o.disabled)return {ok:false,text:'La decisión de campo no está disponible.'};if(id==='isolate')s.condition=Math.min(100,s.condition+30);else s.fuel=Math.min(100,s.fuel+25);setRailDark(s,id==='isolate');s.fieldMission={step:3,resolution:id};return {ok:true,text:resolutions[id]};}
+export function restoreField(s,v){if(s.stage!==3||s.campaign.progress<2)return newFieldMission();let limit=0;while(limit<3&&hasNote(s,stages[limit].note))limit++;const step=Math.min(limit,Number.isInteger(v?.step)?Math.max(0,Math.min(3,v.step)):0);const resolution=step===3&&Object.hasOwn(resolutions,v?.resolution)?v.resolution:null;if(resolution==='isolate')setRailDark(s,true);return {step:resolution?3:Math.min(2,step),resolution};}
+export function fieldJournal(s){const p=fieldTarget(s),m=s.fieldMission||newFieldMission();return {title:fieldTitle,status:m.resolution?'Completado':s.campaign.ending?'Sin resolver':p?'En curso':'Sin iniciar',text:m.resolution?resolutions[m.resolution]:p?`${p.step+1}/3 · ${p.name}: recupera el documento y ${p.action.toLowerCase()} (G / cruceta abajo).` :s.campaign.ending?'La expedición ha terminado.':'Disponible tras calibrar el observatorio.'};}

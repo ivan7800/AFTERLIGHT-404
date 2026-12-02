@@ -35,7 +35,7 @@ export function nearbyControl(s,rooms){
  if(!s.onFoot)return null;
  let best=null,dist=Infinity;
  for(const r of rooms){const p=switchPoint(r),sw=Math.hypot(s.x-p.x,s.z-p.z),door=Math.hypot(s.x-r.x,s.z-doorZ(r));
-  if(s.z>doorZ(r)+.15&&sw<.95&&sw<dist){best={room:r,kind:'light',label:roomDark(s.roomControls,r.id)?'Encender luz':'Apagar luz'};dist=sw;}
+  if(s.z>doorZ(r)+.15&&sw<.95&&sw<dist){best={room:r,kind:'light',label:r.id==='rail'&&s.fieldMission?.resolution==='isolate'?'Circuito aislado':roomDark(s.roomControls,r.id)?'Encender luz':'Apagar luz'};dist=sw;}
   if(r.id==='relay'){const q=relayPoint(r),range=Math.hypot(s.x-q.x,s.z-q.z);if(range<1.1&&range<dist&&Math.abs(s.x-r.x)<r.w/2-.28&&s.z<r.z+r.d/2-.28){best={room:r,kind:'relay',label:s.relayAligned?'Consultar repetidor':`Cambiar frecuencia (${s.relayChannel??19})`};dist=range;}}
   if(door<1.6&&door<dist){best={room:r,kind:'door',label:roomClosed(s.roomControls,r.id)?'Abrir puerta':'Cerrar puerta'};dist=door;}
  }return best;
@@ -43,6 +43,7 @@ export function nearbyControl(s,rooms){
 export function operateControl(s,rooms){
  const target=nearbyControl(s,rooms);if(!target)return null;const {room:r,kind}=target;
  if(kind==='relay'){if(s.relayAligned)return {ok:true,text:'Portadora estable. El eco permanece separado de la voz.'};if(roomDark(s.roomControls,r.id))return {ok:false,text:'Enciende la iluminación de emergencia antes de operar el repetidor.'};if(!relayEvidence(s))return {ok:false,text:'Faltan el cuaderno de la ermita y las instrucciones del operador.'};const channels=[19,47,83];s.relayChannel=channels[(channels.indexOf(s.relayChannel)+1)%channels.length];if(s.relayChannel===47){s.relayAligned=true;return {ok:true,text:'Canal 47 estabilizado. Una voz humana atraviesa la cordillera: «Hay alguien al otro lado». Consulta el diario.'};}return {ok:true,text:`Canal ${s.relayChannel}: solo eco. Cambia la frecuencia.`};}
+ if(kind==='light'&&r.id==='rail'&&s.fieldMission?.resolution==='isolate')return {ok:false,text:'El circuito del apartadero está aislado definitivamente.'};
  const closed=roomClosed(s.roomControls,r.id),dark=roomDark(s.roomControls,r.id);
  if(kind==='door'&&!closed&&occupied(s,r))return {ok:false,text:'Despeja el umbral antes de cerrar la puerta.'};
  const next={closed:kind==='door'?!closed:closed,dark:kind==='light'?!dark:dark};
