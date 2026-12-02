@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.45
+
+Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC45 — Banda sonora original adaptativa (fase 33B)
+
+- Cinco composiciones procedurales originales, una por región: La carretera vacía, Agua sin memoria, La frecuencia, Los ausentes y Más allá del horizonte. Cada una tiene cuatro acordes de ocho segundos y un motivo melódico propio de ocho posiciones, con notas y silencios. Armonía y motivos deterministas, sin recursos musicales externos.
+- Cinco osciladores persistentes (tres voces armónicas, motivo y tensión disonante). Cambios de frecuencia y amplitud suavizados. Las anomalías reducen las voces melódicas y añaden tensión proporcional a la proximidad; el epílogo reduce la intensidad. Cuatro segundos de reposo de armonía y motivo al final de cada frase de 32 segundos; la tensión puede permanecer activa si hay una anomalía. Sin creación de nodos por fotograma.
+- Controles independientes de efectos y música en ajustes, con persistencia en localStorage. Música al 25% por defecto; al migrar una configuración antigua se respeta el silencio y el límite de volumen anterior. Pausar detiene los objetivos de amplitud de ambas mezclas. Se mantienen los tres canales posicionales, sonidos de motor y pasos de RC44. No se altera la campaña, física ni formato de partida.
+- QA local: 61/61 pruebas, cinco nuevas y 56 regresiones de 13 archivos coincidentes por hash con main. Runtime exacto del artefacto publicado RC44 (15599339394); se verifican regiones, acordes, motivos, tensión, silencio, volumen independiente, límites y reutilización de nodos con dobles de Web Audio. Sintaxis JS y build de 45 módulos superados; el ajuste posterior de migración de volumen pasó node --check. El intento de prueba local de Chromium se bloqueó al navegar por ERR_BLOCKED_BY_ADMINISTRATOR. Se amplía el smoke obligatorio de GitHub para comprobar migración, controles independientes, persistencia y siete osciladores nativos (dos de motor y cinco de música), sin eliminar pasos ni controles previos.
+- RC44 superó Quality, Chromium y Pages en 46873419168. RC45 pendiente de suite completa (224 pruebas previstas), Chromium y Pages. La música se sintetiza en directo; no se ha escuchado ni equilibrado en hardware real y no equivale a una banda sonora orquestal producida. Pendiente: acabado artístico de audio, sonido binaural, iluminación cinematográfica, rendimiento y partida manual integral.
+
+Reproducción: node --test tests/{music,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.44
 
 Base remota: main 36d74ce. Validación local parcial sobre RC42 con módulos de simulación RC43 verificados por hash.

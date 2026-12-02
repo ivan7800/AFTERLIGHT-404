@@ -1,3 +1,4 @@
+import {musicTargets,createMusic} from './music.js';
 import {spatialTargets,createSpatialAudio,acousticRoom} from './spatial-audio.js';
 import {createStepTracker,footstepProfile,interactionProfile} from './audio-feedback.js';
 import {rooms} from './rooms.js';
@@ -16,7 +17,7 @@ export function createAudio(){
  const motor=gain(),low=filter('lowpass',160),osc=ctx.createOscillator(),harm=ctx.createOscillator(),harmGain=ctx.createGain();osc.type='triangle';harm.type='sawtooth';harmGain.gain.value=.24;osc.connect(low);harm.connect(harmGain).connect(low);low.connect(motor).connect(master);osc.start();harm.start();
  const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=buffer.getChannelData(0);let seed=2026;for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)|0;data[i]=(seed>>>0)/2147483648-1;}
  const noise=ctx.createBufferSource();noise.buffer=buffer;noise.loop=true;const windFilter=filter('lowpass',350),roadFilter=filter('bandpass',170),impactFilter=filter('lowpass',95),wind=gain(),road=gain(),impact=gain();roadFilter.Q.value=.75;noise.connect(windFilter).connect(wind).connect(master);noise.connect(roadFilter).connect(road).connect(master);noise.connect(impactFilter).connect(impact).connect(master);const rain=gain(),rainFilter=filter('highpass',1100);noise.connect(rainFilter).connect(rain).connect(master);noise.start();
- const effects=gain(),tracker=createStepTracker();effects.connect(master);const spatial=createSpatialAudio(ctx,noise,master);let lastCue=-Infinity,sequence=0;
+ const effects=gain(),tracker=createStepTracker();effects.connect(master);const spatial=createSpatialAudio(ctx,noise,master);const music=createMusic(ctx,master);let lastCue=-Infinity,sequence=0;
  function pulse(profile,volume){
   if(ctx.state!=='running'||!(volume>0))return;
   const t=ctx.currentTime,end=t+profile.duration,source=ctx.createBufferSource(),band=filter('bandpass',profile.frequency),env=gain();
@@ -26,7 +27,7 @@ export function createAudio(){
   if(profile.tone){const tone=ctx.createOscillator(),amp=gain();tone.type='sine';tone.frequency.value=profile.tone;tone.connect(amp).connect(effects);amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(profile.gain*.28,t+.006);amp.gain.exponentialRampToValueAtTime(.0001,end);tone.start(t);tone.stop(end);tone.onended=()=>{tone.disconnect();amp.disconnect();};}
  }
  function cue(kind,volume){if(ctx.state!=='running'||!(volume>0)||ctx.currentTime-lastCue<.09)return;lastCue=ctx.currentTime;effects.gain.setValueAtTime(clamp(volume/100,0,1),ctx.currentTime);pulse(interactionProfile(kind),volume);}
- return {resume:()=>ctx.resume(),reset:()=>tracker.reset(),cue,update(s,volume,playing){const active=playing&&volume>0&&ctx.state==='running';effects.gain.setValueAtTime(active?clamp(volume/100,0,1):0,ctx.currentTime);
+ return {resume:()=>ctx.resume(),reset:()=>tracker.reset(),cue,update(s,volume,playing,musicVolume=0){const active=playing&&volume>0&&ctx.state==='running';effects.gain.setValueAtTime(active?clamp(volume/100,0,1):0,ctx.currentTime);
  if(tracker.update(s,active)){const room=rooms.find(r=>Math.abs(s.x-r.x)<r.w/2-.13&&Math.abs(s.z-r.z)<r.d/2-.13),material=room?(['village','shelter','rail'].includes(room.id)?'wood':'stone'):null;pulse(footstepProfile(surfaceAt(s.x,s.z).grip,material,climate(s.elapsed).rain,s.walkSpeed),volume);}
-const a=audioTargets(s,volume,playing),t=ctx.currentTime;spatial.update(spatialTargets(s,volume,active),t);const set=(p,v,tau=.08)=>p.setTargetAtTime(v,t,tau);set(osc.frequency,a.fundamental);set(harm.frequency,a.fundamental*2);set(low.frequency,a.cutoff);set(motor.gain,a.motor);set(wind.gain,a.wind);set(windFilter.frequency,a.windCutoff);set(road.gain,a.road);set(roadFilter.frequency,a.roadCutoff);set(impact.gain,a.impact,.04);set(rain.gain,a.rain);}};
+const a=audioTargets(s,volume,playing),t=ctx.currentTime;spatial.update(spatialTargets(s,volume,active),t);music.update(musicTargets(s,musicVolume,playing&&ctx.state==='running'),t);const set=(p,v,tau=.08)=>p.setTargetAtTime(v,t,tau);set(osc.frequency,a.fundamental);set(harm.frequency,a.fundamental*2);set(low.frequency,a.cutoff);set(motor.gain,a.motor);set(wind.gain,a.wind);set(windFilter.frequency,a.windCutoff);set(road.gain,a.road);set(roadFilter.frequency,a.roadCutoff);set(impact.gain,a.impact,.04);set(rain.gain,a.rain);}};
 }

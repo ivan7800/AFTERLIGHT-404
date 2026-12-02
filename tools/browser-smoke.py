@@ -28,6 +28,16 @@ with TemporaryDirectory() as tmp:
             # Count successful native one-shot starts, not just JS cue requests.
             page.add_init_script("""
               window.__afterlightAudioEvents = 0;
+              window.__afterlightOscillators = 0;
+              const nativeOscillator = AudioContext.prototype.createOscillator;
+              AudioContext.prototype.createOscillator = function (...args) {
+                const node = nativeOscillator.apply(this, args);
+                window.__afterlightOscillators++;
+                return node;
+              };
+              if (!localStorage.getItem('afterlight-404.settings.v1')) {
+                localStorage.setItem('afterlight-404.settings.v1', JSON.stringify({volume:0, quality:0.75}));
+              }
               window.__afterlightFootsteps = 0;
               window.__afterlightStereoPanners = 0;
               window.__afterlightAudioContexts = [];
@@ -59,6 +69,12 @@ with TemporaryDirectory() as tmp:
             wait_until(page, "window.__afterlight?.mode === 'menu' || !document.querySelector('#error').hidden", timeout=60000)
             assert page.evaluate('window.__afterlight?.mode') == 'menu', page.locator('#errorText').text_content()
             page.locator('#settingsBtn').click()
+            assert page.locator('#volume').input_value() == '0'
+            assert page.locator('#musicVolume').input_value() == '0'
+            page.locator('#musicVolume').fill('37')
+            assert page.locator('#volume').input_value() == '0'
+            page.locator('#volume').fill('45')
+            assert page.locator('#musicVolume').input_value() == '37'
             page.locator('#quality').select_option('0.75')
             page.locator('#settingsBack').click()
             page.locator('#start').click()
@@ -70,6 +86,11 @@ with TemporaryDirectory() as tmp:
             page.locator('#saveBtn').click()
             page.locator('#exitBtn').click()
             page.reload()
+            wait_until(page, "window.__afterlight?.mode === 'menu'", timeout=60000)
+            page.locator('#settingsBtn').click()
+            assert page.locator('#musicVolume').input_value() == '37'
+            assert page.locator('#volume').input_value() == '45'
+            page.locator('#settingsBack').click()
             with page.expect_download() as downloaded:
                 page.locator('#exportMenu').click()
             backup = Path(tmp)/'backup.json'
@@ -80,6 +101,7 @@ with TemporaryDirectory() as tmp:
             page.locator('#importApply').click()
             page.locator('#resume').click(timeout=60000)
             wait_until(page, "window.__afterlight.mode === 'play'")
+            wait_until(page, "window.__afterlightOscillators >= 7 && window.__afterlightAudioContexts.some(c=>c.state==='running')", timeout=30000)
             page.locator('#mountBtn').click()
             wait_until(page, 'window.__afterlight.state.onFoot')
             page.keyboard.press('c')
