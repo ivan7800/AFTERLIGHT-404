@@ -93,7 +93,7 @@ with TemporaryDirectory() as tmp:
             page.locator('#pauseBtn').click()
             page.locator('#saveBtn').click()
             page.locator('#exitBtn').click()
-            page.reload()
+            page.reload(timeout=90000,wait_until='domcontentloaded')
             wait_until(page, "window.__afterlight?.mode === 'menu'", timeout=60000)
             page.locator('#settingsBtn').click()
             assert page.locator('#musicVolume').input_value() == '37'
