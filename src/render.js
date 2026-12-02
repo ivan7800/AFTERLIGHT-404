@@ -83,9 +83,10 @@ ${PBR_GLSL}
 ${BIKE_GLSL}
 ${WORLD_GLSL}
 ${REGIONAL_GLSL}
+vec3 applyAtmosphere(vec3 surface){if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);surface=mix(surface,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));surface=mix(surface,anomalyTint*(.45+.35*(1.-night)),haze);}else surface=mix(surface,surface*.55+anomalyTint*.45,field*.58);}return surface;}
 void main(){vec3 n=normalize(normal),v=normalize(eye-pos),l=normalize(sun);if(dot(n,v)<0.)n=-n;
-if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
-if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
+if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(cockpit?surface:regionalGrade(applyAtmosphere(surface)),1.);return;}
+if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(cockpit?surface:regionalGrade(applyAtmosphere(surface)),1.);return;}
 float diff=max(0.,dot(n,l)),top=max(0.,n.y),spec=max(0.,dot(n,normalize(l+v)));vec3 base=color;
 float coarse=noise(pos.xz*.72),fine=mix(noise(pos.xz*11.),.5,smoothstep(.04,.20,length(fwidth(pos.xz))));float rough=.45;
 if(material==1){
@@ -102,11 +103,11 @@ if(material==1){
  row=mix(row,.52,smoothstep(.22,.9,length(fwidth(pos.xz))));
  base=mix(base,mix(vec3(.29,.34,.23),vec3(.49,.34,.66),row),field*(.48+.19*patches)*(1.-rock));rough=.85;
 }
-if(material==2){float z=pos.z;float center=56.*sin(z/155.)+25.*sin(z/67.)+12.*sin(z/33.);float slope=56./155.*cos(z/155.)+25./67.*cos(z/67.)+12./33.*cos(z/33.);float off=abs(pos.x-center)/sqrt(1.+slope*slope);float track=1.-smoothstep(.20,.80,abs(off-1.7)+.13*(coarse-.5));float rut=noise(vec2(pos.x*3.,pos.z*.24));base*=.75+.24*coarse+.20*fine+.10*rut-.25*track;rough=.92;}
+if(material==2){float z=pos.z;float center=56.*sin(z/155.)+25.*sin(z/67.)+12.*sin(z/33.);float slope=56./155.*cos(z/155.)+25./67.*cos(z/67.)+12./33.*cos(z/33.);float off=abs(pos.x-center)/sqrt(1.+slope*slope);float track=1.-smoothstep(.20,.80,abs(off-1.7)+.13*(coarse-.5));float rut=noise(vec2(pos.x*3.,pos.z*.24));float erosion=smoothstep(.48,.78,noise(vec2(pos.x*1.7,z*.31)));float verge=smoothstep(3.1,4.7,off);base*=.75+.24*coarse+.20*fine+.10*rut-.25*track-.10*erosion;base=mix(base,base*vec3(.86,.91,.76),verge*.55);rough=.92;}
 if(material==3){base*=.77+.30*noise(pos.xz*2.+pos.y*.8)+.13*coarse;rough=.85;}
 if(material==17){float stratum=noise(vec2(pos.x*.025+pos.y*.065,pos.z*.04));base*=.73+.40*stratum+.10*coarse;rough=.95;}
 if(material==18){base*=.89+.15*noise(pos.xz*3.+pos.y);rough=.92;}
-if(material==19){base*=.83+.18*coarse+.16*fine;rough=.91;}
+if(material==19){float gravel=smoothstep(.50,.80,noise(pos.xz*4.2));float erosion=noise(pos.xz*.19);base*=.79+.18*coarse+.16*fine+.10*gravel-.09*erosion;rough=.91;}
 if(material==46){base*=.82+.27*noise(vec2(pos.x*8.+pos.z*8.,pos.y*.8));rough=.87;}
 if(material==47){base*=.78+.38*noise(pos.xz*1.8+pos.y*.7);rough=.93;}
 // Architectural surface shaders: world-aligned masonry, plaster, roof tiles, metal and timber.
@@ -149,7 +150,7 @@ if(cockpit)c=max(c,base*.22);
 
 // Gentle filmic shoulder, preserving dark detail without a separate postprocess.
 c=max(c,vec3(0.));c=c/(1.+.16*c);c=pow(c,vec3(.94));
-vec3 finalColor=mix(c,natural,naturalMix);if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);finalColor=mix(finalColor,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));finalColor=mix(finalColor,anomalyTint*(.45+.35*(1.-night)),haze);}else finalColor=mix(finalColor,finalColor*.55+anomalyTint*.45,field*.58);}outColor=vec4(cockpit||material==5?clamp(finalColor,0.,1.):regionalGrade(finalColor),1.);}`;
+vec3 finalColor=mix(c,natural,naturalMix);finalColor=applyAtmosphere(finalColor);outColor=vec4(cockpit||material==5?clamp(finalColor,0.,1.):regionalGrade(finalColor),1.);}`;
 export const SHADOWF=`#version 300 es
 precision highp float;out vec4 outColor;void main(){outColor=vec4(0.);}`;
 export const SKYV=`#version 300 es
