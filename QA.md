@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.35
+
+Base: main 6352abe. Validación local parcial sobre artefacto Pages RC34 y regresiones verificadas por hash.
+
+## RC35 — Ecosistema ampliado y liebre articulada (fase 28B)
+
+- Cuatro hábitats fijos nuevos: liebre del valle (z=240–265), liebre de la frontera (z=1380–1405), zorro de la cantera (z=1590–1615) y ciervo de la cordillera (z=2230–2255). Siete animales en tres especies (tres ciervos, dos zorros, dos liebres) y dos NPC; nueve actores. Se conservan identificadores, puntos y orden de los cinco actores originales. Los doce puntos nuevos y sus ocho conexiones son practicables sobre el mapa generado y los puntos están a más de 8 m de las carreteras. Sin aparición aleatoria.
+- Liebre original con pelaje pardo estilizado, orejas largas, ojos, cola corta y patas posteriores más robustas. Rig específico de 15 huesos, IK y skinning, marcha y carrera con fases de pares de patas diferenciadas, pose de alimentación; no es una simulación física de saltos. Percepción, velocidades y hábitos propios; se integra en el sistema de huida de RC34.
+- Malla compartida entre las dos liebres: 27.432 vértices cercanos y 7.410 lejanos (-73,0 %), 34.842 vértices almacenados en un buffer de 48 bytes por vértice (1.672.416 bytes lógicos adicionales). Se conserva LOD, culling, pases de sombra y retrovisor. No equivale a una medición de VRAM total, RAM o FPS.
+- QA local sobre el artefacto publicado de RC34 (15582094237): 64/64 pruebas, 61 regresiones verificadas contra main y tres nuevas. Las pruebas nuevas comprueban identificadores, guardados, perfil, mallas, LOD, deformación, dibujo y cuatro hábitats. En el mapa generado con 1.340 proxies: 4.800 iteraciones de 0,05 s en cuatro condiciones fijas, 43.200 comprobaciones de posiciones de nueve actores sin colisión estática. Los cuatro animales nuevos recorren entre 110,2 y 191,6 m durante el ensayo agregado. Sintaxis JS/MJS, build de 37 módulos y tres shaders GLES correctos. Dos capturas nativas Mesa llvmpipe de liebre en reposo y carrera sin errores GL; trazador diagnóstico local adaptado, se añade HARE_ONLY al trazador del repositorio. La comprobación de buffers de tests/render.test.js se adapta al nuevo buffer y se conserva la suite completa para CI.
+- RC34 superó Quality, Chromium y Pages en 46838289483. RC35 pendiente de suite completa (168 pruebas esperadas) y smoke Chromium; no se ha ejecutado localmente la suite completa del repositorio. Sin cambios de campaña, mapa, arquitectura estática, controles ni esquema de guardado. Las posiciones de fauna siguen siendo transitorias.
+- Pendiente: más especies y hábitats, acabado artístico, sonidos propios de la fauna, cadena trófica, rendimiento real y partida manual. Continuar con fase 29: expansión narrativa y capítulos sin romper los tres finales actuales.
+
+Reproducción: node --test tests/{audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,rig,savefile,sim,skinning,water,world-material,ecosystem}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py; HARE_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-hare; python tools/replay-render.py /tmp/afterlight-hare. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.34
 
 Base: main c3fb7fa. Validación local parcial previa a CI remoto.

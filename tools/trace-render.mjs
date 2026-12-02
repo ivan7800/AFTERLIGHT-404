@@ -35,6 +35,9 @@ globalThis.window={devicePixelRatio:1};const r=createRenderer({clientWidth:960,c
   for(const [enabled,label] of [[false,'near-mesh'],[true,'far-mesh']]){r.draw(s,{...opts,shadows:false,actorLOD:enabled});calls.push(['capture',[`lod-${id}-${label}`]]);}
  }
  fs.writeFileSync(`${dir}/calls.json`,JSON.stringify(calls));fs.writeFileSync(`${dir}/stats.json`,JSON.stringify(stats,null,2));process.exit(0);
+} if(process.env.HARE_ONLY==='1'){
+ for(const [label,gait,phase] of [['idle',0,0],['run',4.8,4.6]]){s=newState();const a=s.life.find(a=>a.id==='hare-valley');Object.assign(a,{gait,phase,yaw:Math.PI/2});Object.assign(s,{onFoot:true,x:a.x,z:a.z-2.6,yaw:0,parked:null,elapsed:5760});s.life=[a];r.draw(s,{...opts,shadows:false});calls.push(['capture',[`hare-${label}`]]);}
+ fs.writeFileSync(`${dir}/calls.json`,JSON.stringify(calls));fs.writeFileSync(`${dir}/stats.json`,JSON.stringify(stats,null,2));process.exit(0);
 } if(process.env.SKIN_ONLY==='1'){
  for(const [id,gait] of [['ines',.85],['tomas',0],['deer',4.5],['fox',1.55]]){
   for(const [phase,label] of [[1.2,'a'],[4.6,'b']]){s=newState();s.onFoot=true;const actor=s.life.find(a=>a.id===id);actor.yaw=Math.PI/2;actor.phase=phase;actor.gait=gait;actor.moving=gait>0;if(id==='tomas'){actor.yaw=Math.PI;actor.mode='talk';actor.gesture=label==='a'?.2:1;}s.x=actor.x;s.z=actor.z-(id==='fox'?3:3.1);s.yaw=0;r.draw(s,opts);calls.push(['capture',[`skin-${id}-${label}`]]);}

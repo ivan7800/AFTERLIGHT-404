@@ -11,7 +11,7 @@ export function bindSkeleton(kind){
   rest[1+i*2]=boneMatrix(x,p.hip,z);rest[2+i*2]=boneMatrix(x,p.hip-p.upper,z);rest[11+i]=boneMatrix(x,p.hip-p.upper-p.lower,z);
  }
  if(human){for(let i=0;i<2;i++){const x=(i?1:-1)*.215;rest[5+i*2]=boneMatrix(x,1.43,0);rest[6+i*2]=boneMatrix(x,1.13,0);}rest[9]=boneMatrix(0,1.52,.005);}
- else{rest[9]=boneMatrix(0,deer?1.19:.43,deer?.43:.28);rest[10]=boneMatrix(0,deer?.99:.39,deer?-.52:-.39);}
+ else{rest[9]=boneMatrix(0,deer?1.19:kind==='hare'?.32:.43,deer?.43:kind==='hare'?.19:.28);rest[10]=boneMatrix(0,deer?.99:kind==='hare'?.30:.39,deer?-.52:kind==='hare'?-.24:-.39);}
  return rest;
 }
 // Rest matrices contain translation only: pose * inverseBind, column-major.
