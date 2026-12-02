@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.30
+
+Base: main b39195f. Validación local parcial previa a CI remoto.
+
+## RC30 — Puertas animadas y colisiones sincronizadas (fase 26C parcial)
+
+- Las ocho puertas correderas completan su recorrido en 0,55 segundos de simulación. El panel se desliza dentro de la pared; se ajusta el grosor de la hoja y sus molduras para que no sobresalgan durante el desplazamiento. La vista principal, retrovisor y sombras usan la misma posición y las cachés se invalidan cuando cambia.
+- El obstáculo dinámico ocupa la porción realmente cerrada del hueco, con margen de seguridad peatonal. El cierre se invierte si el jugador, un NPC o la moto ocupan el umbral durante el movimiento. Se puede invertir el movimiento manualmente sin saltos; el interruptor de luz conserva la posición de la puerta. Los mensajes indican apertura/cierre en curso.
+- El esquema de guardado v1 conserva el estado objetivo y no restaura posiciones transitorias; sigue abriendo puertas que coinciden con la posición peatonal guardada. No hay cambios en campaña, mapa, recursos, controles ni geometría estática.
+- QA local: 41/41 pruebas (cuatro nuevas de animación, cuatro de controles de habitaciones actualizadas y 33 regresiones de audio, simulación, vida, recuperación y guardado). Se usaron módulos de RC29 y las pruebas de regresión coinciden por hash con main. Sintaxis JS, build Pages de 33 módulos y tres shaders GLES correctos. Tres capturas nativas Mesa llvmpipe de puerta abierta, intermedia y cerrada sin errores GL; tras ajustar el grosor, las diferencias de píxeles respecto a la puerta abierta quedan dentro del hueco. Se añade modo DOORS_ONLY al trazador del repositorio para reproducir estas vistas; la captura local se ejecutó con un trazador diagnóstico adaptado.
+- RC29 superó Quality, Chromium (incluido el audio nativo) y Pages en 46828087714. RC30 queda pendiente de la suite completa en GitHub (144 pruebas esperadas) y smoke Chromium.
+- Pendiente: animación corporal visible del protagonista, transiciones de montaje, respuesta visual adicional, audio espacial, IA, fidelidad artística, sombras locales, streaming y pruebas con hardware real. No se afirma calidad 9,5/10 ni rendimiento medido.
+
+Reproducción: node --test tests/{door-motion,room-controls,audio-feedback,sim,life,recovery,savefile}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py. Diagnóstico de vistas: DOORS_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-doors; python tools/replay-render.py /tmp/afterlight-doors. Smoke Chromium y suite completa obligatorios antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.29
 
 Base: main 26038ce. Validación local parcial sobre el artefacto de Pages RC28, más cambios comprobados por hash.

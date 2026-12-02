@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 26B partial: RC29 distance-synchronized footsteps and interaction sound cues, 66 local tests passed on published RC28 runtime with verified source hashes; 140 total tests expected in CI, expanded browser audio smoke pending. RC28 deployed successfully. Confirm RC29 CI. Next: phase 26C, visible animation and interaction feedback; then phase 27 AI/navigation and routines. Door animation, local shadows, higher-fidelity art and audio, hardware performance and streaming remain open.
+Phase 26C partial: RC30 animated sliding doors, synchronized collision and safe reversal; 41 local tests and three native GLES captures passed; 144 total tests expected in CI. RC29 deployed successfully. Confirm RC30 CI. Next: finish phase 26 with visible protagonist animation and mounting transitions, then phase 27 AI/navigation and routines. Local shadows, higher-fidelity art and audio, hardware performance and streaming remain open.

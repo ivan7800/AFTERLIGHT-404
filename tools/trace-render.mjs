@@ -6,6 +6,10 @@ let gl=new Proxy(enums,{get(t,k){if(k in t)return t[k];return (...args)=>{if(k==
 globalThis.window={devicePixelRatio:1};const r=createRenderer({clientWidth:960,clientHeight:540,getContext:()=>gl});let s=newState();let opts={quality:1,motion:false,dayCycle:true,fullWorld:process.env.FULL_WORLD==='1'};const draw=r.draw;let stats=[];r.draw=(...args)=>{draw(...args);stats.push(r.stats);};if(process.env.ALPINE_ROOMS_ONLY==='1'){
  for(const id of ['chapel','relay']){const room=rooms.find(r=>r.id===id);s=newState();Object.assign(s,{onFoot:true,x:room.x,z:room.z-room.d/2-3,yaw:0,parked:null,elapsed:5760});r.draw(s,{...opts,shadows:false});calls.push(['capture',[`alpine-room-${id}-entry`]]);s.z=room.z-room.d/2+1;s.elapsed=1200;r.draw(s,{...opts,shadows:false});calls.push(['capture',[`alpine-room-${id}-inside`]]);if(id==='relay'){s.relayAligned=true;s.collected=['chapel-0','relay-0'];r.draw(s,{...opts,shadows:false});calls.push(['capture',['alpine-room-relay-aligned']]);}}
  fs.writeFileSync(`${dir}/calls.json`,JSON.stringify(calls));fs.writeFileSync(`${dir}/stats.json`,JSON.stringify(stats,null,2));process.exit(0);
+} if(process.env.DOORS_ONLY==='1'){
+ const room=rooms[0];Object.assign(s,{onFoot:true,x:room.x,z:room.z-room.d/2-3,yaw:0,parked:null,elapsed:5760});
+ for(const travel of [0,.5,1]){s.roomControls={[room.id]:{closed:true,dark:false,travel}};r.draw(s,{...opts,shadows:false});calls.push(['capture',[`door-${travel}`]]);}
+ fs.writeFileSync(`${dir}/calls.json`,JSON.stringify(calls));fs.writeFileSync(`${dir}/stats.json`,JSON.stringify(stats,null,2));process.exit(0);
 } if(process.env.CONTROLS_ONLY==='1'){
  const room=rooms.find(r=>r.id==='pump');s=newState();Object.assign(s,{onFoot:true,x:room.x,z:room.z-room.d/2-3,yaw:0,parked:null,elapsed:5760});
  for(const closed of [false,true]){s.roomControls={[room.id]:{closed,dark:false}};r.draw(s,{...opts,shadows:false});calls.push(['capture',[`controls-door-${closed?'closed':'open'}`]]);}
