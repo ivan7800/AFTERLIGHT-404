@@ -1,0 +1,85 @@
+"""Native Chromium/WebGL2 visual and submission benchmark (not physical GPU FPS)."""
+from base64 import b64decode
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import json
+import os
+import subprocess
+import sys
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+output = Path(os.environ.get("AFTERLIGHT_QA_OUTPUT", str(root / "qa-visual")))
+output.mkdir(parents=True, exist_ok=True)
+regions = [("valle-violeta", 175), ("san-telmo", 500),
+           ("observatorio", 1050), ("frontera", 1665), ("cordillera", 2240)]
+profiles = [("low", .75), ("medium", 1), ("high", 1.5)]
+with TemporaryDirectory() as tmp:
+    site = Path(tmp) / "AFTERLIGHT-404"
+    subprocess.run([sys.executable, str(root / "tools/build-site.py"), str(site)], check=True)
+    (site / "qa-harness.html").write_text(
+        '<!doctype html><meta charset="utf-8"><canvas id="scene" style="width:640px;height:360px"></canvas>',
+        encoding="utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=tmp))
+    Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get("AFTERLIGHT_CHROMIUM") or None,
+                args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader"])
+            page = browser.new_page(viewport={"width": 660, "height": 380}, device_scale_factor=1)
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"http://127.0.0.1:{server.server_port}/AFTERLIGHT-404/qa-harness.html", timeout=45000)
+            metadata = page.evaluate("""async () => {
+                const {createRenderer}=await import('./src/render.js');
+                const {newState,roadX,roadAngle}=await import('./src/sim.js');
+                const canvas=document.querySelector('#scene'), start=performance.now();
+                const renderer=createRenderer(canvas), gl=canvas.getContext('webgl2');
+                const ext=gl.getExtension('WEBGL_debug_renderer_info');
+                window.qa={renderer,gl,canvas,newState,roadX,roadAngle};
+                return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
+                        version:gl.getParameter(gl.VERSION),initMs:performance.now()-start,
+                        vertices:renderer.vertices};
+            }""")
+            results = []
+            for name, z in regions:
+                for profile, quality in profiles:
+                    result = page.evaluate("""({z,quality})=>{
+                        const {renderer,gl,canvas,newState,roadX,roadAngle}=window.qa;
+                        const s=newState();
+                        Object.assign(s,{x:roadX(z),z,yaw:roadAngle(z),elapsed:0});
+                        const opts={quality,motion:true,dayCycle:true};
+                        renderer.draw(s,opts);gl.finish();
+                        const start=performance.now();
+                        renderer.draw(s,opts);gl.finish();
+                        const ms=performance.now()-start,stats=renderer.stats;
+                        const pixels=new Uint8Array(canvas.width*canvas.height*4);
+                        gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+                        const colors=new Set();
+                        for(let i=0;i<pixels.length;i+=4*31) colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
+                        return {ms,stats,width:canvas.width,height:canvas.height,
+                            colors:colors.size,error:gl.getError(),png:canvas.toDataURL('image/png')};
+                    }""", {"z": z, "quality": quality})
+                    png = result.pop("png")
+                    assert result["error"] == 0, (name, profile, result)
+                    assert result["colors"] > 16, (name, profile, "blank or near-uniform render")
+                    stats = result["stats"]
+                    assert 0 < stats["worldVertices"] <= stats["totalWorldVertices"]
+                    assert stats["worldDraws"] > 0
+                    (output / f"{name}-{profile}.png").write_bytes(b64decode(png.split(",", 1)[1]))
+                    result.update(region=name, quality=profile)
+                    results.append(result)
+                    print("Visual QA:", name, profile, f'{result["ms"]:.1f} ms synchronized draw',
+                          stats["worldVertices"], "world indices;", result["colors"], "sampled colors", flush=True)
+            assert not errors, errors
+            report = {"environment": metadata, "cases": results,
+                      "method": "One warm-up and one synchronized WebGL draw per static pose; CPU+software GPU cost, not gameplay FPS or physical hardware acceptance."}
+            (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+            browser.close()
+            print("Visual QA: 15/15 static regional/profile cases OK", flush=True)
+    finally:
+        server.shutdown()
+        server.server_close()
