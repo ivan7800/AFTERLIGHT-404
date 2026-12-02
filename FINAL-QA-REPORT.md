@@ -1,3 +1,7 @@
+# AFTERLIGHT-404 — RC55 candidate
+
+RC53 CI 46972268993 succeeded: 243/243 tests, 60 radio recordings and 22 visual comparisons. Merged main 26d3aa0. RC54 46973479327 Quality passed, browser failed at final screenshot timeout; screenshot now taken with simulation paused and 90-second limit. RC55 is stacked on that corrected branch. Implementation: 4 chapters, 2 regions, 10 sites, 4 interiors, 2 scores, fourth ending. Isolated checks: all four endings and restoreCampaign, no wet or steep samples at new driveways, wet basin centre, 25 sites and 8 routes. No additional NPCs, walkable tunnel or artistic acceptance claim. Full native CI and public deployment pending.
+
 # AFTERLIGHT-404 — RC54 candidate
 
 RC52 corrected CI 46971572178 succeeded. RC53 Quality passed at 46972268993; browser and 60-track playback still pending at last check. RC54 stacked on RC53, not merged. Actual code adds flashlight, binocular FOV, JPEG album, field signal logs and camp, without changing collision or driving simulation. Four new tests and native browser photo and optics checks added; not yet executed in CI. Album local to browser, limited to 16; field records are not audio recordings. No stable 1.0 claim.

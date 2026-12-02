@@ -1,6 +1,13 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.54
+# QA — AFTERLIGHT-404 v1.0.0-rc.55
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC55 — Beyond the Signal (candidate, first expansion implementation)
+
+- Playable optional continuation at the calibrated relay, with chapters XI–XIV, three document-based questions and a fourth conditional ending. Original six/ten-chapter routes and three endings remain available. Existing save format extended with optional beyond progress; evidence validation and one-time departure fuel reserve.
+- World extended north to z=3300 (+900 m), two new regions, two connected secondary roads, ten authored locations, four walkable rooms with documents, shared basin water collision and submerged building geometry, two original adaptive scores. Existing original 15 environmental memories and eight tapes retained.
+- Initial architecture uses existing procedural building primitives and site types plus four new archive silhouettes; the railway tunnel is a closed entrance, not a traversable tunnel. No new NPCs or four additional roads yet. Physical acceptance and complete playthrough remain pending.
+- New tests cover all four endings, evidence and save migration; visual harness expanded to 21 region/profile combinations. Isolated campaign functions passed all four ending/restore cases, access-slope and basin checks. Full CI pending; do not merge until RC54 and RC55 validations pass.
 
 ## RC54 — The Wanderer (candidate)
 

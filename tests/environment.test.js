@@ -5,7 +5,7 @@ import {environmentScenes,nearEnvironment,inspectEnvironment,environmentProgress
 import {anomalies,anomalyAt,anomalyThreat} from '../src/anomalies.js';
 import {sites} from '../src/world.js';
 test('all 15 authored site records are optional, local, one-time and persist through the existing save format',()=>{
- let s=newState();assert.equal(environmentScenes.length,sites.length);assert.equal(new Set(environmentScenes.map(x=>x.id)).size,15);
+ let s=newState();assert.equal(environmentScenes.length,sites.filter(p=>p.z<2400).length);assert.equal(new Set(environmentScenes.map(x=>x.id)).size,15);
  for(const b of environmentScenes){Object.assign(s,{x:b.x,z:b.z,stage:0,onFoot:true,walkSpeed:0,campaign:{progress:0,ending:null}});assert.equal(nearEnvironment(s),null);
   s.stage=3;s.campaign.progress=2;s.onFoot=false;assert.equal(inspectEnvironment(s),null);s.onFoot=true;s.walkSpeed=1;assert.equal(inspectEnvironment(s),null);
   s.walkSpeed=0;s.x+=9;assert.equal(inspectEnvironment(s),null);s.x=b.x;assert.equal(inspectEnvironment(s).id,b.id);assert.equal(inspectEnvironment(s),null);}

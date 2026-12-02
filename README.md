@@ -1,8 +1,15 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.54 · Candidata de publicación**
+**v1.0.0-rc.55 · Candidata de publicación**
 
 Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## RC55 — Beyond the Signal (candidate, first expansion implementation)
+
+- Playable optional continuation at the calibrated relay, with chapters XI–XIV, three document-based questions and a fourth conditional ending. Original six/ten-chapter routes and three endings remain available. Existing save format extended with optional beyond progress; evidence validation and one-time departure fuel reserve.
+- World extended north to z=3300 (+900 m), two new regions, two connected secondary roads, ten authored locations, four walkable rooms with documents, shared basin water collision and submerged building geometry, two original adaptive scores. Existing original 15 environmental memories and eight tapes retained.
+- Initial architecture uses existing procedural building primitives and site types plus four new archive silhouettes; the railway tunnel is a closed entrance, not a traversable tunnel. No new NPCs or four additional roads yet. Physical acceptance and complete playthrough remain pending.
+- New tests cover all four endings, evidence and save migration; visual harness expanded to 21 region/profile combinations. Isolated campaign functions passed all four ending/restore cases, access-slope and basin checks. Full CI pending; do not merge until RC54 and RC55 validations pass.
 
 ## RC54 — The Wanderer (candidate)
 
