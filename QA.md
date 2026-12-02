@@ -1,3 +1,8 @@
+## Fase 34 — Unificación atmosférica (candidata RC)
+
+- Corrección de niebla duplicada en terreno PBR y rutas especiales de motocicleta y objetos. Un único acabado de distancia, elevación, dispersión, anomalías y gradación regional, después de mezclar materiales. El retrovisor no reprocesa la imagen ya renderizada; su alternativa procedural conserva la gradación. Luz interior acotada al volumen de habitación en PBR.
+- Tres pruebas de regresión de estructura GLSL. Sin cambios en física, campaña, geometría, controles ni formato de guardado. Validación de shaders, navegador y arte pendiente de CI y revisión visual.
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.45
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.

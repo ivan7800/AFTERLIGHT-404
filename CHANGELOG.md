@@ -1,3 +1,8 @@
+## Fase 34 — Unificación atmosférica (candidata RC)
+
+- Corrección de niebla duplicada en terreno PBR y rutas especiales de motocicleta y objetos. Un único acabado de distancia, elevación, dispersión, anomalías y gradación regional, después de mezclar materiales. El retrovisor no reprocesa la imagen ya renderizada; su alternativa procedural conserva la gradación. Luz interior acotada al volumen de habitación en PBR.
+- Tres pruebas de regresión de estructura GLSL. Sin cambios en física, campaña, geometría, controles ni formato de guardado. Validación de shaders, navegador y arte pendiente de CI y revisión visual.
+
 ## RC45 — Banda sonora original adaptativa (fase 33B)
 
 - Cinco composiciones procedurales originales, una por región: La carretera vacía, Agua sin memoria, La frecuencia, Los ausentes y Más allá del horizonte. Cada una tiene cuatro acordes de ocho segundos y un motivo melódico propio de ocho posiciones, con notas y silencios. Armonía y motivos deterministas, sin recursos musicales externos.
