@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.31
+
+Base: main 7c77cac. Validación local parcial previa a CI remoto.
+
+## RC31 — Protagonista visible y cámara exterior a pie (fase 26D)
+
+- Cámara exterior opcional a pie con C/Y; primera persona sigue siendo la predeterminada. Se comprueba el espacio detrás del jugador con colisiones peatonales, puertas y motocicleta aparcada; si no hay dos metros libres se vuelve temporalmente a primera persona. Distancia máxima 3,25 m. Es una aproximación conservadora 2D con altura de terreno, no una cámara con raycast 3D completo.
+- Modelo procedural original del protagonista con casco claro, visor azul oscuro, ropa de expedición, mochila y guantes. Reutiliza el esqueleto humano y el skinning existente; animación de brazos y piernas basada en el ciclo de marcha, velocidad, retroceso y orientación lateral. Malla propia en cámara exterior y sombras solares asociadas. No se modifica la malla de los NPC ni del motorista sentado.
+- Transición visual de montaje/desmontaje mediante un leve descenso de cámara de hasta 7 cm durante 0,42 s, desactivado con movimiento reducido. No es una animación corporal de subida/bajada de la moto. Se conservan las comprobaciones físicas de montaje, controles y guardado v1; cámara peatonal y transición son estados transitorios y se reinician al cargar o recuperar.
+- QA local: 52/52 pruebas, cuatro nuevas y 48 regresiones verificadas contra main (incluidos controles de puertas, audio, exploración, recuperación, simulación, vida y guardados). Se detectó una copia antigua del test de coleccionables local; se sustituyó por el test exacto de main antes de repetir la suite. Sintaxis JS, build de 34 módulos y tres shaders GLES correctos. Tres capturas nativas Mesa llvmpipe de quieto, caminar y correr sin errores GL; malla y poses finitas comprobadas. La captura local usa un trazador diagnóstico adaptado; se incorpora PLAYER_ONLY al trazador del repositorio. La prueba de renderizado y el smoke Chromium se amplían para comprobar cámara exterior; pendientes de CI remoto.
+- RC30 superó Quality, Chromium y Pages en 46833022409. RC31 pendiente de suite completa (148 pruebas esperadas) y smoke. Pendiente: animaciones corporales de montaje, pulido de marcha y modelo artístico, cámara 3D avanzada, mando físico y rendimiento real. No se afirma calidad 9,5/10.
+
+Reproducción: node --test tests/{player-view,door-motion,room-controls,audio-feedback,explore,recovery,sim,life,savefile}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py; PLAYER_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-player; python tools/replay-render.py /tmp/afterlight-player. Suite completa y smoke Chromium obligatorios antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.30
 
 Base: main b39195f. Validación local parcial previa a CI remoto.

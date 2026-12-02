@@ -67,6 +67,10 @@ with TemporaryDirectory() as tmp:
             wait_until(page, "window.__afterlight.mode === 'play'")
             page.locator('#mountBtn').click()
             wait_until(page, 'window.__afterlight.state.onFoot')
+            page.keyboard.press('c')
+            wait_until(page, 'window.__afterlight.state.footCamera === true')
+            page.keyboard.press('c')
+            wait_until(page, 'window.__afterlight.state.footCamera === false')
             before_steps = page.evaluate('window.__afterlightAudioEvents')
             page.keyboard.down('w')
             try:

@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 26C partial: RC30 animated sliding doors, synchronized collision and safe reversal; 41 local tests and three native GLES captures passed; 144 total tests expected in CI. RC29 deployed successfully. Confirm RC30 CI. Next: finish phase 26 with visible protagonist animation and mounting transitions, then phase 27 AI/navigation and routines. Local shadows, higher-fidelity art and audio, hardware performance and streaming remain open.
+Phase 26D: RC31 visible helmeted protagonist, optional pedestrian chase camera with conservative obstacle clearance and mount camera dip; 52 local tests and three native GLES captures passed; 148 total tests expected in CI. RC30 deployed successfully. Confirm RC31 CI. Next: phase 27A, navigation and intelligent NPC routines. Full body mount animation, camera 3D raycast, higher-fidelity art and audio, local shadows, hardware performance and streaming remain open.
