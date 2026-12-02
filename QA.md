@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.42
+
+Base: main 32d31ff. Validación local parcial sobre artefacto Pages RC41 y regresiones verificadas por hash.
+
+## RC42 — Halos y anomalías ambientales (fase 32A)
+
+- Tres fenómenos sobrenaturales de emplazamiento fijo: El halo del lago (azul, Puesto del Eco, desde el capítulo II), La corona del pórtico (violeta, desde el IV), El último testigo (ámbar, Mirador de la frontera, desde el VI). Se activan al acercarse a 80 m, alcanzan intensidad máxima a 40 m y se registran a 30 m. Pueden volver a verse al regresar antes del desenlace, pero se anotan una sola vez. No bloquean campaña, física ni controles.
+- Efecto angular de halo en shader de cielo, anclado a un punto 18 m sobre el terreno, más mezcla cromática local en shader de materiales del mundo. Sin parpadeos, cambios de cámara ni animación añadida; compatible con movimiento reducido. No es una fuente luminosa física, no tiene reflejos de halo ni sombras propias, y no modifica las rutas tempranas de sombreado PBR de moto y bidón. Se añade opción diagnóstica interna anomalies:false. Los fenómenos se desactivan en el epílogo.
+- Registro persistente en campo opcional anomalies del guardado v1, validación de identificadores y progreso, cola de avisos narrativos con señal sonora existente y diario. Los guardados anteriores siguen funcionando. No se añaden requisitos para los finales.
+- QA local: 60/60 pruebas (7,38 s), cuatro nuevas y 56 regresiones de 13 archivos verificados por hash contra main. Runtime del artefacto Pages RC41 (15596061326); los seis archivos funcionales nuevos/modificados coinciden con los hashes locales. Sintaxis JS, build de 43 módulos y compilación/enlace de tres shaders GLES en Mesa llvmpipe correctos. Seis capturas nativas (tres comparaciones con/sin efecto) sin errores GL; diferencias visuales comprobadas. Se utilizó un trazador diagnóstico local adaptado de RC14; se añade el mismo modo ANOMALIES_ONLY al trazador actual del repositorio. Sin pruebas de GPU física ni partida manual.
+- RC41 superó Quality, Chromium y Pages en 46865159111. RC42 pendiente de suite completa (212 pruebas previstas), smoke Chromium y Pages. Pendiente: anomalías con mayor variedad visual, efectos interactivos, sonido espacial y música, pulido artístico, rendimiento y prueba integral.
+
+Reproducción: node --test tests/{anomalies,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py; python tools/check-shaders.py; ANOMALIES_ONLY=1 node tools/trace-render.mjs /tmp/afterlight-anomalies; python tools/replay-render.py /tmp/afterlight-anomalies. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.41
 
 Base: main 0dd4875. Validación local parcial sobre la copia RC40.
