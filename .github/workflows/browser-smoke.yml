@@ -9,8 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright/python:v1.57.0
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright==1.57.0
       - run: python tools/browser-smoke.py
+      - name: Regional visual acceptance (software WebGL)
+        run: python tools/visual-acceptance.py
+      - name: Upload visual QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: afterlight-visual-qa
+          path: qa-visual/
+          if-no-files-found: warn
