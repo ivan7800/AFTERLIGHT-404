@@ -31,6 +31,9 @@ test('decision UI: resume, wrong channel, correct channel, journal, ending and p
  $('inventoryBtn').click();assert.equal($('environmentProgress').textContent,'Memorias del valle: 1/15');assert.ok($('journal').childNodes.some(e=>e.textContent.includes('El mapa del regreso')));
  $('inventoryBack').click();$('pauseBtn').click();$('exitBtn').click();
  assert.ok(JSON.parse(storage.get(key)).state.story.includes('env-violet'));
+ // A restored fourteen-chapter secret ending must display its actual title in the epilogue HUD.
+ const secret=newState();secret.stage=3;secret.campaign={progress:3,ending:'witness',frontier:3,beyond:3};secret.collected=['village-1','fuel-1','shelter-2','pump-1','quarry-1','rail-0','chapel-0','relay-0','sunken-0','tunnel-0','zero-0','horizon-0'];secret.met=['ines','tomas'];secret.discovered=sites.filter(p=>p.z>=2400).map(p=>p.id);secret.relayAligned=true;secret.relayChannel=47;Object.assign(secret,place('horizon'));storage.set(key,JSON.stringify({version:1,state:secret}));
+ $('resume').click();assert.equal(window.__afterlight.mode,'play');frame(performance.now());assert.equal(window.__afterlight.state.campaign.ending,'witness');assert.equal($('objective').textContent,'Los testigos del horizonte');assert.match($('distance').textContent,/14\/14/);$('pauseBtn').click();$('exitBtn').click();
  // A valid but blocked position must not resume after cancellation.
  const bad=newState();bad.onFoot=true;bad.parked={x:bad.x,z:bad.z,yaw:bad.yaw};storage.set(key,JSON.stringify({version:1,state:bad}));$('resume').click();assert.equal(window.__afterlight.mode,'recovery');$('recoveryCancel').click();assert.equal(window.__afterlight.mode,'menu');assert.equal(JSON.parse(storage.get(key)).state.onFoot,true);
  }

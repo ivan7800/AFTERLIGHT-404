@@ -37,10 +37,11 @@ with TemporaryDirectory() as tmp:
                 const {createRenderer}=await import('./src/render.js');
                 const {newState,roadX,roadAngle}=await import('./src/sim.js');
                 const {anomalies,anomalyAt}=await import('./src/anomalies.js');
+                const {rooms}=await import('./src/rooms.js');
                 const canvas=document.querySelector('#scene'), start=performance.now();
                 const renderer=createRenderer(canvas), gl=canvas.getContext('webgl2');
                 const ext=gl.getExtension('WEBGL_debug_renderer_info');
-                window.qa={renderer,gl,canvas,newState,roadX,roadAngle,anomalies,anomalyAt};
+                window.qa={renderer,gl,canvas,newState,roadX,roadAngle,anomalies,anomalyAt,rooms};
                 return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
                         version:gl.getParameter(gl.VERSION),initMs:performance.now()-start,
                         vertices:renderer.vertices};
@@ -111,12 +112,30 @@ with TemporaryDirectory() as tmp:
                 anomaly_results.append(result)
                 print("Anomaly visual QA:", result, flush=True)
             assert len(anomaly_results) == 7
+            interior_results = []
+            for room_id in ["sunken", "tunnel", "zero", "horizon", "dam", "motel", "camp-north"]:
+                result = page.evaluate("""id=>{
+                    const {renderer,gl,canvas,newState,rooms}=window.qa;
+                    const room=rooms.find(r=>r.id===id),s=newState();
+                    Object.assign(s,{x:room.x,z:room.z-room.d/2+.8,yaw:0,onFoot:true,parked:null,elapsed:1200});
+                    renderer.draw(s,{quality:1,motion:true,dayCycle:true});
+                    const pixels=new Uint8Array(canvas.width*canvas.height*4),colors=new Set();
+                    gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+                    for(let i=0;i<pixels.length;i+=124)colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
+                    return {id,colors:colors.size,error:gl.getError(),png:canvas.toDataURL('image/png')};
+                }""", room_id)
+                png = result.pop("png")
+                assert result["error"] == 0 and result["colors"] > 16, result
+                (output / f"interior-{room_id}.png").write_bytes(b64decode(png.split(",", 1)[1]))
+                interior_results.append(result)
+                print("Interior visual QA:", result, flush=True)
+            assert len(interior_results) == 7
             assert not errors, errors
-            report = {"environment": metadata, "cases": results, "anomalies": anomaly_results,
+            report = {"environment": metadata, "cases": results, "anomalies": anomaly_results, "interiors": interior_results,
                       "method": "One warm-up and three WebGL draws with synchronous one-pixel readback (median reported) per static pose; Draw-to-readback latency includes browser/driver overhead; not gameplay FPS or physical hardware acceptance."}
             (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             browser.close()
-            print("Visual QA: 21/21 regional/profile cases and 7/7 new anomaly comparisons OK", flush=True)
+            print("Visual QA: 21/21 regional/profile cases 7/7 new anomaly comparisons and 7/7 northern interior captures OK", flush=True)
     finally:
         server.shutdown()
         server.server_close()
