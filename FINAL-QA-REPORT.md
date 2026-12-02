@@ -1,3 +1,13 @@
+# AFTERLIGHT-404 — RC50 Ghost Frequencies acceptance report (candidate)
+
+- RC48 Pages: successful run 46954622994. RC49 PR #5: Quality and Chromium successful in 46954945485; merged as e41126fd0c6864c4a3409451cbeb083fb3648487. RC49 Pages push not yet independently verified.
+- RC50 radio: four recorded-music stations (8/8/8/6), 30 CC BY 4.0 source recordings catalogued, plus five existing original procedural scores. Credits and source URLs recorded; game settings include artist/title/license/source. No binary MP3 downloaded by the local environment (DNS unavailable); GitHub build-time fetch is required. Initial digest is measured on retrieval, not pinned upstream. The same tested artifact is used for deployment.
+- Isolated V8 execution: 4/4 new radio tests passed using small assertion and file-URL/media doubles; not a full native Node suite. Function-body parse passed for edited JS after import/export stripping. Native browser, MP3 retrieval/decoding, UI integration and full regression suite pending CI.
+- New tests cover catalog, preference bounds, no immediate repeat, lazy playback, pause, original score station, retry gating and end fades; browser workflow tests all 30 recordings and game radio controls. Radio off by default. Physics, collision, saves and soundtrack compositions unchanged.
+- Remaining acceptance: CI and public deployment, manual music selection/listening and balance, physical GPU and controller, complete manual campaign. No stable 1.0 claim.
+
+## Prior report
+
 # AFTERLIGHT-404 — FINAL-QA-REPORT (RC49 candidate)
 
 RC48: PR #4, 234/234 tests, browser and 15/15 native WebGL views passed, no GL errors. Artifact 15642534603 (15 regional views and one gameplay image), run 46951081250. RC47 push 46951894095 deployed successfully. RC48 merged as 99e1dc0d40df4843c606ac718728790d015f8577; deployment pending verification.

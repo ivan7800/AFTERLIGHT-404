@@ -3,3 +3,6 @@ site/
 .DS_Store
 Thumbs.db
 *.log
+
+radio-assets/
+qa-visual/
