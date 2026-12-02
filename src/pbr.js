@@ -32,9 +32,11 @@ vec3 shadeSurface(vec3 n,vec3 v,vec3 l,vec3 base,float metallic,float rough,floa
  sky=mix(sky,vec3(dot(sky,vec3(.2126,.7152,.0722)))*1.25,neutralEnv);
  vec3 envF=fresnelSchlick(nv,f0);c+=(base*(1.-metallic)*(1.-envF)*ambient*1.35+sky*envF*(1.-rough*.65)) * ao*mix(1.,.13,night);
  if(!cockpit&&lampOn>.5){vec3 delta=pos-lampOrigin;float dist=length(delta);vec3 ld=normalize(delta);float beam=smoothstep(.88,.985,dot(ld,lampDir))*max(0.,1.-dist/65.);c+=base*(1.-metallic*.7)*vec3(1.,.85,.61)*beam*beam*max(0.,dot(n,-ld))*(.4+night*1.6);}
+ // Match the room volume used by the legacy material path, before display conversion.
+ if(!cockpit&&interiorStrength>0.&&all(lessThanEqual(abs(pos-interiorCenter),interiorHalf))){vec3 delta=interiorOrigin-pos;float d=length(delta);float falloff=1./(1.+d*d*.16);float facing=.22+.78*max(0.,dot(n,delta/max(d,.001)));c*=.66;c+=base*(1.-metallic*.7)*interiorTint*interiorStrength*falloff*facing*(.65+night*.9);}
  c+=emission;
  c=linearSrgb(c/(1.+.16*c));
- if(!cockpit){float fog=1.-exp(-length(pos-eye)*(.00115+fogAmount*.005+rain*.0015));vec3 fc=mix(vec3(.54,.51,.66),vec3(.24,.33,.52),dusk);fc=mix(fc,vec3(.055,.085,.16),night);c=mix(c,fc,clamp(fog,0.,.96));}
+ // Distance haze, anomaly tint and grading are applied once by finishSurface.
  return clamp(c,0.,1.);
 }
 vec3 shadePBR(vec3 n,vec3 v,vec3 l,vec2 uv){

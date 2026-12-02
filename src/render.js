@@ -83,9 +83,13 @@ ${PBR_GLSL}
 ${BIKE_GLSL}
 ${WORLD_GLSL}
 ${REGIONAL_GLSL}
+// All scene surfaces receive atmosphere exactly once, after local shading and blending.
+vec3 finishSurface(vec3 finalColor){if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);finalColor=mix(finalColor,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));finalColor=mix(finalColor,anomalyTint*(.45+.35*(1.-night)),haze);}else finalColor=mix(finalColor,finalColor*.55+anomalyTint*.45,field*.58);}return cockpit?clamp(finalColor,0.,1.):regionalGrade(finalColor);}
 void main(){vec3 n=normalize(normal),v=normalize(eye-pos),l=normalize(sun);if(dot(n,v)<0.)n=-n;
-if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
-if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(cockpit?surface:regionalGrade(surface),1.);return;}
+// Mirror texture already contains scene atmosphere and grading. Apply glass tint only.
+if(material==5){vec2 uv=vec2(.5-(abs(localPos.x)-.91)/.368*sign(localPos.x),.5+(localPos.y-.10)/.202);uv=clamp(uv,vec2(.025),vec2(.975));vec3 reflected=mirrorReady?texture(rearView,uv).rgb*.88:regionalGrade(skyColor(normalize(vec3(0.,uv.y-.4,1.))));outColor=vec4(clamp(mix(reflected,vec3(.62,.72,.83),.06),0.,1.),1.);return;}
+if(material==100){vec3 surface=shadePBR(n,v,l,color.xy);outColor=vec4(finishSurface(surface),1.);return;}
+if(bikeSurface&&material!=5&&material!=8&&material!=9){vec3 surface=shadeBike(n,v,l);outColor=vec4(finishSurface(surface),1.);return;}
 float diff=max(0.,dot(n,l)),top=max(0.,n.y),spec=max(0.,dot(n,normalize(l+v)));vec3 base=color;
 float coarse=noise(pos.xz*.72),fine=mix(noise(pos.xz*11.),.5,smoothstep(.04,.20,length(fwidth(pos.xz))));float rough=.45;
 if(material==1){
@@ -135,7 +139,7 @@ if(material==4||material==10){vec3 reflected=skyColor(reflect(-v,n));float f=pow
 if(material==15){float f=pow(1.-max(0.,dot(n,v)),4.);c=mix(c,skyColor(reflect(-v,n)),.10+.35*f);c+=warm*pow(spec,68.)*.48;}
 if(material==16){c=mix(c,skyColor(reflect(-v,n))*(.62+.38*base),.24);}
 if(material==45){c=mix(c,skyColor(reflect(-v,n))*.65,.30+.30*pow(1.-max(0.,dot(n,v)),3.));}
-if(material==5){vec2 uv=vec2(.5-(abs(localPos.x)-.91)/.368*sign(localPos.x),.5+(localPos.y-.10)/.202);uv=clamp(uv,vec2(.025),vec2(.975));c=mirrorReady?texture(rearView,uv).rgb*.88:skyColor(vec3(0.,uv.y-.4,1.));c=mix(c,vec3(.62,.72,.83),.06);}
+
 if(material==7){float a=sin(pos.x*.74+pos.z*.42+time*.75),b=cos(pos.z*1.17-pos.x*.3-time*.83);vec3 ripple=normalize(vec3(.027*a+.018*b,1.,.021*b-.016*a));if(worldSurface){float nearWater=1.-smoothstep(15.,100.,length(pos-eye));float c1=sin(dot(pos.xz,vec2(2.4,1.9))-time*2.1),c2=sin(dot(pos.xz,vec2(-3.1,2.7))+time*2.8);ripple=normalize(ripple+vec3(c1*.022+c2*.011,0.,c1*.012-c2*.024)*nearWater*(1.+rain));}float fres=.18+.80*pow(1.-max(0.,dot(ripple,v)),4.);vec3 deep=mix(base*.50,vec3(.17,.35,.37),noise(pos.xz*.033));c=mix(deep,skyColor(reflect(-v,ripple)),fres);c+=warm*pow(max(0.,dot(ripple,normalize(l+v))),72.)*.72;}
 c*=mix(vec3(1.),vec3(.22,.25,.32),night);
 if(material==49)c=relayAligned>0.5&&interiorStrength>0.?vec3(.35,.91,.65):vec3(.16,.18,.17);
@@ -149,7 +153,7 @@ if(cockpit)c=max(c,base*.22);
 
 // Gentle filmic shoulder, preserving dark detail without a separate postprocess.
 c=max(c,vec3(0.));c=c/(1.+.16*c);c=pow(c,vec3(.94));
-vec3 finalColor=mix(c,natural,naturalMix);if(!cockpit){vec3 ray=pos-eye;float distanceToEye=length(ray);float elevation=abs(ray.y)/max(distanceToEye,.001);float layer=mix(1.25,.72,smoothstep(.02,.65,elevation));float fog=1.-exp(-distanceToEye*(.00115+fogAmount*.005*layer+rain*.0015));vec3 fc=mix(vec3(.65,.48,.48),vec3(.31,.38,.59),dusk);float scatter=pow(max(0.,dot(ray/max(distanceToEye,.001),sun)),8.)*(1.-night)*(1.-rain*.75);fc+=vec3(.22,.10,.035)*scatter;fc=mix(fc,vec3(.055,.085,.16),night);finalColor=mix(finalColor,fc,clamp(fog,0.,.96));}if(!cockpit&&anomalyStrength>0.){float field=anomalyStrength*(1.-smoothstep(8.,65.,length(pos.xz-anomalyPoint.xz)));if(anomalyStyle>0.5&&anomalyStyle<1.5){float haze=field*(.30+.55*(1.-exp(-length(pos-eye)*.035)));finalColor=mix(finalColor,anomalyTint*(.45+.35*(1.-night)),haze);}else finalColor=mix(finalColor,finalColor*.55+anomalyTint*.45,field*.58);}outColor=vec4(cockpit||material==5?clamp(finalColor,0.,1.):regionalGrade(finalColor),1.);}`;
+outColor=vec4(finishSurface(mix(c,natural,naturalMix)),1.);}`;
 export const SHADOWF=`#version 300 es
 precision highp float;out vec4 outColor;void main(){outColor=vec4(0.);}`;
 export const SKYV=`#version 300 es
