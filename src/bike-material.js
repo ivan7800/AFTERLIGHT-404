@@ -8,7 +8,9 @@ export function bikeDetailPixels(){
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const i=(y*size+x)*4,n=noise(x,y)-.5,u=x/size*tau,v=y/size*tau;
   data[i]=clamp8(128+34*Math.sin(v*23+Math.sin(u*2)*.55)+17*(noise(0,y)-.5)+10*n);
-  data[i+1]=clamp8(128+32*Math.sin(u*13+2*Math.sin(v*7))*Math.sin(v*17+Math.sin(u*5))+25*n);
+  // Leather: broad grain plus small irregular pore clusters, periodic in both axes.
+  const pore=Math.pow(Math.max(0,Math.sin(u*29+Math.sin(v*11))*Math.sin(v*31+Math.sin(u*9))),4);
+  data[i+1]=clamp8(128+24*Math.sin(u*13+2*Math.sin(v*7))*Math.sin(v*17+Math.sin(u*5))-32*pore+19*n);
   data[i+2]=clamp8(128+13*Math.sin(u*3)*Math.cos(v*5)+20*n);
   data[i+3]=clamp8(128+39*Math.cos(u*24)*Math.cos(v*24)+10*n);
  }
@@ -33,7 +35,7 @@ vec3 shadeBike(vec3 n,vec3 v,vec3 l){
  if(material==4||material==10){metal=.96;rough=.19;scale=2.;gain=.12;}
  else if(material==16){metal=.76;rough=.35;scale=3.;gain=.23;}
  else if(material==15){metal=.34;rough=.26;scale=2.;gain=.13;}
- else if(material==14){rough=.76;scale=4.;gain=.32;}
+ else if(material==14){bool fabric=color.r>color.g*1.25;rough=fabric?.84:.68;scale=fabric?4.8:3.4;gain=fabric?.22:.18;}
  else if(material==6||material==11){rough=.88;scale=4.;gain=.22;}
  vec4 t=bikeGrain(localPos,normalize(localNormal),scale);
  grain=(material==4||material==10||material==16)?t.r:material==15?t.b:material==14?(color.r>color.g*1.25?t.a:t.g):t.g;
@@ -42,6 +44,6 @@ vec3 shadeBike(vec3 n,vec3 v,vec3 l){
  // Screen-space height gradient supplies subtle micro-normal detail with stable mipmaps.
  vec3 dx=dFdx(pos),dy=dFdy(pos),r1=cross(dy,n),r2=cross(n,dx);
  float det=dot(dx,r1);if(abs(det)>1e-10){vec3 grad=sign(det)*(dFdx(grain)*r1+dFdy(grain)*r2);n=normalize(abs(det)*n-.00032*grad);}
- float wet=rain*(material==14?.25:material==6||material==11?.35:.8);rough=mix(rough,max(.12,rough*.43),wet);base*=1.-wet*.16;
+ float wet=rain*(material==14?.32:material==6||material==11?.35:.8);rough=mix(rough,max(.12,rough*.43),wet);base*=1.-wet*.16;
  return shadeSurface(n,v,l,base,metal,rough,ao,vec3(0.),.65);
 }`;
