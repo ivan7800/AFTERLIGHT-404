@@ -1,3 +1,4 @@
+import {needsService,serviceBike} from './maintenance.js';
 import {walkingDefaults,walkTarget,walkVelocity,updateGait} from './pedestrian.js';
 import {doorBlocks} from './room-controls.js';
 import {suspensionDefaults} from './traction.js';
@@ -24,4 +25,4 @@ export function walk(s,input,dt,obs){
 }
 export function nearbyResource(s){return s.onFoot?resources.find(p=>{const r=rooms.find(r=>r.id===p.room);return !s.collected.includes(p.id)&&near(s,p)<1.9&&Math.abs(s.x-r.x)<r.w/2-.15&&Math.abs(s.z-r.z)<r.d/2-.15;}):null;}
 export function collect(s){const p=nearbyResource(s);if(!p)return null;s.collected.push(p.id);if(p.kind!=='note')s.inventory[p.kind]++;return {ok:true,text:p.kind==='note'?`${p.name}: ${p.text}`:`Recogido: ${p.name}.`};}
-export function useItem(s,kind){if(!['fuel','parts'].includes(kind))return {ok:false,text:'Recurso desconocido.'};if(Math.abs(s.speed)>.5||s.onFoot&&(!s.parked||near(s,s.parked)>2.6))return {ok:false,text:'Detén la moto o acércate a ella.'};const key=kind==='fuel'?'fuel':'condition',amount=kind==='fuel'?35:45;if(s[key]>=100)return {ok:false,text:'Ya está al máximo.'};if(!s.inventory[kind])return {ok:false,text:'No quedan recursos de este tipo.'};s.inventory[kind]--;s[key]=Math.min(100,s[key]+amount);return {ok:true,text:kind==='fuel'?'Depósito abastecido.':'Motocicleta reparada.'};}
+export function useItem(s,kind){if(!['fuel','parts'].includes(kind))return {ok:false,text:'Recurso desconocido.'};if(Math.abs(s.speed)>.5||s.onFoot&&(!s.parked||near(s,s.parked)>2.6))return {ok:false,text:'Detén la moto o acércate a ella.'};const key=kind==='fuel'?'fuel':'condition',amount=kind==='fuel'?35:45;if(s[key]>=100&&(kind!=='parts'||!needsService(s)))return {ok:false,text:'Ya está al máximo.'};if(!s.inventory[kind])return {ok:false,text:'No quedan recursos de este tipo.'};s.inventory[kind]--;s[key]=Math.min(100,s[key]+amount);if(kind==='parts')serviceBike(s,amount);return {ok:true,text:kind==='fuel'?'Depósito abastecido.':'Motocicleta reparada.'};}

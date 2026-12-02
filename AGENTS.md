@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 30B: RC39 three-stage optional field investigation with two persistent resolutions, actual rail interior lighting consequence and one-time motorcycle reward; 64 verified local tests passed. RC38 deployed successfully. Confirm RC39 CI (195 expected tests). Next: phase 31A survival/maintenance and motorcycle upgrades. More field missions, new physical interaction props, additional NPCs, art/audio fidelity, manual campaign and hardware performance remain open.
+Phase 31A: RC40 component wear, servicing and three persistent workshop upgrades integrated with simulation and inventory; 63 verified local tests passed. RC39 deployed successfully. Confirm RC40 CI (202 expected tests). Next: phase 31B survival and expedition balance, then phase 32 anomalies and environmental events. Full campaign balance, visual motorcycle customization, more field missions, additional NPCs, art/audio fidelity and hardware performance remain open.

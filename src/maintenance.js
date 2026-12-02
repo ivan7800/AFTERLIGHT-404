@@ -1,0 +1,14 @@
+// Arcade component wear and permanent workshop upgrades. Percentages, not physical measurements.
+import {sites} from './world.js';
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+export const components=['engine','tyres','suspension'];
+export const upgrades=Object.freeze({engine:{name:'Motor eficiente',detail:'−18% de consumo'},tyres:{name:'Neumáticos mixtos',detail:'+16% de agarre, hasta el límite'},suspension:{name:'Suspensión reforzada',detail:'−35% de irregularidades'}});
+export const newMaintenance=()=>({wear:{engine:100,tyres:100,suspension:100},upgrades:[]});
+export function restoreMaintenance(value,parts){const m=newMaintenance();for(const k of components)if(Number.isFinite(value?.wear?.[k]))m.wear[k]=clamp(value.wear[k],0,100);m.upgrades=components.filter(k=>Array.isArray(value?.upgrades)&&value.upgrades.includes(k)).slice(0,parts);return m;}
+export function bikeModifiers(s){const m=s.maintenance||newMaintenance(),w=m.wear,u=m.upgrades;return {power:.75+.25*w.engine/100,grip:(.75+.25*w.tyres/100)*(u.includes('tyres')?1.16:1),fuel:(1+.3*(1-w.engine/100))*(u.includes('engine')?.82:1),rough:(1+.5*(1-w.suspension/100))*(u.includes('suspension')?.65:1)};}
+export function wearBike(s,distance,grip,throttle,brake,rough){if(!Number.isFinite(distance)||distance<=0)return;const m=s.maintenance??=newMaintenance(),w=m.wear;w.engine=clamp(w.engine-distance*.002*(.5+throttle),0,100);w.tyres=clamp(w.tyres-distance*.003*(1+(1-grip)+brake),0,100);w.suspension=clamp(w.suspension-distance*.003*(1+rough*8)*(m.upgrades.includes('suspension')?.65:1),0,100);}
+export function needsService(s){return components.some(k=>(s.maintenance?.wear?.[k]??100)<100);}
+export function serviceBike(s,amount){const m=s.maintenance??=newMaintenance();for(const k of components)m.wear[k]=Math.min(100,m.wear[k]+amount);}
+export function workshopReason(s,key){if(!Object.hasOwn(upgrades,key))return 'Mejora desconocida.';if(s.maintenance?.upgrades.includes(key))return 'Ya instalada.';const p=sites.find(p=>p.id==='workshop'),bike=s.onFoot?s.parked:s;if(!bike||Math.abs(s.speed)>.5||Math.hypot(bike.x-p.x,bike.z-p.z)>26||s.onFoot&&Math.hypot(s.x-bike.x,s.z-bike.z)>2.6)return 'Detén la moto en el Taller del Viaducto y acércate a ella.';if(!s.inventory.parts)return 'Necesitas una caja de piezas.';return '';}
+export function installUpgrade(s,key){const why=workshopReason(s,key);if(why)return {ok:false,text:why};const m=s.maintenance??=newMaintenance();s.inventory.parts--;m.upgrades.push(key);m.wear[key]=100;return {ok:true,text:upgrades[key].name+' instalada.'};}
+export function maintenanceSummary(s){const m=s.maintenance||newMaintenance();return `Motor ${Math.ceil(m.wear.engine)}% · Neumáticos ${Math.ceil(m.wear.tyres)}% · Suspensión ${Math.ceil(m.wear.suspension)}% · Mejoras ${m.upgrades.length}/3`;}

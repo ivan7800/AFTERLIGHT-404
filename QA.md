@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.40
+
+Base: main eff6ed8. Validación local parcial sobre artefacto Pages RC39 y regresiones verificadas por hash.
+
+## RC40 — Mantenimiento y mejoras de motocicleta (fase 31A)
+
+- Tres estados de componentes (motor, neumáticos y suspensión) con desgaste ligado a desplazamiento real, acelerador, frenada y superficie. No se desgastan al caminar o permanecer inmóvil. El motor desgastado pierde hasta un 25% de fuerza motriz y consume hasta un 30% más; neumáticos desgastados reducen el multiplicador de agarre hasta un 25%; suspensión desgastada aumenta la amplitud de las irregularidades hasta un 50%. Son parámetros de equilibrio arcade, no mediciones mecánicas. El estado general por impactos se mantiene independiente.
+- Tres mejoras permanentes instalables en el Taller del Viaducto desde la mochila: motor eficiente (multiplicador de consumo 0,82), neumáticos mixtos (multiplicador de agarre 1,16, limitado al agarre máximo 1), suspensión reforzada (multiplicador de irregularidades y desgaste de suspensión 0,65). Cada una consume una caja de piezas, restaura ese componente y no puede repetirse. Requiere moto detenida a menos de 26 m del taller y, si se está a pie, a menos de 2,6 m de la moto. Las piezas existentes compiten con la reparación y los encargos; no se introducen recursos infinitos.
+- La reparación con piezas recupera hasta 45 puntos del estado general y de cada componente, incluso si el estado general ya está al máximo. Se añaden indicadores de componentes y botones de mejora en la mochila. Se mantiene la escala de combustible 0–100, las recompensas existentes y el límite de velocidad original. Guardado v1 con campo opcional maintenance, valores acotados, mejoras únicas y número limitado por piezas recogidas; los guardados anteriores empiezan con los componentes al 100% y sin mejoras. No se altera el modelo 3D ni se simula la instalación física.
+- QA local: 62/62 pruebas en una ejecución y 1/1 de interfaz en otra (63/63 en total). Siete nuevas pruebas y 56 regresiones, obtenidas de la copia original y verificadas por hash contra main; runtime exacto del artefacto Pages RC39 (15594256313). Se comprueba desgaste por terreno y distancia, ausencia de desgaste en reposo/a pie, consumo durante conducción simulada, requisitos y costes de instalación, límites, reparación y restauración. La prueba de interfaz utiliza los manejadores reales de main con dobles DOM, almacenamiento y WebGL. Sintaxis JS y build de 41 módulos correctos. Los siete archivos nuevos/modificados coinciden con los hashes locales probados. No se ha medido distancia de frenado, oscilaciones reales de la cámara o rendimiento físico con las mejoras; la suite completa y Chromium quedan pendientes de CI.
+- RC39 superó Quality, Chromium y Pages en 46861655150. RC40 pendiente de suite completa (202 pruebas previstas), smoke Chromium y Pages. Pendiente: equilibrio mediante una expedición completa, mejoras visuales y personalización, depósito ampliado si se revisa el sistema de capacidad, supervivencia del protagonista, nuevas anomalías, fidelidad artística, audio y pruebas manuales.
+
+Reproducción: node --test tests/{maintenance,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --test tests/maintenance-ui.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.39
 
 Base: main f81c28a. Validación local parcial sobre artefacto Pages RC38 y regresiones verificadas por hash.
