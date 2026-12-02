@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Next priority
-Phase 26A: RC28 responsive pedestrian locomotion, strafing, extra gamepad axes and distance-based camera gait; 135 local tests passed. RC27 deployed successfully. Confirm RC28 CI. Next: phase 26B, pedestrian interaction feedback, footstep sound and visible animation where appropriate; then phase 27 AI/navigation. Secret rooms, door animation, local shadows, higher-fidelity art, audio, hardware performance and streaming remain open.
+Phase 26B partial: RC29 distance-synchronized footsteps and interaction sound cues, 66 local tests passed on published RC28 runtime with verified source hashes; 140 total tests expected in CI, expanded browser audio smoke pending. RC28 deployed successfully. Confirm RC29 CI. Next: phase 26C, visible animation and interaction feedback; then phase 27 AI/navigation and routines. Door animation, local shadows, higher-fidelity art and audio, hardware performance and streaming remain open.

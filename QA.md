@@ -1,3 +1,20 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.29
+
+Base: main 26038ce. Validación local parcial sobre el artefacto de Pages RC28, más cambios comprobados por hash.
+
+## RC29 — Pisadas y respuesta sonora (fase 26B parcial)
+
+- Pisadas procedurales discretas sincronizadas con la distancia recorrida: un pulso por cada medio ciclo del paso de RC28, aproximadamente 0,785 m. Cinco perfiles: camino, grava, terreno irregular, madera y piedra; la lluvia modifica el timbre exterior y la velocidad modifica la intensidad. Se sustituye la capa de ruido peatonal continuo, manteniendo motor, viento, lluvia, rodadura de moto e impactos.
+- Siete perfiles de interacción: recogida, puerta, interruptor, repetidor, montaje/desmontaje, acción correcta y acción bloqueada. Los sonidos usan ruido filtrado y tonos originales, con envolventes cortas, límite de frecuencia de disparo y liberación de nodos al terminar. No se incorporan archivos de audio externos.
+- El rastreador evita duplicar pisadas en fotogramas inmóviles, pausas, silencio, cambios de sesión, discontinuidades y cambios de montaje. El volumen se controla mediante la configuración existente; las señales de texto permanecen. Se silencia la nueva capa al salir del juego activo.
+- QA local: 66/66 pruebas (cinco nuevas y 61 regresiones de audio, simulación y otros subsistemas), ejecutadas sobre los módulos reales de RC28 recuperados del artefacto publicado de Pages 15546941283 y los archivos modificados, con tests de regresión que coinciden por hash con main. Incluye caminata real de simulación, parada por obstáculo, perfiles, reinicios y doble de Web Audio. Sintaxis JS y build Pages de 33 módulos correctos. Los cuatro blobs JS modificados/nuevos coinciden con los probados.
+- RC28 superó Quality, Chromium y Pages en 46757953242. En RC29 se añade al smoke Chromium un contador de llamadas nativas de inicio de fuentes de duración corta y una caminata real después de desmontar. Se permite autoplay en el navegador de CI únicamente. El navegador local impide navegar al servidor de pruebas (ERR_BLOCKED_BY_ADMINISTRATOR); por tanto, el smoke ampliado y la suite completa (140 pruebas esperadas) quedan pendientes de CI remoto. Las pruebas de sonido no sustituyen una escucha real.
+- Pendiente: animación corporal visible del protagonista, animación de puertas, audio espacial, mezcla musical, mayor fidelidad de efectos, mando físico y rendimiento real. Sin cambios de mapa, geometría, campaña, guardados ni controles.
+
+Reproducción: node --test tests/{audio-feedback,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,rig,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py. CI ejecuta npm test y smoke Chromium antes de Pages. La reproducción local no ejecutó la suite completa ni escuchó audio mediante altavoces.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.28
 
 Base: main cce4778. Validación local previa a CI remoto.

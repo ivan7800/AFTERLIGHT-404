@@ -23,8 +23,18 @@ with TemporaryDirectory() as tmp:
     Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=os.environ.get('AFTERLIGHT_CHROMIUM') or None,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+            browser = p.chromium.launch(executable_path=os.environ.get('AFTERLIGHT_CHROMIUM') or None,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required'])
             page = browser.new_page(viewport={'width': 960, 'height': 540}, accept_downloads=True)
+            # Count successful native one-shot starts, not just JS cue requests.
+            page.add_init_script("""
+              window.__afterlightAudioEvents = 0;
+              const nativeStart = AudioBufferSourceNode.prototype.start;
+              AudioBufferSourceNode.prototype.start = function (...args) {
+                const result = nativeStart.apply(this, args);
+                if (args.length === 3 && args[2] > 0 && args[2] < .25) window.__afterlightAudioEvents++;
+                return result;
+              };
+            """)
             errors, failed = [], []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.on('requestfailed', lambda req: failed.append(f'{req.url}: {req.failure}'))
@@ -57,6 +67,12 @@ with TemporaryDirectory() as tmp:
             wait_until(page, "window.__afterlight.mode === 'play'")
             page.locator('#mountBtn').click()
             wait_until(page, 'window.__afterlight.state.onFoot')
+            before_steps = page.evaluate('window.__afterlightAudioEvents')
+            page.keyboard.down('w')
+            try:
+                wait_until(page, f'window.__afterlightAudioEvents > {before_steps}', timeout=30000)
+            finally:
+                page.keyboard.up('w')
             page.locator('#mountBtn').click()
             wait_until(page, '!window.__afterlight.state.onFoot')
             page.locator('#mapBtn').click()
@@ -76,7 +92,7 @@ with TemporaryDirectory() as tmp:
             assert not errors, errors
             assert not [f for f in failed if not f.endswith('favicon.ico')], failed
             browser.close()
-            print('Browser smoke: Pages subpath, WebGL2, menu, movement, mount, persistence, map, inventory, recovery, backup OK')
+            print('Browser smoke: Pages subpath, WebGL2, menu, movement, mount, native footstep audio, persistence, map, inventory, recovery, backup OK')
     finally:
         server.shutdown()
         server.server_close()
