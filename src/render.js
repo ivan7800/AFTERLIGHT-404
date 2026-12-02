@@ -53,7 +53,7 @@ precision highp float;precision highp int;in vec3 pos;in vec3 localPos;in vec3 l
 uniform vec3 eye,sun,lampOrigin,lampDir,interiorOrigin,interiorCenter,interiorHalf,interiorTint;uniform float interiorStrength,relayAligned,anomalyStrength,anomalyStyle;uniform vec3 anomalyPoint,anomalyTint;uniform float dusk,time,night,rain,fogAmount,lampOn,signalState;uniform bool cockpit,mirrorReady;uniform sampler2D rearView,shadowDepth;uniform mat4 lightVP;uniform float shadowStrength,shadowTexel;out vec4 outColor;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
-vec3 skyColor(vec3 r){return mix(mix(vec3(.79,.49,.39),vec3(.31,.38,.59),dusk),mix(vec3(.12,.30,.68),vec3(.045,.09,.26),dusk),pow(max(r.y,0.),.32));}
+vec3 skyColor(vec3 r){float h=max(r.y,0.);vec3 c=mix(mix(vec3(.96,.57,.43),vec3(.31,.38,.59),dusk),mix(vec3(.095,.23,.62),vec3(.045,.09,.26),dusk),pow(h,.32));float s=max(0.,dot(r,sun));c+=vec3(1.,.43,.17)*pow(s,14.)*.28*(1.-dusk*.8);c=mix(c,mix(vec3(.10,.14,.24),vec3(.012,.024,.065),pow(h,.35)),night);return mix(c,mix(vec3(.39,.43,.49),vec3(.065,.09,.15),night),rain*.46+fogAmount*.23);}
 float solarVisibility(vec3 n,vec3 l){
  if(cockpit||shadowStrength<=0.||material==7||material==13)return 1.;
  vec4 clip=lightVP*vec4(pos,1.);vec3 q=clip.xyz/clip.w*.5+.5;
@@ -124,7 +124,7 @@ if(material==16){c=mix(c,skyColor(reflect(-v,n))*(.62+.38*base),.24);}
 if(material==45){c=mix(c,skyColor(reflect(-v,n))*.65,.30+.30*pow(1.-max(0.,dot(n,v)),3.));}
 if(material==5){vec2 uv=vec2(.5-(abs(localPos.x)-.91)/.368*sign(localPos.x),.5+(localPos.y-.10)/.202);uv=clamp(uv,vec2(.025),vec2(.975));c=mirrorReady?texture(rearView,uv).rgb*.88:skyColor(vec3(0.,uv.y-.4,1.));c=mix(c,vec3(.62,.72,.83),.06);}
 if(material==7){float a=sin(pos.x*.74+pos.z*.42+time*.75),b=cos(pos.z*1.17-pos.x*.3-time*.83);vec3 ripple=normalize(vec3(.027*a+.018*b,1.,.021*b-.016*a));if(worldSurface){float nearWater=1.-smoothstep(15.,100.,length(pos-eye));float c1=sin(dot(pos.xz,vec2(2.4,1.9))-time*2.1),c2=sin(dot(pos.xz,vec2(-3.1,2.7))+time*2.8);ripple=normalize(ripple+vec3(c1*.022+c2*.011,0.,c1*.012-c2*.024)*nearWater*(1.+rain));}float fres=.18+.80*pow(1.-max(0.,dot(ripple,v)),4.);vec3 deep=mix(base*.50,vec3(.17,.35,.37),noise(pos.xz*.033));c=mix(deep,skyColor(reflect(-v,ripple)),fres);c+=warm*pow(max(0.,dot(ripple,normalize(l+v))),72.)*.72;}
-c*=mix(1.,.20,night);
+c*=mix(vec3(1.),vec3(.22,.25,.32),night);
 if(material==49)c=relayAligned>0.5&&interiorStrength>0.?vec3(.35,.91,.65):vec3(.16,.18,.17);
 if(material==48)c=base*(interiorStrength>0.&&all(lessThanEqual(abs(pos-interiorCenter),interiorHalf))?1.12:.14);
 if(material==8||material==9)c=base*(.85+.22*diff)+base*.18;
