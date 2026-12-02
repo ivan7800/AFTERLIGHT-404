@@ -15,7 +15,7 @@ root = Path(__file__).resolve().parents[1]
 output = Path(os.environ.get("AFTERLIGHT_QA_OUTPUT", str(root / "qa-visual")))
 output.mkdir(parents=True, exist_ok=True)
 regions = [("valle-violeta", 175), ("san-telmo", 500),
-           ("observatorio", 1050), ("frontera", 1665), ("cordillera", 2240)]
+           ("observatorio", 1050), ("frontera", 1665), ("cordillera", 2240), ("cuenca", 2605), ("horizonte", 3050)]
 profiles = [("low", .75), ("medium", 1), ("high", 1.5)]
 with TemporaryDirectory() as tmp:
     site = Path(tmp) / "AFTERLIGHT-404"
@@ -116,7 +116,7 @@ with TemporaryDirectory() as tmp:
                       "method": "One warm-up and three WebGL draws with synchronous one-pixel readback (median reported) per static pose; Draw-to-readback latency includes browser/driver overhead; not gameplay FPS or physical hardware acceptance."}
             (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             browser.close()
-            print("Visual QA: 15/15 regional/profile cases and 7/7 new anomaly comparisons OK", flush=True)
+            print("Visual QA: 21/21 regional/profile cases and 7/7 new anomaly comparisons OK", flush=True)
     finally:
         server.shutdown()
         server.server_close()

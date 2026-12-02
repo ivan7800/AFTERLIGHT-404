@@ -8,7 +8,9 @@ export const score=Object.freeze([
  {region:'San Telmo y el lago',name:'Agua sin memoria',chords:[[50,57,65],[46,53,62],[53,60,69],[48,55,64]],motif:[74,null,77,null,69,72,null,null]},
  {region:'Montes del observatorio',name:'La frecuencia',chords:[[40,47,55],[41,48,56],[45,52,60],[43,50,58]],motif:[67,71,null,68,null,65,null,null]},
  {region:'Frontera norte',name:'Los ausentes',chords:[[47,54,62],[43,50,59],[46,53,61],[42,49,57]],motif:[71,null,74,73,null,66,null,null]},
- {region:'Cordillera Blanca',name:'Más allá del horizonte',chords:[[38,45,57],[46,53,65],[41,48,60],[43,50,62]],motif:[69,null,77,null,72,74,null,null]}
+ {region:'Cordillera Blanca',name:'Más allá del horizonte',chords:[[38,45,57],[46,53,65],[41,48,60],[43,50,62]],motif:[69,null,77,null,72,74,null,null]},
+ {region:'Cuenca de Santa Lucía',name:'Las calles bajo el agua',chords:[[43,50,58],[39,46,55],[46,53,62],[41,48,57]],motif:[70,null,67,null,65,62,null,null]},
+ {region:'Altiplano del horizonte',name:'El silencio que responde',chords:[[38,45,54],[42,49,57],[47,54,62],[38,45,57]],motif:[66,null,69,null,74,73,null,null]}
 ]);
 export function musicTargets(s,volume,playing){
  const time=Math.max(0,Number.isFinite(s.elapsed)?s.elapsed:0),p=score.find(p=>p.region===regionAt(s.z))||score[0];
