@@ -355,6 +355,12 @@ export function cockpit(){
  m.ellipsoid(V(0,-.87,-1.34),V(.40,.40,.73),paint,48,28);
  m.ellipsoid(V(0,-.52,-1.52),V(.105,.024,.12),dark,32,12);m.ellipsoid(V(0,-.498,-1.52),V(.085,.012,.097),metal,32,12);m.box(0,-.487,-1.52,.045,.009,.018,dark);
  m.ellipsoid(V(0,-.52,-1.07),V(.19,.07,.12),dark,28,12);
+ // Small fasteners around fuel cap; do not extend into camera or steering group.
+ for(let k=0;k<6;k++){
+  const a=k*Math.PI/3;
+  m.ellipsoid(V(Math.cos(a)*.075,-.485,-1.52+Math.sin(a)*.083),V(.007,.003,.007),chrome,10,6);
+ }
+
  for(let side of [-1,1]){
   const P=(x,y,z)=>V(side*x,y,z);const groupStart=m.a.length;
   curvedTube(m,[P(0,-.48,-1.05),P(.20,-.47,-1.08),P(.36,-.39,-1.11),P(.48,-.29,-1.15),P(.63,-.27,-1.13),P(.85,-.27,-1.12)],.031,chrome);
@@ -398,7 +404,14 @@ export function cockpit(){
    const x=.815+j*.013;
    m.tube(P(x,-.299,-.943),P(x+.006,-.301,-.932),.0017,.0017,seam,5);
   }
+  // Leather reinforcement at the wrist, a low-profile strap and textile creases.
+  m.ellipsoid(P(.805,-.285,-.978),V(.047,.014,.028),tag(rgb('78796e'),14),16,10);
+  for(let k=0;k<3;k++){
+   const x=.855+k*.035,yy=-.300-k*.019,zz=-.907+k*.049;
+   m.tube(P(x-.020,yy,zz),P(x+.022,yy-.008,zz+.010),.004,.003,tag(rgb('825c31'),14),8);
+  }
   m.box(side*.85,-.294,-.941,.058,.013,.035,dark);
+  m.box(side*.85,-.280,-.941,.025,.004,.015,metal);
   for(let i=handStart+9;i<m.a.length;i+=10)m.a[i]+=20;
  }
  // Deep instrument can, machined bezel, matte dial and calibrated speed scale.
