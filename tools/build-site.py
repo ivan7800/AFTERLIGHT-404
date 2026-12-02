@@ -1,4 +1,4 @@
-"""Build the exact static GitHub Pages payload. No downloads or transpilation."""
+"""Build the static Pages payload from local inputs; no downloads or transpilation."""
 from pathlib import Path
 import shutil
 import sys
@@ -7,7 +7,7 @@ target = Path(sys.argv[1] if len(sys.argv)>1 else root / 'site').resolve()
 target.mkdir(parents=True, exist_ok=True)
 if any(target.iterdir()):
     raise SystemExit(f'Output directory must be empty: {target}')
-for name in ('index.html', 'style.css'):
+for name in ('index.html', 'style.css', 'MUSIC-CREDITS.md'):
     shutil.copy2(root / name, target / name)
 shutil.copytree(root / 'src', target / 'src')
 media = root / 'radio-assets'

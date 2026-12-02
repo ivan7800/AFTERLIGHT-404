@@ -34,7 +34,8 @@ for track in tracks:
                 raise RuntimeError(f"Unable to obtain licensed MP3 {slug}: {exc}") from exc
             time.sleep(2 * (attempt + 1))
     report.append({"id":slug,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),
-                   "source":track["source"],"license":track["license"]})
+                   "title":track["title"],"artist":track["artist"],"year":track["year"],
+                   "source":track["source"],"license":track["license"],"licenseUrl":"https://creativecommons.org/licenses/by/4.0/"})
     print(f"Licensed recording {slug}: {len(data)} bytes", flush=True)
 (target / "manifest.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(f"Radio assets: {len(report)} recordings", flush=True)

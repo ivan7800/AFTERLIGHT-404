@@ -18,7 +18,8 @@ jobs:
       - name: Archive the exact licensed audio for deployment
         uses: actions/upload-artifact@v4
         with:
-          name: afterlight-radio-${{ github.run_attempt }}
+          name: afterlight-radio
+          overwrite: true
           path: radio-assets/
           if-no-files-found: error
       - run: python tools/browser-smoke.py
