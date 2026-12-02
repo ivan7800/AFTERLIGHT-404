@@ -1,6 +1,12 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.55
+# QA — AFTERLIGHT-404 v1.0.0-rc.56
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC56 — The Last Horizon (candidate)
+
+- Corrected the secret ending title in the epilogue HUD. Added full 14-chapter logical progression from a fresh expedition, exercising real interaction and backup APIs, and a restored-secret-ending UI regression. The test repositions the player between locations; it is not a continuous manual playthrough.
+- Added seven native Chromium/WebGL captures of the new interiors at night, checking nonblank pixels and GL errors. Existing 21 regional/profile and seven anomaly checks retained. Physical GPU, listening, controller and artistic/manual acceptance still require evidence. No new content or physics changes.
+- RC55 Quality run 46978502689 passed 253/253 tests. RC55 browser and deployment remain pending at time of writing. RC56 full CI pending.
 
 ## RC55 — Beyond the Signal (candidate, first expansion implementation)
 

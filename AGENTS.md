@@ -15,4 +15,4 @@ The complete RC14 source, assets, documentation and tests were imported in commi
 - Update CHANGELOG.md and QA.md for every substantive release. Use original or license-compatible assets and document provenance.
 
 ## Current acceptance priority
-RC52 candidate: 15 optional site memories and seven new stylized cosmic phenomena, preserving RC50 (published, 238/238 tests, 30 tracks played in Chromium, 15/15 visual cases). Require full quality and browser checks including seven new visual comparisons. Do not merge a failed CI or claim public deployment before confirmation. RC53–56 and physical/manual acceptance remain pending.
+RC56 quality-only candidate stacked on RC55. RC55 Quality 253/253 in 46978502689; native browser pending. Preserve all content and old save compatibility. Require full CI, 21 regional captures, seven anomaly comparisons and seven new interior captures. Do not equate scripted checks with manual playthrough, listening or physical GPU/controller acceptance. Do not claim stable 1.0 before verified public deployment and outstanding manual acceptance.
