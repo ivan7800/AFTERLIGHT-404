@@ -1,3 +1,4 @@
+import {witnessStory} from './story.js';
 import {wildlifeProfiles,animalThreat,animalRoutine,escapeVector} from './wildlife.js';
 import {npcPerception,taskGesture,repeatDialogue} from './perception.js';
 import {nextWaypoint,npcRoutine} from './navigation.js';
@@ -54,7 +55,7 @@ export function updateLife(s,dt,obs=[]){
  }
 }
 export function nearbyPerson(s,obs=[]){if(!s.onFoot)return null;const c=climate(s.elapsed);return (s.life||[]).map(a=>({a,def:actors.find(d=>d.id===a.id)})).find(({a,def})=>def?.kind==='npc'&&distance(s,a)<3.2&&npcPerception(a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)).talk)||null;}
-export function talk(s,obs=[]){const p=nearbyPerson(s,obs);if(!p)return null;const first=!s.met.includes(p.def.id);if(first)s.met.push(p.def.id);return {ok:true,text:first?p.def.text:repeatDialogue(p.def.id,s,climate(s.elapsed))};}
+export function talk(s,obs=[]){const p=nearbyPerson(s,obs);if(!p)return null;const first=!s.met.includes(p.def.id);if(first)s.met.push(p.def.id);return {ok:true,text:first?p.def.text:witnessStory(s,p.def.id)?.text||repeatDialogue(p.def.id,s,climate(s.elapsed))};}
 export const events=[{id:'signal',z:280,text:'La radio crepita. Tres pulsos atraviesan el silencio.'},{id:'tower',z:925,text:'Una luz parpadea en la cresta. La instalación sigue activa.'}];
 export function discoverEvent(s){const e=events.find(e=>Math.abs(s.z-e.z)<18&&Math.abs(s.x-roadX(e.z))<75&&!s.heard.includes(e.id));if(e)s.heard.push(e.id);return e;}
 export function restoreLife(s){return {life:newLife(),headlight:s.headlight!==false,met:actors.filter(a=>a.kind==='npc'&&Array.isArray(s.met)&&s.met.includes(a.id)).map(a=>a.id),heard:events.filter(e=>Array.isArray(s.heard)&&s.heard.includes(e.id)).map(e=>e.id)};}

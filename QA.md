@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.37
+
+Base: main ebed2e6. Validación local parcial previa a CI remoto.
+
+## RC37 — Escenas de radio y testimonios personales (fase 29B parcial)
+
+- Nueve acontecimientos narrativos originales vinculados a la posición y al capítulo activo: cuatro en la ruta clásica y cinco exclusivos de la expedición norte. Incluyen recuerdos incongruentes, anticipaciones de la señal, registros del convoy y una respuesta humana tras calibrar el repetidor. Se presentan como texto contextual y una señal sonora sintetizada existente, no como voces grabadas, nuevas secuencias animadas o cambios físicos del escenario.
+- Dos testimonios personales nuevos de Inés y Tomás, disponibles al volver a conversar a pie tras el encuentro original y la recuperación de su documento correspondiente. Amplían la historia del hermano de Inés y la hija de Tomás. No sustituyen los primeros diálogos ni los requisitos de los tres finales.
+- Cola de avisos narrativos para no interrumpir el aviso activo; las escenas detectadas quedan registradas y pueden releerse en el diario aunque se abandone la sesión antes de mostrarse el aviso. El campo opcional story del guardado v1 conserva identificadores válidos, sin duplicados, coherentes con progreso, rama y documentos. Los guardados antiguos se restauran sin escenas registradas. El epílogo conserva los descubrimientos y no activa escenas nuevas.
+- QA local: 50/50 pruebas seleccionadas (7,90 s), cuatro nuevas pruebas de escenas, persistencia, requisitos y testimonios; interfaz ampliada para comprobar detección, autoguardado y diario, y regresiones de ambas rutas, vida, simulación, recuperación y guardados. Un intento anterior dio 47/48 por una copia antigua de campaign.test.js que esperaba cuatro misiones secundarias; se recuperó la versión exacta de main (f84c18a) y se repitió la selección completa. Los seis blobs modificados/nuevos coinciden con los archivos locales probados. Sintaxis de módulos JS y build Pages de 38 módulos correctos. No se ejecutó localmente toda la suite ni se probó manualmente el audio.
+- RC36 superó Quality, Chromium y Pages en 46848144212. RC37 pendiente de suite completa (179 pruebas esperadas), smoke Chromium y Pages. Se mantienen los diez capítulos disponibles, seis misiones secundarias, tres finales, nueve actores y el mapa. Pendiente: conversaciones con decisiones, nuevos personajes, escenas cinematográficas, voces y acontecimientos con efectos visuales/físicos, pruebas manuales y rendimiento real.
+
+Reproducción: node --test tests/{story,campaign,frontier-campaign,life,sim,savefile,recovery,ui}.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.36
 
 Base: main cc67fcf. Validación local parcial previa a CI remoto.
