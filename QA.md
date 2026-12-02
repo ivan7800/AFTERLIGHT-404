@@ -1,6 +1,11 @@
-# QA — AFTERLIGHT-404 v1.0.0-rc.49
+# QA — AFTERLIGHT-404 v1.0.0-rc.50
 
 Base: main a041ec5. Validación local parcial sobre artefacto Pages RC44 y regresiones verificadas por hash.
+
+## RC50 — AFTERLIGHT FM: Ghost Frequencies (candidate)
+
+- Optional four recorded-music stations plus original adaptive soundtrack station; 11 individually documented CC BY 4.0 recordings by Shane Ivers and Scott Buckley. Preferences, volume, non-repeating selection, keyboard B/V/N, right-stick gamepad station cycle, pause/dismount/story silence and anomaly signal attenuation. Original score unchanged; external radio is muted by default.
+- Build-time download and digest manifest, native Chromium media decoding/playback gate and artifact reuse for Pages, no runtime third-party URLs. Source-only checkout requires `python tools/fetch-radio.py` before serving recordings. See MUSIC-CREDITS.md. Source links verified; actual MP3 retrieval and CI pending, no claim of audio quality or 30 tracks.
 
 ## RC49 — Pulido tras inspección visual (candidata)
 
