@@ -16,6 +16,14 @@ const at=(id,dx,dz)=>{const p=sites.find(p=>p.id===id);const sign=Math.sign(p.x-
 export const actors=[route('deer','deer','Ciervo',[ [roadX(150)-12,150],[roadX(166)-12,166],[roadX(185)-12,185] ]),route('fox','fox','Zorro',[[roadX(325)+11,325],[roadX(340)+11,340],[roadX(355)+11,355]]),route('deer-north','deer','Ciervo del norte',[[roadX(880)-11,880],[roadX(895)-11,895],[roadX(910)-11,910]]),route('ines','npc','Inés',[at('fuel',-8,3),at('fuel',-12,6),at('fuel',-8,9)],'Inés: La lluvia borra las huellas, pero no la señal. En el observatorio alguien sigue escuchando.'),route('tomas','npc','Tomás',[at('shelter',-8,-4),at('shelter',-12,-7),at('shelter',-8,-10)],'Tomás: La Ciudadela no es un faro. Cada noche emite la misma secuencia, como si esperara una respuesta.')];
 // Additional fixed habitats, deliberately outside the road and existing sites.
 for(const [id,kind,name,z,offset] of [['hare-valley','hare','Liebre del valle',240,18],['hare-frontier','hare','Liebre de la frontera',1380,18],['fox-quarry','fox','Zorro de la cantera',1590,-18],['deer-alpine','deer','Ciervo de la cordillera',2230,-18]])actors.push(route(id,kind,name,[0,12,25].map(dz=>[roadX(z+dz)+offset,z+dz])));
+// Four northern survivors, using the existing articulated human rigs and local navigation.
+export const northernWitnesses=Object.freeze([
+ {id:'mara',name:'Mara',site:'sunken',model:'ines',text:'Mara: El archivo conserva cada llamada de la evacuación. Una voz que solo recuerda no puede contestar una pregunta nueva.',repeat:'La pregunta debe hablar de algo que todavía no ha sucedido.'},
+ {id:'elias',name:'Elías',site:'tunnel',model:'tomas',text:'Elías: Yo era el guardavía. La señal intermitente apareció después de la clausura. Busca el libro de circulación al fondo de la galería.',repeat:'La luz fija era nuestra señal de vía segura.'},
+ {id:'vera',name:'Vera',site:'zero',model:'ines',text:'Vera: No subas el volumen. El receptor de frecuencia cero está diseñado para escuchar lo que queda entre dos emisiones.',repeat:'Una pregunta nueva es más importante que un nombre conocido.'},
+ {id:'bruno',name:'Bruno',site:'horizon',model:'tomas',text:'Bruno: No somos los únicos que han llegado. Si conservas los registros, habrá personas capaces de protegerlos sin obedecer a la señal.',repeat:'Los testigos no son ecos. Todavía podemos elegir.'}
+]);
+for(const w of northernWitnesses){const a=route(w.id,'npc',w.name,[at(w.site,-7,-4),at(w.site,-10,-8),at(w.site,-6,-12)],w.text);a.model=w.model;actors.push(a);}
 export const newLife=()=>actors.map(a=>({id:a.id,x:a.points[0][0],z:a.points[0][1],yaw:Math.atan2(a.points[1][0]-a.points[0][0],a.points[1][1]-a.points[0][1]),target:1,direction:1,phase:0,moving:false,mode:'idle',gait:0,panic:0,gesture:0,task:0,feeding:0,attention:0,breath:0,blocked:0,look:0}));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function advance(a,def){if(a.target===def.points.length-1)a.direction=-1;else if(a.target===0)a.direction=1;a.target+=a.direction;}
@@ -56,7 +64,7 @@ export function updateLife(s,dt,obs=[]){
  }
 }
 export function nearbyPerson(s,obs=[]){if(!s.onFoot)return null;const c=climate(s.elapsed);return (s.life||[]).map(a=>({a,def:actors.find(d=>d.id===a.id)})).find(({a,def})=>def?.kind==='npc'&&distance(s,a)<3.2&&npcPerception(a,s,c,(x,z)=>footBlocked(x,z,obs,null,s.roomControls)).talk)||null;}
-export function talk(s,obs=[]){const p=nearbyPerson(s,obs);if(!p)return null;const first=!s.met.includes(p.def.id);if(first)s.met.push(p.def.id);return {ok:true,text:first?p.def.text:witnessStory(s,p.def.id)?.text||repeatDialogue(p.def.id,s,climate(s.elapsed))};}
+export function talk(s,obs=[]){const p=nearbyPerson(s,obs);if(!p)return null;const first=!s.met.includes(p.def.id);if(first)s.met.push(p.def.id);return {ok:true,text:first?p.def.text:witnessStory(s,p.def.id)?.text||(northernWitnesses.find(w=>w.id===p.def.id)?.repeat? p.def.name+': '+northernWitnesses.find(w=>w.id===p.def.id).repeat:repeatDialogue(p.def.id,s,climate(s.elapsed)))};}
 export const events=[{id:'signal',z:280,text:'La radio crepita. Tres pulsos atraviesan el silencio.'},{id:'tower',z:925,text:'Una luz parpadea en la cresta. La instalación sigue activa.'}];
 export function discoverEvent(s){const e=events.find(e=>Math.abs(s.z-e.z)<18&&Math.abs(s.x-roadX(e.z))<75&&!s.heard.includes(e.id));if(e)s.heard.push(e.id);return e;}
 export function restoreLife(s){return {life:newLife(),headlight:s.headlight!==false,met:actors.filter(a=>a.kind==='npc'&&Array.isArray(s.met)&&s.met.includes(a.id)).map(a=>a.id),heard:events.filter(e=>Array.isArray(s.heard)&&s.heard.includes(e.id)).map(e=>e.id)};}

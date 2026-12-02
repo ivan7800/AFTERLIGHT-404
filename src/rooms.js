@@ -11,7 +11,7 @@ export const rooms=[
  room('chapel',14,13,8,7,4.7,[['note',0,1.4,'Cuaderno del campanero','La campana marca el retorno, no las horas. Diecinueve abre el circuito; cuarenta y siete separa la voz del eco. El operador dejó instrucciones en el repetidor.']]),
  room('relay',14,15,7,7,3.4,[['note',1.8,1.3,'Instrucciones del repetidor','Activa la iluminación de emergencia y ajusta la frecuencia de escucha según el cuaderno de la ermita. Si la portadora se estabiliza, conserva el canal.']]),
  room('sunken',14,13,9,7,4.2,[['note',1.8,1.3,'Registro de llamadas','Las voces archivadas repiten lo que saben. Para distinguirlas, pregunta algo que no puedan recordar: MAÑANA.']]),
- room('tunnel',14,13,9,7,4.0,[['note',1.8,1.3,'Libro de circulación','La vía segura se identifica por una señal fija. La luz que parpadea imita las señales del convoy. Selecciona la señal FIJA.']]),
+ room('tunnel',14,17,9,17,4.0,[['note',1.8,6.6,'Libro de circulación','La vía segura se identifica por una señal fija. La luz que parpadea imita las señales del convoy. Selecciona la señal FIJA.']]),
  room('zero',14,13,10,8,4.5,[['note',1.8,1.3,'Protocolo de frecuencia cero','La portadora de la montaña es el eco. El canal humano no está numerado: selecciona SILENCIO y espera una respuesta nueva.']]),
  room('horizon',14,13,9,7,4.2,[['note',1.8,1.3,'Testamento del horizonte','No destruyas el archivo solo porque imita a los muertos. Las pruebas reunidas permiten separar los recuerdos de la entidad y confiar el canal a testigos vivos.']])
 ];
