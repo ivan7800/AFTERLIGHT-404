@@ -255,6 +255,23 @@ for(let z=-120;z<305;z+=.85)for(const side of [-1,1])for(let row=0;row<5;row++){
  for(let k=0;k<3;k++){let a=vr()*6.283,dx=Math.sin(a),dz=Math.cos(a);m.tri(V(x-dz*w,y-.07,zz+dx*w),V(x+dz*w,y-.07,zz-dx*w),V(x+dx*h*.45,y+h,zz+dz*h*.45),col);
  if(row>0&&vr()>.25){let tip=V(x+dx*h*.55,y+h+.22,zz+dz*h*.55),p=V(x+dx*h*.45,y+h*.68,zz+dz*h*.45),q=V(x+dx*h*.49,y+h+.05,zz+dz*h*.49),purple=blend(rgb('655097'),rgb('b88ad6'),vr());m.tri(add(q,V(-dz*.08,0,dx*.08)),add(q,V(dz*.08,0,-dx*.08)),tip,purple);m.tri(add(p,V(-dx*.06,0,-dz*.06)),add(p,V(dx*.06,0,dz*.06)),tip,purple);}}
 }
+// Authored regional verge pockets: independent random stream, no new collision proxies.
+const regionalVergeRandom=visualRandom(35047);
+for(const [center,span,palette] of [
+ [410,62,['526b47','9caa78']],[735,70,['52654a','a3a17a']],
+ [1005,85,['465b40','7a8a65']],[1420,85,['3e5440','7e8864']],
+ [1735,65,['485b44','899171']],[2080,65,['6b7772','afb4aa']]
+])for(let i=0;i<180;i++){
+ const zz=center+(regionalVergeRandom()-.5)*span,side=regionalVergeRandom()<.5?-1:1;
+ const off=9+regionalVergeRandom()*12,x=roadX(zz)+side*off*Math.hypot(1,roadSlope(zz));
+ if(distRoad(x,zz)<8||accessDistance(x,zz)<5||height(x,zz)<2||sites.some(p=>Math.hypot(p.x-x,p.z-zz)<40)||landmarks.some(p=>Math.hypot(p.x-x,p.z-zz)<18))continue;
+ const y=visualY(x,zz),h=(.14+regionalVergeRandom()*.26)*(zz>1850?.66:1),w=.07+regionalVergeRandom()*.05;
+ const col=blend(rgb(palette[0]),rgb(palette[1]),regionalVergeRandom()*.8);
+ for(let k=0;k<3;k++){
+  const angle=regionalVergeRandom()*Math.PI*2,dx=Math.sin(angle),dz=Math.cos(angle);
+  m.blade(V(x-dz*w,y-.05,zz+dx*w),V(x+dz*w,y-.05,zz-dx*w),V(x+dx*h*.45,y+h,zz+dz*h*.45),col);
+ }
+}
 const detailEnd=m.a.length;
 m.material=0;for(let i=0;i<250;i++){let z=-125+rand()*1350,x=roadX(z)+(rand()<.5?-1:1)*(7+rand()*90),y=height(x,z);if(y<2||accessDistance(x,z)<4||distRoad(x,z)<9||sites.some(p=>Math.hypot(p.x-x,p.z-z)<46)||landmarks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;y=visualY(x,z);let r=.25+rand()*1.7;sculptRock(m,x,y,z,r);if(r>.8)obs.push({x,z,r:r*.75});}
 function foundation(x,z,w,d){let bottom=height(x,z);for(let dx of [-w/2,0,w/2])for(let dz of [-d/2,0,d/2])bottom=Math.min(bottom,height(x+dx,z+dz));return bottom-1;}
@@ -372,6 +389,15 @@ export function cockpit(){
   curvedTube(m,[P(.70,-.218,-1.013),P(.75,-.206,-1.025),P(.80,-.23,-1.001)],.003,seam);
   m.ellipsoid(P(.762,-.212,-1.044),V(.069,.010,.042),tag(rgb('8f9388'),14),28,12);
   for(let j=0;j<6;j++){const x=.704+j*.021;m.tube(P(x,-.201,-1.046),P(x+.010,-.201,-1.051),.0025,.0025,ink,6);}
+  // Shallow protective knuckle pads and wrist stitching; no change to hand pivots.
+  for(let j=0;j<4;j++){
+   const x=.655+j*.054;
+   m.ellipsoid(P(x,-.190,-1.092),V(.019,.007,.022),tag(rgb('676b64'),14),12,8);
+  }
+  for(let j=0;j<5;j++){
+   const x=.815+j*.013;
+   m.tube(P(x,-.299,-.943),P(x+.006,-.301,-.932),.0017,.0017,seam,5);
+  }
   m.box(side*.85,-.294,-.941,.058,.013,.035,dark);
   for(let i=handStart+9;i<m.a.length;i+=10)m.a[i]+=20;
  }
