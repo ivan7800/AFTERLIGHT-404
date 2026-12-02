@@ -1,3 +1,4 @@
+import {canSprint} from './survival.js';
 import {needsService,serviceBike} from './maintenance.js';
 import {walkingDefaults,walkTarget,walkVelocity,updateGait} from './pedestrian.js';
 import {doorBlocks} from './room-controls.js';
@@ -16,7 +17,7 @@ export function footBlocked(x,z,obs=[],parked=null,roomControls={}){if(rooms.som
 export function toggleMount(s,obs=[]){if(s.onFoot){if(!s.parked||near(s,s.parked)>2.6)return {ok:false,text:'Acércate a la motocicleta (F).'};Object.assign(s,s.parked,{onFoot:false,parked:null,footCamera:false,mountTime:s.elapsed,speed:0,...walkingDefaults(),...drivetrainDefaults(),...suspensionDefaults(),slip:0,steer:0,rpm:s.fuel>0?900:0});return {ok:true,text:'De nuevo en la carretera.'};}if(Math.abs(s.speed)>.5)return {ok:false,text:'Detén completamente la moto antes de bajar.'};const parked={x:s.x,z:s.z,yaw:s.yaw};for(const angle of [Math.PI/2,-Math.PI/2,Math.PI,0]){const x=s.x+Math.sin(s.yaw+angle)*1.45,z=s.z+Math.cos(s.yaw+angle)*1.45;if(!footBlocked(x,z,obs,parked,s.roomControls)){Object.assign(s,{parked,x,z,onFoot:true,footCamera:false,mountTime:s.elapsed,speed:0,...walkingDefaults(),lean:0,heave:0,heaveVelocity:0,pitch:0,...drivetrainDefaults(),...suspensionDefaults(),slip:0,steer:0,rpm:0,throttle:0});return {ok:true,text:'A pie. F para volver a la moto; I para abrir mochila.'};}}return {ok:false,text:'No hay espacio seguro para bajar.'};}
 export function walk(s,input,dt,obs){
  const turn=Number.isFinite(input.turn)?Math.max(-1,Math.min(1,input.turn)):0;s.yaw+=turn*1.9*dt;
- const [forward,side]=walkTarget(input);s.walkForward=walkVelocity(s.walkForward||0,forward,dt);s.walkSide=walkVelocity(s.walkSide||0,side,dt);
+ const [forward,side]=walkTarget(canSprint(s)?input:{...input,sprint:false});s.walkForward=walkVelocity(s.walkForward||0,forward,dt);s.walkSide=walkVelocity(s.walkSide||0,side,dt);
  const dx=(Math.sin(s.yaw)*s.walkForward+Math.cos(s.yaw)*s.walkSide)*dt,dz=(Math.cos(s.yaw)*s.walkForward-Math.sin(s.yaw)*s.walkSide)*dt;
  const x=s.x,z=s.z,blocked=(a,b)=>footBlocked(a,b,obs,s.parked,s.roomControls);
  if(!blocked(x+dx,z+dz)){s.x+=dx;s.z+=dz;}else{if(!blocked(x+dx,z))s.x+=dx;if(!blocked(s.x,z+dz))s.z+=dz;}

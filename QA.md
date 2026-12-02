@@ -1,3 +1,19 @@
+# QA — AFTERLIGHT-404 v1.0.0-rc.41
+
+Base: main 0dd4875. Validación local parcial sobre la copia RC40.
+
+## RC41 — Resistencia, fatiga y exposición (fase 31B)
+
+- Supervivencia ligera con resistencia, fatiga y humedad del equipo, valores acotados de 0 a 100. La carrera real consume resistencia; caminar, conducir y parar permiten recuperarla. Al agotarse se bloquea temporalmente la carrera hasta recuperar 30 puntos, pero se conserva la marcha normal. La fatiga aumenta con la actividad y la lluvia aumenta la humedad; ambas reducen la recuperación. No hay muerte, hambre, sed ni consumibles obligatorios.
+- Los ocho interiores protegen de la lluvia y permiten secar el equipo. Permanecer quieto dentro reduce fatiga. Cuatro puntos de descanso (San Telmo, Kilómetro 47, refugio de la cresta y ermita) permiten recuperar los tres indicadores desde la mochila y avanzar el reloj 30 minutos de juego (180 s de reloj de simulación). Requiere estar a pie, dentro y detenido; no consume suministros ni altera el progreso, la moto o los inventarios. El clima sigue el reloj; no se simulan las rutinas completas de NPC durante el salto temporal.
+- HUD de resistencia a pie y aviso de agotamiento, indicadores completos y botón de descanso en la mochila. Guardado v1 con campo opcional survival, restauración acotada y compatibilidad con partidas anteriores. La recuperación de emergencia garantiza al menos 50 puntos de resistencia. No se modifican las misiones, capítulos, finales, controles ni mejoras de motocicleta.
+- QA local: 69/69 pruebas (8,41 s), seis nuevas (cinco de lógica y una de interfaz con dobles DOM/WebGL/almacenamiento), más 63 regresiones de la copia local RC40. Los archivos editados coinciden por hash con main antes de aplicar cambios, y los siete archivos nuevos/modificados coinciden con las versiones probadas. Un primer ensayo dio 68/69 porque el aparcamiento del fixture de interfaz estaba dentro de un proxy de colisión del edificio; se comprobó el mapa generado y se trasladó la moto a una posición válida antes de repetir. Sintaxis JS y build Pages de 42 módulos correctos. No se ha ejecutado localmente toda la suite ni una partida manual completa.
+- RC40: Quality, Chromium y Pages superados en 46863881126. RC41 pendiente de suite completa (208 pruebas previstas), smoke Chromium y Pages. Pendiente: equilibrio de supervivencia en expedición completa, anomalías, nuevas animaciones/efectos, fidelidad artística, audio y pruebas con hardware real.
+
+Reproducción: node --test tests/{survival,survival-ui,maintenance,maintenance-ui,audio,bike-material,gltf,landscape,life,lighting,pbr,recovery,savefile,sim,skinning,water,world-material}.test.js; node --check; python tools/build-site.py. CI requiere npm test y smoke Chromium antes de Pages.
+
+---
+
 # QA — AFTERLIGHT-404 v1.0.0-rc.40
 
 Base: main eff6ed8. Validación local parcial sobre artefacto Pages RC39 y regresiones verificadas por hash.
