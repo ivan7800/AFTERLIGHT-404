@@ -1,8 +1,27 @@
 # AFTERLIGHT-404 — Beyond the Last Horizon
 
-**v1.0.0-rc.56 · Candidata de publicación**
+**Complete Edition · v1.0.0 GOLD**
 
-Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+Una aventura original de conducción y exploración en motocicleta, ambientada en un valle posapocalíptico. Sigue una señal de radio a través de seis capítulos o elige ampliar la expedición a diez o catorce capítulos en un valle conectado. Investiga su origen, recupera documentos, habla con supervivientes y elige qué hacer con la Ciudadela. El escenario, la geometría y los sonidos se generan mediante código; no se incluyen recursos extraídos del anuncio que inspiró el proyecto.
+
+## Complete Edition — 1.0.0 GOLD
+
+Edición final de contenido aprobada por el propietario del proyecto. Se conserva íntegramente la jugabilidad de RC56 (commit `c50d278c03e392f8054a7ecd12fc7856d7898df0`): esta promoción cambia exclusivamente la etiqueta de versión visible, la versión del paquete y la documentación de lanzamiento.
+
+- 14 capítulos (rutas opcionales de 6, 10 o 14), 4 finales, 7 regiones, 25 lugares de interés, 15 interiores, 10 carreteras y ramales.
+- 6 personajes humanos, 12 anomalías, 8 cintas coleccionables, 15 memorias ambientales, 4 boletines FM adicionales y herramientas de exploración (linterna, prismáticos, álbum, registro de señales y descanso).
+- 60 grabaciones acreditadas en `MUSIC-CREDITS.md` y 7 composiciones originales adaptativas; 7 emisoras. Sin cambios en el catálogo, controles, física, geometría, simulación, narrativa, recursos ni formato de guardado v1.
+- RC56 publicada y verificada: [GitHub Actions 46982404748](https://github.com/ivan7800/AFTERLIGHT-404/actions/runs/46982404748), Quality 254/254, Chromium/WebGL2, reproducción nativa de 60 pistas, 21 vistas regionales/perfiles, 7 comparaciones de anomalías y 7 capturas de interiores; despliegue Pages correcto. [Validación de RC56 en PR](https://github.com/ivan7800/AFTERLIGHT-404/actions/runs/46979668017).
+- La aceptación GOLD es la decisión de cerrar el contenido, no una certificación de ausencia de errores. No se ha medido el rendimiento en GPU física ni certificado una partida manual completa, la escucha humana, mandos físicos o todos los dispositivos. La campaña completa se verifica con interacciones y guardados automatizados, reposicionando al jugador entre localizaciones. La versión 1.0.0 debe superar su propio workflow antes de afirmar que está publicada.
+- El build conserva la descarga y validación de MP3 de RC56; los archivos externos se obtienen nuevamente en CI y no se presume identidad binaria entre descargas independientes. El código y catálogo de origen permanecen iguales.
+
+**Jugar:** https://ivan7800.github.io/AFTERLIGHT-404/
+
+En adelante, mantenimiento y corrección de errores; no se prevén ampliaciones del contenido en esta edición.
+
+## Historial de desarrollo
+
+Las entradas RC y anteriores que siguen son registros históricos, conservados tal como se escribieron. Sus estados pendientes no describen la aceptación actual; consulta el apartado de Complete Edition para los resultados verificados.
 
 ## RC56 — The Last Horizon (candidate)
 
